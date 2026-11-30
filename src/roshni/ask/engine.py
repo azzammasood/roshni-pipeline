@@ -45,10 +45,11 @@ Reply with one JSON object only:
 {{"answerable": true|false, "sql": "<one SELECT, or null>", "reason": "<one short sentence>"}}
 - answerable=false (sql null) when the tables cannot answer it: measured/actual outages,
   forecasts, causes or motives, individual consumers, income or wealth, other countries.
-- A question about a value the data does not contain (a number of scheduled hours, a category,
-  a month or a year missing from a column's listed Values) is still answerable: return that
-  column's existing values with their counts `n`, so the answer can say there are none and
-  show what the data has. Do not refuse it and do not filter on the missing value.
+- Before filtering on a value, check that it is in that column's listed Values. If it is not
+  (e.g. ten scheduled hours when the Values are 6 and 12), the question is still answerable:
+  do NOT filter on it and do NOT refuse; group by that column and return every existing value
+  with its count `n`, e.g.
+  SELECT scheduled_hours_per_day, COUNT(*) AS n FROM mart_ke_feeder_hours GROUP BY 1
 - Use only listed tables and columns; no SELECT *; alias every computed column in snake_case.
 - When aggregating, also return the number of rows behind each figure as `n`.
 - Round averages and percentages to 1 decimal place. Limit to at most 20 rows unless asked."""
