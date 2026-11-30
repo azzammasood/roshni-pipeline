@@ -48,6 +48,7 @@ uv run roshni ask "question" [--json] [--model groq/<id>]  # Ask Roshni (GROQ_AP
 uv run roshni ask-eval [--model P/M] [--only ID] [--main] [--record]   # golden set; --record -> evals/ (weekly in publish)
 uv run roshni ask-prepared                     # prepared answers + today's digest -> export ask/
 uv run --group mcp roshni mcp [--bundle DIR]   # MCP server over stdio (docs/mcp.md)
+uv run roshni probe-models [--model P/M]       # every chain model through 3 golden items (CI: probe-models.yml)
 uv run roshni heal --snapshots STORE [--apply]          # parser header drift -> gated aliases (docs/parser-healing.md)
 uv run roshni heal-eval --snapshots STORE [--model P/M] [--main] [--record]   # chaos eval; --record -> evals/
 docker compose -f airflow/docker-compose.yml up --build    # Airflow showcase on :8080 (manual DAG)
@@ -149,4 +150,5 @@ data-sources/          hand-downloaded, git-ignored, not managed by code
 - Ask for laymen + diagram (2026-11-27, owner): personal questions ("Will I get load shedding today?") routed in the browser (lib/ask/intent.ts) to the schedule engine for the pinned feeder, no model; technical "How an answer is made"; AiDiagram (tool and model marks) on /ask/ and /architecture/.
 - AI features round 2 (2026-11-27, owner, one Groq account): follow-ups (server-held context), votes, trace, code-chosen charts, voice; golden set 104 with paraphrases scored in daily slices (7-day score + 95% CI on /health/, export 1.12.0); prepared answers (`roshni ask-prepared`) for examples, equity "Explain this" and the busy fallback.
 - Reviewer round (2026-11-28, owner): Next 16.4.6; prepared answers checked against references; grouped eval interval (export 1.14.0); Sunday backup-model evals; router golden test; news-places labelled set; Playwright e2e in CI; ask-health watchdog; opt-in question sharing (needs ASK_ADMIN_TOKEN); Urdu answers (check_prose_ur, parity); MCP via uvx.
+- Turnstile + model probe (2026-11-30, owner): Worker needs a Turnstile token before a question (TURNSTILE_SECRET secret, TURNSTILE_SITE_KEY variable; checked live in the owner's browser); `roshni probe-models` / probe-models.yml (Saturdays) checks every chain model; worker-deploy copies OPENROUTER_API_KEY.
 - Backend complete. Frontend kickoff (2026-10-11): Next.js static export, English first with Urdu-ready i18n/RTL, no map in v1; hosted from the public repo roshni-site (2026-10-12).
