@@ -15,8 +15,8 @@
       "recovered": 27,
       "healed_but_different": 0,
       "failed": 0,
-      "tokens_total": 53902,
-      "latency_mean_s": 1.05
+      "tokens_total": 53945,
+      "latency_mean_s": 0.87
     },
     {
       "model": "groq/openai/gpt-oss-120b",
