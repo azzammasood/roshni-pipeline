@@ -15,8 +15,8 @@
       "recovered": 27,
       "healed_but_different": 0,
       "failed": 0,
-      "tokens_total": 53716,
-      "latency_mean_s": 0.81
+      "tokens_total": 53902,
+      "latency_mean_s": 1.05
     },
     {
       "model": "groq/openai/gpt-oss-120b",
@@ -28,7 +28,7 @@
       "latency_mean_s": 0.95
     }
   ],
-  "run_on": "2026-11-26",
+  "run_on": "2026-11-30",
   "workbooks": 9,
   "scenarios": [
     "renamed",
@@ -59,6 +59,13 @@
     },
     {
       "date": "2026-11-26",
+      "model": "groq/qwen/qwen3.8-27b",
+      "passed": 27,
+      "total": 27,
+      "score_pct": 100.0
+    },
+    {
+      "date": "2026-11-30",
       "model": "groq/qwen/qwen3.8-27b",
       "passed": 27,
       "total": 27,
