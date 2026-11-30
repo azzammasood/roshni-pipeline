@@ -45,6 +45,10 @@ Reply with one JSON object only:
 {{"answerable": true|false, "sql": "<one SELECT, or null>", "reason": "<one short sentence>"}}
 - answerable=false (sql null) when the tables cannot answer it: measured/actual outages,
   forecasts, causes or motives, individual consumers, income or wealth, other countries.
+- A question about a value the data does not contain (a number of scheduled hours, a category,
+  a month or a year missing from a column's listed Values) is still answerable: return that
+  column's existing values with their counts `n`, so the answer can say there are none and
+  show what the data has. Do not refuse it and do not filter on the missing value.
 - Use only listed tables and columns; no SELECT *; alias every computed column in snake_case.
 - When aggregating, also return the number of rows behind each figure as `n`.
 - Round averages and percentages to 1 decimal place. Limit to at most 20 rows unless asked."""
@@ -58,7 +62,10 @@ Rules, all mandatory:
 3. These are published schedules or reported figures, never measured or actual outages.
 4. Plain text, no lists, no headings, no markdown table.
 5. Describe only the rows returned. When the query keeps the top rows (a LIMIT), do not call a
-   row the only one of its kind."""
+   row the only one of its kind.
+6. When the question asks about a value that is not in the result, begin with "None" and say
+   what the result does contain, e.g. "None: every listed feeder is scheduled for {r1_hours} or
+   {r2_hours} hours a day." """
 
 
 @dataclass
@@ -150,7 +157,7 @@ def check_prose(text: str, facts: dict[str, str], question: str = "") -> list[st
 NARRATOR_UR = (
     NARRATOR
     + """
-5. Write in Urdu, in Urdu script. Keep every placeholder exactly as given, e.g. {r1_ibc}; do not
+7. Write in Urdu, in Urdu script. Keep every placeholder exactly as given, e.g. {r1_ibc}; do not
    translate, transliterate or repeat a value. No digits of any script and no Urdu number words."""
 )
 _UR = "\u0600-\u06ff"
