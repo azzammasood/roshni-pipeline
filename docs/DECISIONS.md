@@ -2,6 +2,13 @@
 
 Newest first. Format: date — decision — why.
 
+## 2026-11-30 (a value the data does not contain is answered, not refused)
+- **Owner:** "How many K-Electric feeders are scheduled for 10 hours a day?" was refused ("Roshni's
+  data cannot answer that"), which is untrue: the data answers it (none). Planner rule: such a
+  question returns the column's existing values with counts; narrator rule 6: begin with "None"
+  and say what the data does contain. Golden item `ke_absent_hours` (with two paraphrases) and
+  the model probe now test it. Refusals stay for what the data truly cannot answer.
+
 ## 2026-11-30 (Turnstile, model probe)
 - **Owner set up Cloudflare Turnstile** (widget "Roshni Ask", hostname azzammasood.github.io,
   managed). The Worker verifies a single-use token (siteverify, hostname checked) before quota

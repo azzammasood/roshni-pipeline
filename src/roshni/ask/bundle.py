@@ -29,7 +29,7 @@ def _column(name: str, type_: str) -> str:
 def build_bundle(
     con: duckdb.DuckDBPyConnection, out: Path, layer: semantic.SemanticLayer | None = None
 ) -> dict:
-    layer = layer or semantic.load()
+    layer = (layer or semantic.load()).load_values(con)
     out.mkdir(parents=True, exist_ok=True)
     tables = {}
     for t in layer.tables.values():
@@ -59,6 +59,9 @@ def build_bundle(
             "guard": engine.FEEDBACK_GUARD,
         },
         "tables": tables,
+        # Known values of `values: auto` columns: the browser guard refuses a filter on a value
+        # that is not among them (sqlguard.absent_values).
+        "values": layer.values,
         "blocked_function_prefixes": list(sqlguard.BLOCKED_FUNC_PREFIXES),
         "max_rows": sqlguard.MAX_ROWS,
         "max_fact_rows": engine.MAX_FACT_ROWS,

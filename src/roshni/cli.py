@@ -594,7 +594,7 @@ def probe_models(
     from roshni.llm.chain import ChainConfig
 
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    ids = ["ke_hours_split", "ibc_most_feeders", "refuse_actual"]
+    ids = ["ke_hours_split", "ke_absent_hours", "refuse_actual"]
     items = [i for i in evaluate.load_items(paraphrases=False) if i["id"] in ids]
     cfg = ChainConfig.load()
     cfg.max_wait_s = 30

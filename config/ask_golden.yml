@@ -29,6 +29,18 @@ items:
       select scheduled_hours_per_day, count(*) as n from mart_ke_feeder_hours
       group by 1
 
+  - id: ke_absent_hours
+    # 2026-11-30 (owner): a value the data does not contain is answered, not refused: the
+    # existing schedules with their counts, so the answer can say "none" and show what exists.
+    question: How many listed K-Electric feeders are scheduled for ten hours a day?
+    paraphrases:
+      - "How many listed K-Electric feeders are scheduled for 10 hours a day"
+      - "Are any KE feeders on an eight-hour schedule?"
+    expect: answer
+    sql: >-
+      select scheduled_hours_per_day, count(*) as n from mart_ke_feeder_hours
+      group by 1
+
   - id: ke_category_mean_hours
     question: What is the average scheduled hours per day for each K-Electric loss category?
     paraphrases:

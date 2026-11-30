@@ -225,6 +225,64 @@
    ]
   }
  ],
+ "absent": {
+  "values": {
+   "mart_ke_feeder_hours": {
+    "scheduled_hours_per_day": [
+     "6",
+     "12"
+    ],
+    "category": [
+     "high",
+     "low"
+    ]
+   },
+   "dim_feeder": {
+    "circle": [
+     "attock",
+     "islamabad"
+    ]
+   }
+  },
+  "cases": [
+   {
+    "sql": "select count(*) as n from mart_ke_feeder_hours where scheduled_hours_per_day = 10",
+    "ast": "{\"error\":false,\"statements\":[{\"named_param_map\":[],\"node\":{\"aggregate_handling\":\"STANDARD_HANDLING\",\"cte_map\":{\"map\":[]},\"from_table\":{\"alias\":\"\",\"at_clause\":null,\"catalog_name\":\"\",\"column_name_alias\":[],\"query_location\":26,\"sample\":null,\"schema_name\":\"\",\"table_name\":\"mart_ke_feeder_hours\",\"type\":\"BASE_TABLE\"},\"group_expressions\":[],\"group_sets\":[],\"having\":null,\"modifiers\":[],\"qualify\":null,\"sample\":null,\"select_list\":[{\"alias\":\"n\",\"catalog\":\"\",\"children\":[],\"class\":\"FUNCTION\",\"distinct\":false,\"export_state\":false,\"filter\":null,\"function_name\":\"count_star\",\"is_operator\":false,\"order_bys\":{\"orders\":[],\"type\":\"ORDER_MODIFIER\"},\"query_location\":7,\"schema\":\"\",\"type\":\"FUNCTION\"}],\"type\":\"SELECT_NODE\",\"where_clause\":{\"alias\":\"\",\"class\":\"COMPARISON\",\"left\":{\"alias\":\"\",\"class\":\"COLUMN_REF\",\"column_names\":[\"scheduled_hours_per_day\"],\"query_location\":53,\"type\":\"COLUMN_REF\"},\"query_location\":77,\"right\":{\"alias\":\"\",\"class\":\"CONSTANT\",\"query_location\":79,\"type\":\"VALUE_CONSTANT\",\"value\":{\"is_null\":false,\"type\":{\"id\":\"INTEGER\",\"type_info\":null},\"value\":10}},\"type\":\"COMPARE_EQUAL\"}}}]}",
+    "problems": [
+     "value 10 is not in scheduled_hours_per_day (its values: 6, 12): do not filter on it; group by scheduled_hours_per_day and return each value with its count n"
+    ]
+   },
+   {
+    "sql": "select count(*) as n from mart_ke_feeder_hours where scheduled_hours_per_day = 12",
+    "ast": "{\"error\":false,\"statements\":[{\"named_param_map\":[],\"node\":{\"aggregate_handling\":\"STANDARD_HANDLING\",\"cte_map\":{\"map\":[]},\"from_table\":{\"alias\":\"\",\"at_clause\":null,\"catalog_name\":\"\",\"column_name_alias\":[],\"query_location\":26,\"sample\":null,\"schema_name\":\"\",\"table_name\":\"mart_ke_feeder_hours\",\"type\":\"BASE_TABLE\"},\"group_expressions\":[],\"group_sets\":[],\"having\":null,\"modifiers\":[],\"qualify\":null,\"sample\":null,\"select_list\":[{\"alias\":\"n\",\"catalog\":\"\",\"children\":[],\"class\":\"FUNCTION\",\"distinct\":false,\"export_state\":false,\"filter\":null,\"function_name\":\"count_star\",\"is_operator\":false,\"order_bys\":{\"orders\":[],\"type\":\"ORDER_MODIFIER\"},\"query_location\":7,\"schema\":\"\",\"type\":\"FUNCTION\"}],\"type\":\"SELECT_NODE\",\"where_clause\":{\"alias\":\"\",\"class\":\"COMPARISON\",\"left\":{\"alias\":\"\",\"class\":\"COLUMN_REF\",\"column_names\":[\"scheduled_hours_per_day\"],\"query_location\":53,\"type\":\"COLUMN_REF\"},\"query_location\":77,\"right\":{\"alias\":\"\",\"class\":\"CONSTANT\",\"query_location\":79,\"type\":\"VALUE_CONSTANT\",\"value\":{\"is_null\":false,\"type\":{\"id\":\"INTEGER\",\"type_info\":null},\"value\":12}},\"type\":\"COMPARE_EQUAL\"}}}]}",
+    "problems": []
+   },
+   {
+    "sql": "select count(*) as n from mart_ke_feeder_hours where 12.0 = scheduled_hours_per_day",
+    "ast": "{\"error\":false,\"statements\":[{\"named_param_map\":[],\"node\":{\"aggregate_handling\":\"STANDARD_HANDLING\",\"cte_map\":{\"map\":[]},\"from_table\":{\"alias\":\"\",\"at_clause\":null,\"catalog_name\":\"\",\"column_name_alias\":[],\"query_location\":26,\"sample\":null,\"schema_name\":\"\",\"table_name\":\"mart_ke_feeder_hours\",\"type\":\"BASE_TABLE\"},\"group_expressions\":[],\"group_sets\":[],\"having\":null,\"modifiers\":[],\"qualify\":null,\"sample\":null,\"select_list\":[{\"alias\":\"n\",\"catalog\":\"\",\"children\":[],\"class\":\"FUNCTION\",\"distinct\":false,\"export_state\":false,\"filter\":null,\"function_name\":\"count_star\",\"is_operator\":false,\"order_bys\":{\"orders\":[],\"type\":\"ORDER_MODIFIER\"},\"query_location\":7,\"schema\":\"\",\"type\":\"FUNCTION\"}],\"type\":\"SELECT_NODE\",\"where_clause\":{\"alias\":\"\",\"class\":\"COMPARISON\",\"left\":{\"alias\":\"\",\"class\":\"CONSTANT\",\"query_location\":53,\"type\":\"VALUE_CONSTANT\",\"value\":{\"is_null\":false,\"type\":{\"id\":\"DECIMAL\",\"type_info\":{\"alias\":\"\",\"extension_info\":null,\"scale\":1,\"type\":\"DECIMAL_TYPE_INFO\",\"width\":3}},\"value\":120}},\"query_location\":58,\"right\":{\"alias\":\"\",\"class\":\"COLUMN_REF\",\"column_names\":[\"scheduled_hours_per_day\"],\"query_location\":60,\"type\":\"COLUMN_REF\"},\"type\":\"COMPARE_EQUAL\"}}}]}",
+    "problems": []
+   },
+   {
+    "sql": "select count(*) as n from mart_ke_feeder_hours where category in ('High', 'mid')",
+    "ast": "{\"error\":false,\"statements\":[{\"named_param_map\":[],\"node\":{\"aggregate_handling\":\"STANDARD_HANDLING\",\"cte_map\":{\"map\":[]},\"from_table\":{\"alias\":\"\",\"at_clause\":null,\"catalog_name\":\"\",\"column_name_alias\":[],\"query_location\":26,\"sample\":null,\"schema_name\":\"\",\"table_name\":\"mart_ke_feeder_hours\",\"type\":\"BASE_TABLE\"},\"group_expressions\":[],\"group_sets\":[],\"having\":null,\"modifiers\":[],\"qualify\":null,\"sample\":null,\"select_list\":[{\"alias\":\"n\",\"catalog\":\"\",\"children\":[],\"class\":\"FUNCTION\",\"distinct\":false,\"export_state\":false,\"filter\":null,\"function_name\":\"count_star\",\"is_operator\":false,\"order_bys\":{\"orders\":[],\"type\":\"ORDER_MODIFIER\"},\"query_location\":7,\"schema\":\"\",\"type\":\"FUNCTION\"}],\"type\":\"SELECT_NODE\",\"where_clause\":{\"alias\":\"\",\"children\":[{\"alias\":\"\",\"class\":\"COLUMN_REF\",\"column_names\":[\"category\"],\"query_location\":53,\"type\":\"COLUMN_REF\"},{\"alias\":\"\",\"class\":\"CONSTANT\",\"query_location\":66,\"type\":\"VALUE_CONSTANT\",\"value\":{\"is_null\":false,\"type\":{\"id\":\"VARCHAR\",\"type_info\":null},\"value\":\"High\"}},{\"alias\":\"\",\"class\":\"CONSTANT\",\"query_location\":74,\"type\":\"VALUE_CONSTANT\",\"value\":{\"is_null\":false,\"type\":{\"id\":\"VARCHAR\",\"type_info\":null},\"value\":\"mid\"}}],\"class\":\"OPERATOR\",\"query_location\":62,\"type\":\"COMPARE_IN\"}}}]}",
+    "problems": [
+     "value mid is not in category (its values: high, low): do not filter on it; group by category and return each value with its count n"
+    ]
+   },
+   {
+    "sql": "select count(*) as n from dim_feeder where circle = 'lahore'",
+    "ast": "{\"error\":false,\"statements\":[{\"named_param_map\":[],\"node\":{\"aggregate_handling\":\"STANDARD_HANDLING\",\"cte_map\":{\"map\":[]},\"from_table\":{\"alias\":\"\",\"at_clause\":null,\"catalog_name\":\"\",\"column_name_alias\":[],\"query_location\":26,\"sample\":null,\"schema_name\":\"\",\"table_name\":\"dim_feeder\",\"type\":\"BASE_TABLE\"},\"group_expressions\":[],\"group_sets\":[],\"having\":null,\"modifiers\":[],\"qualify\":null,\"sample\":null,\"select_list\":[{\"alias\":\"n\",\"catalog\":\"\",\"children\":[],\"class\":\"FUNCTION\",\"distinct\":false,\"export_state\":false,\"filter\":null,\"function_name\":\"count_star\",\"is_operator\":false,\"order_bys\":{\"orders\":[],\"type\":\"ORDER_MODIFIER\"},\"query_location\":7,\"schema\":\"\",\"type\":\"FUNCTION\"}],\"type\":\"SELECT_NODE\",\"where_clause\":{\"alias\":\"\",\"class\":\"COMPARISON\",\"left\":{\"alias\":\"\",\"class\":\"COLUMN_REF\",\"column_names\":[\"circle\"],\"query_location\":43,\"type\":\"COLUMN_REF\"},\"query_location\":50,\"right\":{\"alias\":\"\",\"class\":\"CONSTANT\",\"query_location\":52,\"type\":\"VALUE_CONSTANT\",\"value\":{\"is_null\":false,\"type\":{\"id\":\"VARCHAR\",\"type_info\":null},\"value\":\"lahore\"}},\"type\":\"COMPARE_EQUAL\"}}}]}",
+    "problems": [
+     "value lahore is not in circle (its values: attock, islamabad): do not filter on it; group by circle and return each value with its count n"
+    ]
+   },
+   {
+    "sql": "select scheduled_hours_per_day, count(*) as n from mart_ke_feeder_hours group by 1",
+    "ast": "{\"error\":false,\"statements\":[{\"named_param_map\":[],\"node\":{\"aggregate_handling\":\"STANDARD_HANDLING\",\"cte_map\":{\"map\":[]},\"from_table\":{\"alias\":\"\",\"at_clause\":null,\"catalog_name\":\"\",\"column_name_alias\":[],\"query_location\":51,\"sample\":null,\"schema_name\":\"\",\"table_name\":\"mart_ke_feeder_hours\",\"type\":\"BASE_TABLE\"},\"group_expressions\":[{\"alias\":\"\",\"class\":\"CONSTANT\",\"query_location\":81,\"type\":\"VALUE_CONSTANT\",\"value\":{\"is_null\":false,\"type\":{\"id\":\"INTEGER\",\"type_info\":null},\"value\":1}}],\"group_sets\":[[0]],\"having\":null,\"modifiers\":[],\"qualify\":null,\"sample\":null,\"select_list\":[{\"alias\":\"\",\"class\":\"COLUMN_REF\",\"column_names\":[\"scheduled_hours_per_day\"],\"query_location\":7,\"type\":\"COLUMN_REF\"},{\"alias\":\"n\",\"catalog\":\"\",\"children\":[],\"class\":\"FUNCTION\",\"distinct\":false,\"export_state\":false,\"filter\":null,\"function_name\":\"count_star\",\"is_operator\":false,\"order_bys\":{\"orders\":[],\"type\":\"ORDER_MODIFIER\"},\"query_location\":32,\"schema\":\"\",\"type\":\"FUNCTION\"}],\"type\":\"SELECT_NODE\",\"where_clause\":null}}]}",
+    "problems": []
+   }
+  ]
+ },
  "fmt": [
   {
    "value": 10.25,
@@ -488,6 +546,21 @@
    "sql": "select count(*) as n from mart_ke_feeder_hours",
    "ok": true,
    "ast": "{\"error\":false,\"statements\":[{\"named_param_map\":[],\"node\":{\"aggregate_handling\":\"STANDARD_HANDLING\",\"cte_map\":{\"map\":[]},\"from_table\":{\"alias\":\"\",\"at_clause\":null,\"catalog_name\":\"\",\"column_name_alias\":[],\"query_location\":26,\"sample\":null,\"schema_name\":\"\",\"table_name\":\"mart_ke_feeder_hours\",\"type\":\"BASE_TABLE\"},\"group_expressions\":[],\"group_sets\":[],\"having\":null,\"modifiers\":[],\"qualify\":null,\"sample\":null,\"select_list\":[{\"alias\":\"n\",\"catalog\":\"\",\"children\":[],\"class\":\"FUNCTION\",\"distinct\":false,\"export_state\":false,\"filter\":null,\"function_name\":\"count_star\",\"is_operator\":false,\"order_bys\":{\"orders\":[],\"type\":\"ORDER_MODIFIER\"},\"query_location\":7,\"schema\":\"\",\"type\":\"FUNCTION\"}],\"type\":\"SELECT_NODE\",\"where_clause\":null}}]}"
+  },
+  {
+   "sql": "select scheduled_hours_per_day, count(*) as n from mart_ke_feeder_hours group by 1",
+   "ok": true,
+   "ast": "{\"error\":false,\"statements\":[{\"named_param_map\":[],\"node\":{\"aggregate_handling\":\"STANDARD_HANDLING\",\"cte_map\":{\"map\":[]},\"from_table\":{\"alias\":\"\",\"at_clause\":null,\"catalog_name\":\"\",\"column_name_alias\":[],\"query_location\":51,\"sample\":null,\"schema_name\":\"\",\"table_name\":\"mart_ke_feeder_hours\",\"type\":\"BASE_TABLE\"},\"group_expressions\":[{\"alias\":\"\",\"class\":\"CONSTANT\",\"query_location\":81,\"type\":\"VALUE_CONSTANT\",\"value\":{\"is_null\":false,\"type\":{\"id\":\"INTEGER\",\"type_info\":null},\"value\":1}}],\"group_sets\":[[0]],\"having\":null,\"modifiers\":[],\"qualify\":null,\"sample\":null,\"select_list\":[{\"alias\":\"\",\"class\":\"COLUMN_REF\",\"column_names\":[\"scheduled_hours_per_day\"],\"query_location\":7,\"type\":\"COLUMN_REF\"},{\"alias\":\"n\",\"catalog\":\"\",\"children\":[],\"class\":\"FUNCTION\",\"distinct\":false,\"export_state\":false,\"filter\":null,\"function_name\":\"count_star\",\"is_operator\":false,\"order_bys\":{\"orders\":[],\"type\":\"ORDER_MODIFIER\"},\"query_location\":32,\"schema\":\"\",\"type\":\"FUNCTION\"}],\"type\":\"SELECT_NODE\",\"where_clause\":null}}]}"
+  },
+  {
+   "sql": "select scheduled_hours_per_day, count(*) as n from mart_ke_feeder_hours group by 1",
+   "ok": true,
+   "ast": "{\"error\":false,\"statements\":[{\"named_param_map\":[],\"node\":{\"aggregate_handling\":\"STANDARD_HANDLING\",\"cte_map\":{\"map\":[]},\"from_table\":{\"alias\":\"\",\"at_clause\":null,\"catalog_name\":\"\",\"column_name_alias\":[],\"query_location\":51,\"sample\":null,\"schema_name\":\"\",\"table_name\":\"mart_ke_feeder_hours\",\"type\":\"BASE_TABLE\"},\"group_expressions\":[{\"alias\":\"\",\"class\":\"CONSTANT\",\"query_location\":81,\"type\":\"VALUE_CONSTANT\",\"value\":{\"is_null\":false,\"type\":{\"id\":\"INTEGER\",\"type_info\":null},\"value\":1}}],\"group_sets\":[[0]],\"having\":null,\"modifiers\":[],\"qualify\":null,\"sample\":null,\"select_list\":[{\"alias\":\"\",\"class\":\"COLUMN_REF\",\"column_names\":[\"scheduled_hours_per_day\"],\"query_location\":7,\"type\":\"COLUMN_REF\"},{\"alias\":\"n\",\"catalog\":\"\",\"children\":[],\"class\":\"FUNCTION\",\"distinct\":false,\"export_state\":false,\"filter\":null,\"function_name\":\"count_star\",\"is_operator\":false,\"order_bys\":{\"orders\":[],\"type\":\"ORDER_MODIFIER\"},\"query_location\":32,\"schema\":\"\",\"type\":\"FUNCTION\"}],\"type\":\"SELECT_NODE\",\"where_clause\":null}}]}"
+  },
+  {
+   "sql": "select scheduled_hours_per_day, count(*) as n from mart_ke_feeder_hours group by 1",
+   "ok": true,
+   "ast": "{\"error\":false,\"statements\":[{\"named_param_map\":[],\"node\":{\"aggregate_handling\":\"STANDARD_HANDLING\",\"cte_map\":{\"map\":[]},\"from_table\":{\"alias\":\"\",\"at_clause\":null,\"catalog_name\":\"\",\"column_name_alias\":[],\"query_location\":51,\"sample\":null,\"schema_name\":\"\",\"table_name\":\"mart_ke_feeder_hours\",\"type\":\"BASE_TABLE\"},\"group_expressions\":[{\"alias\":\"\",\"class\":\"CONSTANT\",\"query_location\":81,\"type\":\"VALUE_CONSTANT\",\"value\":{\"is_null\":false,\"type\":{\"id\":\"INTEGER\",\"type_info\":null},\"value\":1}}],\"group_sets\":[[0]],\"having\":null,\"modifiers\":[],\"qualify\":null,\"sample\":null,\"select_list\":[{\"alias\":\"\",\"class\":\"COLUMN_REF\",\"column_names\":[\"scheduled_hours_per_day\"],\"query_location\":7,\"type\":\"COLUMN_REF\"},{\"alias\":\"n\",\"catalog\":\"\",\"children\":[],\"class\":\"FUNCTION\",\"distinct\":false,\"export_state\":false,\"filter\":null,\"function_name\":\"count_star\",\"is_operator\":false,\"order_bys\":{\"orders\":[],\"type\":\"ORDER_MODIFIER\"},\"query_location\":32,\"schema\":\"\",\"type\":\"FUNCTION\"}],\"type\":\"SELECT_NODE\",\"where_clause\":null}}]}"
   },
   {
    "sql": "select scheduled_hours_per_day, count(*) as n from mart_ke_feeder_hours group by 1",

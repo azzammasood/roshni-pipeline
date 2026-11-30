@@ -32,6 +32,29 @@ class Table:
 class SemanticLayer:
     rules: list[str]
     tables: dict[str, Table]
+    # table -> column -> distinct values (as shown to the planner) for `values: auto` columns;
+    # filled by load_values(). The SQL guard refuses a filter on a value not in this list.
+    values: dict[str, dict[str, list[str]]] = field(default_factory=dict)
+
+    def load_values(self, con: duckdb.DuckDBPyConnection) -> "SemanticLayer":
+        if self.values:
+            return self
+        from roshni.ask.engine import fmt
+
+        for t in self.tables.values():
+            for c in t.columns.values():
+                if not c.auto_values:
+                    continue
+                try:
+                    rows = con.execute(
+                        f'select distinct "{c.name}" from {t.name} '  # allowlisted names
+                        f'where "{c.name}" is not null order by 1 limit 26'
+                    ).fetchall()
+                except duckdb.Error:
+                    continue
+                if len(rows) <= 25:
+                    self.values.setdefault(t.name, {})[c.name] = [fmt(r[0]) for r in rows]
+        return self
 
     def allowed_columns(self, tables: set[str] | None = None) -> set[str]:
         names = tables if tables is not None else set(self.tables)

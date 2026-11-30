@@ -15,6 +15,8 @@ export type AskContext = {
   built_at: string | null;
   tables: Record<string, { file: string; rows: number; columns: string[]; caveats: string[] }>;
   blocked_function_prefixes: string[];
+  /** Known values of `values: auto` columns (bundle since 2026-11-30). */
+  values?: Record<string, Record<string, string[]>>;
   max_rows: number;
   max_fact_rows: number;
   max_question_chars: number;
@@ -22,7 +24,11 @@ export type AskContext = {
 
 export type Result = { columns: string[]; kinds: Kind[]; raw: (string | null)[][]; rows: string[][]; truncated: boolean };
 
-export const allowOf = (ctx: AskContext): Allow => ({ tables: ctx.tables, blocked: ctx.blocked_function_prefixes });
+export const allowOf = (ctx: AskContext): Allow => ({
+  tables: ctx.tables,
+  blocked: ctx.blocked_function_prefixes,
+  values: ctx.values,
+});
 
 const ident = (s: string) => `"${s.replace(/"/g, '""')}"`;
 
