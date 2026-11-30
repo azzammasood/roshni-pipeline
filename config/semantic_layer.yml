@@ -39,7 +39,7 @@ tables:
       category: {values: auto}
       atc_loss_pct: {}
       schedule_match_confidence: {}
-      scheduled_hours_per_day: {}
+      scheduled_hours_per_day: {values: auto}
       effective_from: {}
     caveats:
       - K-Electric scheduled hours are a published schedule, not measured outages.

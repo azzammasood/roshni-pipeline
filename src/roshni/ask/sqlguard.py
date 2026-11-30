@@ -97,8 +97,55 @@ def check(sql: str, layer: SemanticLayer) -> Checked:
         if not isinstance(star.parent, exp.Count | exp.Column):
             problems.append("SELECT * is not allowed; name the columns")
 
+    problems += absent_values(tree, used, layer)
     problems = list(dict.fromkeys(problems))
     return Checked(not problems, problems, used, tree.sql(dialect="duckdb"))
+
+
+def _same(literal: str, value: str) -> bool:
+    try:
+        return float(literal) == float(value.replace(",", ""))
+    except ValueError:
+        return literal.strip().lower() == value.strip().lower()
+
+
+def absent_message(col: str, literal: str, values: list[str]) -> str:
+    """Shared with the browser guard (lib/ask/guard.ts): the replan feedback for a filter on a
+    value the data does not contain."""
+    return (f"value {literal} is not in {col} (its values: {', '.join(values)}): do not filter "
+            f"on it; group by {col} and return each value with its count n")  # fmt: skip
+
+
+def absent_values(tree: exp.Expression, used: set[str], layer: SemanticLayer) -> list[str]:
+    """A filter `col = literal` or `col IN (...)` on a value that is not among the column's
+    known values (layer.values): the answer would be an empty or zero count where the honest
+    answer is "none, and here is what exists"."""
+    out: list[str] = []
+    if not layer.values:
+        return out
+
+    def known(col: str) -> list[str] | None:
+        tables = [t for t in used if col in layer.tables[t].columns]
+        if not tables or any(col not in layer.values.get(t, {}) for t in tables):
+            return None
+        return list(dict.fromkeys(v for t in sorted(tables) for v in layer.values[t][col]))
+
+    pairs: list[tuple[exp.Column, exp.Literal]] = []
+    for eq in tree.find_all(exp.EQ):
+        a, b = eq.this, eq.expression
+        if isinstance(a, exp.Column) and isinstance(b, exp.Literal):
+            pairs.append((a, b))
+        elif isinstance(b, exp.Column) and isinstance(a, exp.Literal):
+            pairs.append((b, a))
+    for i in tree.find_all(exp.In):
+        if isinstance(i.this, exp.Column):
+            pairs += [(i.this, e) for e in i.expressions if isinstance(e, exp.Literal)]
+    for col, lit in pairs:
+        name = col.name.lower()
+        values = known(name)
+        if values is not None and not any(_same(lit.this, v) for v in values):
+            out.append(absent_message(name, lit.this, values))
+    return out
 
 
 @dataclass

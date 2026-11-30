@@ -234,7 +234,7 @@ def ask(
     narrate: bool = True,
     transport: httpx.BaseTransport | None = None,
 ) -> AskResult:
-    layer = layer or semantic.load()
+    layer = (layer or semantic.load()).load_values(con)
     out = AskResult(question=question.strip(), status="failed")
     if not out.question or len(out.question) > 500:
         out.reason = "Questions must be 1 to 500 characters."

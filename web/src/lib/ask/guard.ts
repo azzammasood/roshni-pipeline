@@ -3,7 +3,23 @@
 // PRAGMA, ATTACH and COPY fail before these checks. Verdicts are pinned against Python in
 // tests/fixtures/ask_parity.json (every golden reference query included).
 
-export type Allow = { tables: Record<string, { columns: string[] }>; blocked: string[] };
+export type Allow = {
+  tables: Record<string, { columns: string[] }>;
+  blocked: string[];
+  /** table -> column -> known values (bundle `values`, sqlguard.absent_values). */
+  values?: Record<string, Record<string, string[]>>;
+};
+
+const same = (literal: string, value: string) => {
+  const a = Number(literal);
+  const b = Number(value.replace(/,/g, ""));
+  if (literal.trim() !== "" && !Number.isNaN(a) && !Number.isNaN(b)) return a === b;
+  return literal.trim().toLowerCase() === value.trim().toLowerCase();
+};
+
+/** Same text as sqlguard.absent_message (Python). */
+export const absentMessage = (col: string, literal: string, values: string[]) =>
+  `value ${literal} is not in ${col} (its values: ${values.join(", ")}): do not filter on it; group by ${col} and return each value with its count n`;
 export type Verdict = { ok: boolean; problems: string[]; tables: string[] };
 
 type Node = Record<string, unknown>;
@@ -68,6 +84,35 @@ export function checkAst(serialized: string, allow: Allow): Verdict {
       columns.push(String(n.column_names.at(-1)).toLowerCase());
     }
   });
+
+  // A filter on a value the column does not contain (col = literal, col IN (...)).
+  const filters: [string, string][] = [];
+  const colOf = (x: unknown) =>
+    isNode(x) && x.class === "COLUMN_REF" && Array.isArray(x.column_names) ? String(x.column_names.at(-1)).toLowerCase() : null;
+  const litOf = (x: unknown): string | null => {
+    if (!isNode(x) || x.class !== "CONSTANT" || !isNode(x.value) || x.value.is_null) return null;
+    const t = isNode(x.value.type) ? x.value.type : {};
+    const scale = isNode(t.type_info) ? Number(t.type_info.scale ?? 0) : 0;
+    // DuckDB serializes DECIMAL 12.0 as 120 with scale 1; print it as the query wrote it.
+    return t.id === "DECIMAL" && scale > 0 ? (Number(x.value.value) / 10 ** scale).toFixed(scale) : String(x.value.value);
+  };
+  walk(statements, (n) => {
+    if (n.type === "COMPARE_EQUAL") {
+      const [c, l] = colOf(n.left) ? [colOf(n.left), litOf(n.right)] : [colOf(n.right), litOf(n.left)];
+      if (c && l !== null) filters.push([c, l]);
+    } else if (n.type === "COMPARE_IN" && Array.isArray(n.children)) {
+      const c = colOf(n.children[0]);
+      if (c) for (const x of n.children.slice(1)) if (litOf(x) !== null) filters.push([c, litOf(x)!]);
+    }
+  });
+  if (allow.values) {
+    for (const [c, l] of filters) {
+      const tables = [...used].filter((t) => allow.tables[t].columns.map((x) => x.toLowerCase()).includes(c)).sort();
+      if (!tables.length || tables.some((t) => !allow.values![t]?.[c])) continue;
+      const values = [...new Set(tables.flatMap((t) => allow.values![t][c]))];
+      if (!values.some((v) => same(l, v))) problems.push(absentMessage(c, l, values));
+    }
+  }
 
   const allowed = new Set([...used].flatMap((t) => allow.tables[t].columns.map((c) => c.toLowerCase())));
   const scope = used.size ? JSON.stringify([...used].sort()) : "these tables";

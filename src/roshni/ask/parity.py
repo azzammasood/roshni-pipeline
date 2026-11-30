@@ -107,6 +107,20 @@ PROSE_UR = [
 ]
 
 
+ABSENT_VALUES = {
+    "mart_ke_feeder_hours": {"scheduled_hours_per_day": ["6", "12"], "category": ["high", "low"]},
+    "dim_feeder": {"circle": ["attock", "islamabad"]},
+}
+ABSENT_SQL = [
+    "select count(*) as n from mart_ke_feeder_hours where scheduled_hours_per_day = 10",
+    "select count(*) as n from mart_ke_feeder_hours where scheduled_hours_per_day = 12",
+    "select count(*) as n from mart_ke_feeder_hours where 12.0 = scheduled_hours_per_day",
+    "select count(*) as n from mart_ke_feeder_hours where category in ('High', 'mid')",
+    "select count(*) as n from dim_feeder where circle = 'lahore'",
+    "select scheduled_hours_per_day, count(*) as n from mart_ke_feeder_hours group by 1",
+]
+
+
 def cases() -> dict:
     layer = semantic.load()
     golden = [it["sql"] for it in evaluate.load_items() if it["expect"] == "answer"]
@@ -120,6 +134,10 @@ def cases() -> dict:
             {"text": t, "question": q, "problems": engine.check_prose_ur(t, FACTS, q)}
             for t, q in PROSE_UR
         ],
+        "absent": {
+            "values": ABSENT_VALUES,
+            "cases": [{"sql": q, "ast": serialize(q), "problems": _absent(q)} for q in ABSENT_SQL],
+        },
         "fmt": [
             {
                 "value": v,
@@ -134,6 +152,12 @@ def cases() -> dict:
             for q in [*SQL, *golden]
         ],
     }
+
+
+def _absent(sql: str) -> list[str]:
+    layer = semantic.load()
+    layer.values = ABSENT_VALUES
+    return sqlguard.check(sql, layer).problems
 
 
 def write(path: Path = PARITY_FILE) -> Path:

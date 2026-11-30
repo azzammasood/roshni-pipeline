@@ -4,7 +4,8 @@ import { beforeAll, describe, expect, it } from "vitest";
 import parity from "../../../../tests/fixtures/ask_parity.json";
 import { type Kind, factsFrom, fmt, render, slug } from "./format";
 import { nodeDb } from "./nodeDb.test-helper";
-import { type AskContext, type Db, type Serialize, guard, loadTables, run } from "./runner";
+import { checkAst } from "./guard";
+import { type AskContext, type Db, type Serialize, allowOf, guard, loadTables, run } from "./runner";
 import { type Api, type PlanReply, askQuestion } from "./session";
 
 // Allowlist of the real semantic layer (the same lists build into ask/context.json).
@@ -66,6 +67,15 @@ const fromParity: Serialize = async (sql) => {
   if (!t) throw new Error(`no parse tree in the parity file for: ${sql}`);
   return t;
 };
+
+describe("absent filter values match Python (sqlguard.absent_values)", () => {
+  for (const c of parity.absent.cases) {
+    it(c.sql.slice(0, 90), () => {
+      const v = checkAst(c.ast, { ...allowOf(CTX), values: parity.absent.values });
+      expect(v.problems).toEqual(c.problems);
+    });
+  }
+});
 
 describe("SQL guard matches Python on every parity case (DuckDB's own parser)", () => {
   for (const c of parity.sql) {
