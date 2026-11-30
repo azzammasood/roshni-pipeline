@@ -156,6 +156,9 @@ jobs:
           git commit -q -m "chore(review): automatic review decisions, effective dates, parser aliases and eval records [skip ci]"
           for attempt in 1 2 3; do
             if git pull -q --rebase origin main && git push -q origin HEAD:main; then exit 0; fi
+            # A conflicting rebase (another run pushed the same seeds/evals) must not leave
+            # conflict markers for the export step: go back to this run's own commit.
+            git rebase --abort 2>/dev/null || true
             sleep 5
           done
           echo "::warning::could not push review decisions; they will be re-made next run"
