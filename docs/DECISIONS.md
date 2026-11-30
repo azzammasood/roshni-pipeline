@@ -2,6 +2,16 @@
 
 Newest first. Format: date — decision — why.
 
+## 2026-11-30 (Turnstile, model probe)
+- **Owner set up Cloudflare Turnstile** (widget "Roshni Ask", hostname azzammasood.github.io,
+  managed). The Worker verifies a single-use token (siteverify, hostname checked) before quota
+  or models; failures return `challenge` and are counted. Prepared answers and personal schedule
+  questions never need it. Checked live: a question from the owner's browser passed invisibly;
+  requests without or with a forged token were refused at no cost.
+- **Model probe** (`roshni probe-models`, Saturdays): found the Worker had no OpenRouter key
+  (fixed in worker-deploy) and that Gemma 4's free endpoint is mostly rate-limited upstream
+  (HTTP 429); it fails fast, so the chain moves on to Nemotron. Order kept.
+
 ## 2026-11-28 (reviewer round: correctness, measurement, Urdu answers)
 - **Next.js 16.4.6** (critical advisories in 16.4.0 for the image optimizer and Server Actions; the
   static site used neither, but `npm audit` must be clean).
