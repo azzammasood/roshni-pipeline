@@ -28,12 +28,12 @@ import { ScrollRegion } from "@/components/ScrollRegion";
 
 // From the golden set (config/ask_golden.yml): each is known to have an answer in the data.
 // The first is the everyday question; it goes to the schedule engine (lib/ask/intent.ts).
-const EXAMPLES: { tag: string; q: string }[] = [
-  { tag: "Your feeder", q: "Will I get load shedding today?" },
-  { tag: "K-Electric", q: "Which K-Electric IBC area has the most listed feeders?" },
-  { tag: "K-Electric", q: "How many listed K-Electric feeders are scheduled for six hours a day, and how many for twelve?" },
-  { tag: "NEPRA", q: "Show K-Electric's NEPRA-reported load-shedding hours per day for every fiscal year." },
-  { tag: "IESCO", q: "What is the most common purpose given for IESCO maintenance windows?" },
+const EXAMPLES: { q: string }[] = [
+  { q: "Will I get load shedding today?" },
+  { q: "Which K-Electric IBC area has the most listed feeders?" },
+  { q: "How many listed K-Electric feeders are scheduled for six hours a day, and how many for twelve?" },
+  { q: "Show K-Electric's NEPRA-reported load-shedding hours per day for every fiscal year." },
+  { q: "What is the most common purpose given for IESCO maintenance windows?" },
 ];
 
 type T = Dictionary["ask"];
@@ -266,21 +266,9 @@ export function AskPanel({ locale, t, lt }: { locale: string; t: T; lt: LeadStri
             void submit(question);
           }}
         >
-          <div className="flex items-baseline justify-between gap-4 flex-wrap">
-            <label htmlFor="ask-q" className="kicker">
-              {t.label}
-            </label>
-            {remaining && (
-              <p className="ask-meter" aria-live="polite">
-                <span className="ask-meter-dots" aria-hidden="true">
-                  {Array.from({ length: Math.min(10, remaining.visitor_today) }, (_, i) => (
-                    <span key={i} />
-                  ))}
-                </span>
-                {fill(t.remaining, { v: n(remaining.visitor_today) }, locale)}
-              </p>
-            )}
-          </div>
+          <label htmlFor="ask-q" className="sr-only">
+            {t.label}
+          </label>
           {previous && (
             <p className="ask-followup">
               <span>{followUpLabel(t, previous.q, locale)}</span>
@@ -315,14 +303,25 @@ export function AskPanel({ locale, t, lt }: { locale: string; t: T; lt: LeadStri
               <span>{busy ? t.asking : t.ask}</span>
             </button>
           </div>
-          {SITE_KEY && (
-            <>
-              <div ref={human} className="ask-human" />
-              <p className="ask-hint">{t.turnstileNote}</p>
-            </>
-          )}
+          {SITE_KEY && <div ref={human} className="ask-human" />}
+          {/* One quiet status line: quota, bot check, query engine. */}
           <div className="ask-hint-row">
-            <p className="ask-hint">{t.hintEnter}</p>
+            {remaining && (
+              <p className="ask-meter" aria-live="polite">
+                <span className="ask-meter-dots" aria-hidden="true">
+                  {Array.from({ length: Math.min(10, remaining.visitor_today) }, (_, i) => (
+                    <span key={i} />
+                  ))}
+                </span>
+                {fill(t.remaining, { v: n(remaining.visitor_today) }, locale)}
+              </p>
+            )}
+            {SITE_KEY && (
+              <p className="ask-hint" title={t.turnstileNote}>
+                {t.turnstileShort}
+                <span className="sr-only">: {t.turnstileNote}</span>
+              </p>
+            )}
             <p className={`ask-engine is-${engine}`} aria-live="polite">
               <span className="ask-engine-lamp" aria-hidden="true" />
               {engine === "ready" ? t.engineReady : engine === "warming" ? t.engineWarming : t.engineIdle}
@@ -406,7 +405,7 @@ export function AskPanel({ locale, t, lt }: { locale: string; t: T; lt: LeadStri
           {answer || mine ? t.askAnother : t.examplesTitle}
         </h2>
         <ul className="ask-examples" lang="en" dir="ltr">
-          {EXAMPLES.map(({ tag, q }) => (
+          {EXAMPLES.map(({ q }) => (
             <li key={q}>
               <button
                 type="button"
@@ -420,8 +419,7 @@ export function AskPanel({ locale, t, lt }: { locale: string; t: T; lt: LeadStri
                   void submit(q);
                 }}
               >
-                <span className="ask-example-tag">{tag}</span>
-                <span>{q}</span>
+                {q}
               </button>
             </li>
           ))}

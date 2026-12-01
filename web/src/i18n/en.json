@@ -897,7 +897,7 @@
   "ask": {
     "kicker": "Ask the data",
     "title": "Ask Roshni",
-    "intro": "Ask a question about the published schedules in plain words. An AI model writes one database query; your browser runs it on Roshni's published data, so every number in the answer comes from that query. The model only writes the words around the numbers, and its sentences are checked before you see them.",
+    "intro": "Ask about the published schedules in plain words. Every number in the answer comes from a database query your browser runs on Roshni's data; the AI only writes the words around it.",
     "off": "Ask Roshni is not switched on yet.",
     "label": "Your question",
     "placeholder": "Which K-Electric IBC area has the most listed feeders?",
@@ -935,7 +935,6 @@
     "stationCheck": "Check",
     "stationRun": "Run",
     "stationNarrate": "Answer",
-    "hintEnter": "Enter to ask · Shift + Enter for a new line",
     "seconds": "{s} s",
     "askAnother": "Ask another",
     "engineIdle": "Query engine loads when you start",
@@ -946,37 +945,17 @@
     "mineNoPin": "To answer that, Roshni needs to know your feeder. Find it once below: it is kept in this browser only, and next time this question is answered straight away.",
     "mineOffer": "Asking about your own supply?",
     "mineButton": "Check your feeder's schedule",
-    "howIntro": "Seven stages, three of them language models. Every model output is checked by code before it reaches you.",
-    "how": [
-      {
-        "title": "Route the question",
-        "body": "A deterministic router in your browser sends questions about your own supply to the site's schedule engine, the same TypeScript as My feeder, tested case for case against the Python pipeline. No model is called and no question is used up."
-      },
-      {
-        "title": "Admit it",
-        "body": "The Cloudflare Worker enforces per-visitor limits (10 a day, 3 a minute), a site-wide limit and a daily token budget, all held in a Durable Object. Usage is counted without keeping question text."
-      },
-      {
-        "title": "Screen for injection",
-        "body": "Meta's Llama Prompt Guard 2 (86M parameters), served by Groq, classifies the question and returns the probability that it is a jailbreak or injection. A score of 0.5 or more is blocked before any SQL is written."
-      },
-      {
-        "title": "Text to SQL",
-        "body": "Qwen3.8 27B on Groq writes one query at temperature 0 in JSON mode, seeing only the semantic layer: 10 published tables with every column described. If a model is busy the chain falls back to gpt-oss-120b, gpt-oss-20b, then free models on OpenRouter. It may refuse instead, with a reason."
-      },
-      {
-        "title": "Check the SQL",
-        "body": "DuckDB's own parser turns the query into a parse tree (json_serialize_sql). The guard walks it and allows only a SELECT on semantic-layer tables and columns: no table functions, no blocked functions, no SELECT *. The Python twin uses sqlglot, and a shared fixture keeps both verdicts identical."
-      },
-      {
-        "title": "Run it in your browser",
-        "body": "DuckDB-WASM, self-hosted and pinned by hash, runs the query on the site's published Parquet and JSON, with a 10-second limit. An error, an empty result or a guard refusal earns one corrected try, with the reason sent back to the model."
-      },
-      {
-        "title": "Grounded narration",
-        "body": "The model sees the column names and the result's facts and writes one to three sentences that point at them with placeholders; your browser fills in the values. A checker rejects stray digits or number words, causal words and wording that turns a schedule into a measured outage, and a plain template is shown instead."
-      }
+    "steps": [
+      "Route",
+      "Admit",
+      "Screen",
+      "Write SQL",
+      "Check SQL",
+      "Run in your browser",
+      "Narrate"
     ],
+    "stepsLink": "See the full diagram",
+    "stepsModel": "language model",
     "voteLabel": "Was this useful?",
     "voteUp": "Yes",
     "voteDown": "No",
@@ -1008,7 +987,8 @@
     "preparedNote": "Prepared this morning from the data built {at}, by the same pipeline and checks as a live question. Opening it used none of your questions.",
     "shareQuestion": "Also share this question so it can become a test question (kept 30 days, reviewed, and it may be published in the project's public test set). Leave it unticked if it has personal details.",
     "challenge": "The browser check did not pass, so the question was not sent. Please try again.",
-    "turnstileNote": "Questions sent to the models pass Cloudflare Turnstile first, a privacy-preserving bot check that most visitors never see."
+    "turnstileNote": "Questions sent to the models pass Cloudflare Turnstile first, a privacy-preserving bot check that most visitors never see.",
+    "turnstileShort": "Bot check by Cloudflare Turnstile"
   },
   "aiDiagram": {
     "title": "Ask Roshni, end to end",
