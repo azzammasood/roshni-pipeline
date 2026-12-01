@@ -2,6 +2,13 @@
 
 Newest first. Format: date — decision — why.
 
+## 2026-12-01 (rate-limited eval items are skipped, not failed)
+- An eval case whose every model call got HTTP 429 (the free plan's token cap) was never tried:
+  it is now marked skipped (`SKIP` in the log, `skipped_rate_limited` / `rate_limited` counts),
+  left out of the score, the history point and the item regressions. A model with nothing scored
+  keeps its previous row and point. Found when a manual publish re-ran Monday's evals after the
+  day's Qwen tokens were spent and posted 13 false regressions (run 46386097960).
+
 ## 2026-11-30 (a value the data does not contain is answered, not refused)
 - **Owner:** "How many K-Electric feeders are scheduled for 10 hours a day?" was refused ("Roshni's
   data cannot answer that"), which is untrue: the data answers it (none). Planner rule: such a

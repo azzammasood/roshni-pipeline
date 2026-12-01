@@ -109,7 +109,7 @@ class Case:
     item: str
     workbook: str
     scenario: str
-    status: str  # recovered | healed_but_different | failed | no_drift
+    status: str  # recovered | healed_but_different | failed | rate_limited | no_drift
     tokens: int = 0
     latency_s: float = 0.0
     model: str | None = None
@@ -130,7 +130,8 @@ def run_case(wb: h.Workbook, scenario: str, cfg: ChainConfig, corpus: h.Corpus, 
     if res.status == "healthy":
         return case
     if res.status == "failed":
-        case.status, case.detail = "failed", res.reason
+        limited = evalrecord.rate_limited(res.attempts)
+        case.status, case.detail = ("rate_limited" if limited else "failed"), res.reason
         return case
     case.learned = res.aliases
     healed = _comparable(im.parse_workbook(dst, wb.item, {**corpus.known, **res.aliases}))
@@ -141,12 +142,15 @@ def run_case(wb: h.Workbook, scenario: str, cfg: ChainConfig, corpus: h.Corpus, 
 
 
 def summary(model: str, cases: list[Case]) -> dict:
-    drifted = [c for c in cases if c.status != "no_drift"]
+    # Rate-limited cases (HTTP 429 on every call) were never tried: not scored.
+    limited = sum(c.status == "rate_limited" for c in cases)
+    drifted = [c for c in cases if c.status not in ("no_drift", "rate_limited")]
     rec = sum(c.status == "recovered" for c in drifted)
     lat = [c.latency_s for c in drifted if c.tokens]
     return {
         "model": model,
-        "cases": len(cases),
+        "cases": len(cases) - limited,
+        "rate_limited": limited,
         "drifted": len(drifted),
         "recovered": rec,
         "recovered_pct": round(100 * rec / len(drifted), 1) if drifted else None,
@@ -170,6 +174,8 @@ def record(
 ) -> Path:
     """Replace these models' rows in the committed eval record (other models are kept)."""
     data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"models": []}
+    # A model whose every case was rate-limited was not evaluated: keep its last row and point.
+    summaries = [s for s in summaries if s["cases"]]
     keep = {s["model"] for s in summaries}
     data["models"] = [r for r in data["models"] if r["model"] not in keep] + [
         {k: s[k] for k in ("model", "cases", "recovered", "healed_but_different", "failed",

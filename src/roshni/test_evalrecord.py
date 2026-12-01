@@ -89,3 +89,49 @@ def test_rolling_pools_the_last_week():
     assert r["from_date"] == "2026-11-21"
     assert evalrecord.rolling_regressions(data, date(2026, 11, 27), 95, "Ask") != []
     assert evalrecord.rolling_regressions(data, date(2026, 11, 27), 90, "Ask") == []
+
+
+def test_rate_limited_only_when_every_call_was_429() -> None:
+    assert evalrecord.rate_limited(
+        [{"outcome": "HTTP 429 (retry-after 519s)"}, {"outcome": "HTTP 429"}]
+    )
+    assert not evalrecord.rate_limited([{"outcome": "HTTP 429"}, {"outcome": "rejected: bad sql"}])
+    assert not evalrecord.rate_limited([])
+
+
+def test_rate_limited_items_are_not_scored_or_regressions(tmp_path: Path) -> None:
+    path = tmp_path / "ask.json"
+    evaluate.record([_score("groq/x", [("answer", True), ("refuse", True)])], path,
+                    date(2026, 11, 29))  # fmt: skip
+    s = _score("groq/x", [("answer", True)])
+    s.items.append(evaluate.ItemScore("j", "refuse", "failed", False, False, 0, 0.0, skipped=True))
+    assert s.summary()["overall_pct"] == 100.0
+    assert s.summary()["skipped_rate_limited"] == 1
+    _, lines = evaluate.record([s], path, date(2026, 11, 30))
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["history"][-1]["total"] == 1
+    assert data["items_last"]["groq/x"]["i"] is True
+    assert lines == []
+
+
+def test_fully_rate_limited_model_keeps_its_record(tmp_path: Path) -> None:
+    path = tmp_path / "ask.json"
+    evaluate.record([_score("groq/x", [("answer", True)])], path, date(2026, 11, 29))
+    s = evaluate.ModelScore("groq/x")
+    s.items.append(evaluate.ItemScore("i", "answer", "failed", False, False, 0, 0.0, skipped=True))
+    _, lines = evaluate.record([s], path, date(2026, 11, 30))
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert [p["date"] for p in data["history"]] == ["2026-11-29"]
+    assert data["models"][0]["overall_pct"] == 100.0
+    assert lines == []
+
+
+def test_heal_summary_leaves_out_rate_limited_cases(tmp_path: Path) -> None:
+    cases = [simulate.Case("a", "w.xlsx", "renamed", "recovered"),
+             simulate.Case("b", "w.xlsx", "renamed", "rate_limited")]  # fmt: skip
+    s = simulate.summary("groq/y", cases)
+    assert (s["cases"], s["rate_limited"], s["recovered_pct"]) == (1, 1, 100.0)
+    path = tmp_path / "heal.json"
+    simulate.record([simulate.summary("groq/y", cases[1:])], 9, ["renamed"], path,
+                    date(2026, 11, 30))  # fmt: skip
+    assert json.loads(path.read_text(encoding="utf-8")).get("history", []) == []
