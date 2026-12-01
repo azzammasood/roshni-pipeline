@@ -149,7 +149,7 @@ def ibc_subdivision(con: duckdb.DuckDBPyConnection, min_score=70.0, limit=2) -> 
     rows: list[dict] = []
     for ibc in sorted(ibcs):
         core = re.sub(r"^IBC\s*-\s*", "", ibc)
-        if core == "Uthal":
+        if core.startswith("Uthal"):  # also "Uthal (IND)" (November 2026 list)
             note = "Hub/Uthal, Balochistan: not covered by Sindh tables"
             rows.append(_row(ibc, core, "kelectric_ibc", "out_of_scope", note))
             continue

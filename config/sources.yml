@@ -43,7 +43,9 @@ sources:
 
   kelectric_feeder_list:
     discovery: fixed_url
-    url: https://ke.com.pk/wp-content/uploads/2026/07/Feeders-List.pdf
+    # Republished 27 Nov 2026 (611 feeders, IBCs redrawn); owner switched on 2026-12-01.
+    # Before: https://ke.com.pk/wp-content/uploads/2026/07/Feeders-List.pdf (623 feeders).
+    url: https://ke.com.pk/wp-content/uploads/2026/11/Feeders-List.pdf
     listing_url: https://ke.com.pk/load-shed-schedule/
     # Warn if the listing page links a feeder list at a different URL (possible republish).
     listing_link_pattern: "(?i)feeders?[-_ ]?list"
