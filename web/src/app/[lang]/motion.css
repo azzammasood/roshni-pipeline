@@ -1013,12 +1013,20 @@ html[dir="rtl"] .maint-grid tr.is-focus th {
   opacity: 0;
 }
 .ask-input-row {
-  display: flex;
-  flex-direction: column;
+  /* phone: the input on its own row, then the microphone and Ask side by side */
+  display: grid;
+  grid-template-columns: auto 1fr;
   gap: 0.75rem;
+}
+.ask-input-row > .ask-input {
+  grid-column: 1 / -1;
+}
+.ask-input-row > .ask-switch {
+  grid-column: -2 / -1;
 }
 @media (min-width: 40rem) {
   .ask-input-row {
+    display: flex;
     flex-direction: row;
     align-items: flex-end; /* buttons sit on the input's line, not stretched to its height */
   }

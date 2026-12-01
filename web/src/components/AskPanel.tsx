@@ -129,12 +129,21 @@ export function AskPanel({ locale, t, lt }: { locale: string; t: T; lt: LeadStri
   }, []);
 
   // The box grows with the question (typed or filled in from an example), up to a cap.
+  // Empty, it keeps its two rows (a measure taken while the page is laid out narrow, e.g. in a
+  // background tab, made the empty box 12rem tall); it is measured again when the window resizes.
   useLayoutEffect(() => {
-    const el = input.current;
-    if (!el) return;
-    el.style.height = "auto";
-    // scrollHeight leaves out the border; without it a 1 px scrollbar shows
-    el.style.height = `${el.scrollHeight + el.offsetHeight - el.clientHeight}px`;
+    const fit = () => {
+      const el = input.current;
+      if (!el) return;
+      el.style.height = "";
+      if (!el.value) return;
+      el.style.height = "auto";
+      // scrollHeight leaves out the border; without it a 1 px scrollbar shows
+      el.style.height = `${el.scrollHeight + el.offsetHeight - el.clientHeight}px`;
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
   }, [question]);
 
   useEffect(() => {
