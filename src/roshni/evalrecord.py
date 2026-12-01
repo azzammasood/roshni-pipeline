@@ -14,6 +14,14 @@ HISTORY = 400  # about a year of daily points (Ask Roshni scores a slice every d
 WINDOW_DAYS = 7
 
 
+def rate_limited(attempts: list[dict]) -> bool:
+    """Every model call was refused with HTTP 429 (the free daily or per-minute token cap): the
+    case was never tried, so it is skipped, not scored, and never reported as a regression."""
+    return bool(attempts) and all(
+        str(a.get("outcome", "")).startswith("HTTP 429") for a in attempts
+    )
+
+
 def point(day: date, model: str, passed: int, total: int) -> dict:
     return {
         "date": str(day),

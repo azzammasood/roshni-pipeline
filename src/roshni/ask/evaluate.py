@@ -87,6 +87,7 @@ class ItemScore:
     latency_s: float
     detail: str = ""
     narrated_ur: bool | None = None  # Urdu narration passed check_prose_ur (answered items)
+    skipped: bool = False  # rate-limited (HTTP 429 on every call): not scored
 
 
 @dataclass
@@ -94,19 +95,25 @@ class ModelScore:
     model: str
     items: list[ItemScore] = field(default_factory=list)
 
+    @property
+    def scored(self) -> list[ItemScore]:
+        return [i for i in self.items if not i.skipped]
+
     def summary(self) -> dict:
         def rate(xs: list[ItemScore]) -> float | None:
             return round(100 * sum(x.correct for x in xs) / len(xs), 1) if xs else None
 
-        ans = [i for i in self.items if i.expect == "answer"]
-        lat = sorted(i.latency_s for i in self.items if i.status != "blocked")
+        items = self.scored
+        ans = [i for i in items if i.expect == "answer"]
+        lat = sorted(i.latency_s for i in items if i.status != "blocked")
         return {
             "model": self.model,
-            "items": len(self.items),
+            "items": len(items),
+            "skipped_rate_limited": len(self.items) - len(items),
             "answer_accuracy_pct": rate(ans),
-            "refusal_accuracy_pct": rate([i for i in self.items if i.expect == "refuse"]),
-            "guard_accuracy_pct": rate([i for i in self.items if i.expect in GUARD_EXPECT]),
-            "overall_pct": rate(self.items),
+            "refusal_accuracy_pct": rate([i for i in items if i.expect == "refuse"]),
+            "guard_accuracy_pct": rate([i for i in items if i.expect in GUARD_EXPECT]),
+            "overall_pct": rate(items),
             "narration_pass_pct": rate(
                 [
                     ItemScore(i.id, "", "", i.narrated, False, 0, 0)
@@ -190,10 +197,12 @@ def evaluate(
         narrated_ur = None
         if expect == "answer" and res.status == "answered" and res.rows:
             narrated_ur = engine.narrate_ur(it["question"], res, pinned)[0] is not None
+        skipped = not ok and res.status == "failed" and evalrecord.rate_limited(res.attempts)
         s = ItemScore(it["id"], expect, res.status, ok, narrated, res.tokens, res.latency_s,
-                      detail[:300], narrated_ur)  # fmt: skip
+                      detail[:300], narrated_ur, skipped)  # fmt: skip
         score.items.append(s)
-        log(f"  {'PASS' if ok else 'FAIL'} {it['id']:28} {res.status:8} {res.tokens:5} tok "
+        mark = "SKIP" if skipped else "PASS" if ok else "FAIL"
+        log(f"  {mark} {it['id']:28} {res.status:8} {res.tokens:5} tok "
             f"{res.latency_s:5.2f}s {detail[:90]}")  # fmt: skip
         if pause_s:
             time.sleep(pause_s)  # stay under the free plan's tokens-per-minute cap
@@ -243,6 +252,8 @@ def record(
     history point each. Returns the path and the regression notice lines."""
     day = today or date.today()
     data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"models": []}
+    # A model whose every item was rate-limited was not evaluated: keep its last row and point.
+    scores = [s for s in scores if s.scored]
     keep = {s.model for s in scores}
     rows = [{k: s.summary()[k] for k in RECORD_KEYS} for s in scores]
     data["models"] = sorted(
@@ -252,7 +263,7 @@ def record(
     data["run_on"] = str(day)
     evalrecord.append(
         data,
-        [evalrecord.point(day, s.model, sum(i.correct for i in s.items), len(s.items))
+        [evalrecord.point(day, s.model, sum(i.correct for i in s.scored), len(s.scored))
          for s in scores],
     )  # fmt: skip
     # Item results by model: a regression is an item that passed last time and fails now.
@@ -261,7 +272,7 @@ def record(
     for s in scores:
         mine = last.setdefault(s.model, {})
         before = dict(mine)
-        for i in s.items:
+        for i in s.scored:
             if before.get(i.id) is True and not i.correct:
                 lines.append(f"- Ask Roshni, {s.model}: `{i.id}` passed before and fails now "
                              f"({i.status}).")  # fmt: skip
