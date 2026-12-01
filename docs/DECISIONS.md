@@ -2,6 +2,18 @@
 
 Newest first. Format: date — decision — why.
 
+## 2026-12-01 (K-Electric feeder list: November 2026 republish)
+- **Owner switched the feeder list** to K-Electric's 27 Nov 2026 republish (`config/sources.yml`)
+  after a comparison (data-audit.md §3): 611 feeders vs 623, 64 shared feeders recategorised,
+  IBCs redrawn. The schedule is still the August one; feeders are joined by name as before.
+  Equity shares remain "among listed feeders" and now refer to the November list.
+- **New IBCs mapped by the 2026-10-10 rules** (Claude, `claude-review 2026-12-01` notes):
+  Korangi - I/II -> Korangi sub-division and Orangi - III -> Orangi sub-division (same name,
+  extents not verified); SITE (IND) -> SITE sub-division; Bin Qasim (IND) no candidate; Uthal (IND)
+  out of scope like Uthal. News places fold "(IND)" and "- I/II/III" into the base IBC name.
+- Warehouse numbers built from the July list (tests/test_warehouse.py, 623 listed) describe the
+  July file; the live site's numbers change with this switch and are traced by `check:equity`.
+
 ## 2026-12-01 (rate-limited eval items are skipped, not failed)
 - An eval case whose every model call got HTTP 429 (the free plan's token cap) was never tried:
   it is now marked skipped (`SKIP` in the log, `skipped_rate_limited` / `rate_limited` counts),

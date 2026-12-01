@@ -60,7 +60,9 @@ def gazetteer(ibcs: list[tuple[str, str]] = ()) -> list[Name]:
     merged: dict[str, list[tuple[str, str]]] = {}
     for area_id, name in ibcs:
         bare = re.sub(r"^\s*IBC\s*-?\s*", "", name).strip()
-        base = re.sub(r"\s*-\s*I{1,3}$", "", bare).strip()  # "Layari - II" -> "Layari"
+        # "Layari - II" -> "Layari"; "SITE (IND)" (industrial IBC, Nov 2026 list) -> "SITE"
+        base = re.sub(r"\s*\(IND\)$", "", bare, flags=re.I).strip()
+        base = re.sub(r"\s*-\s*I{1,3}$", "", base).strip()
         if base:
             merged.setdefault(base, []).append((area_id, name))
     for base, parts in merged.items():

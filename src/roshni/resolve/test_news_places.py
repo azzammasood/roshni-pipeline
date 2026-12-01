@@ -61,3 +61,13 @@ def test_near_spellings_keep_their_ratio():
 def test_split_ibcs_are_one_place():
     (p,) = [p for p in np.find("Outages in Orangi", G) if p["kind"] == "kelectric_ibc"]
     assert p["label"] == "IBC - Orangi" and p["key"] == "ke_ibc:IBC - Orangi"
+
+
+def test_november_2026_ibcs_merge_with_their_base_names() -> None:
+    # The November 2026 feeder list splits Korangi and adds industrial "(IND)" IBCs.
+    nov = ["Korangi - I", "Korangi - II", "SITE", "SITE (IND)", "Bin Qasim", "Bin Qasim (IND)"]
+    g = np.gazetteer([(f"ke_ibc:IBC - {n}", f"IBC - {n}") for n in nov])
+    assert {n.key for n in g if n.kind == "kelectric_ibc"} == {
+        "ke_ibc:IBC - Korangi", "ke_ibc:IBC - SITE", "ke_ibc:IBC - Bin Qasim"}  # fmt: skip
+    assert {p["key"] for p in np.find("KE outages in Korangi and Bin Qasim, Karachi", g)} >= {
+        "ke_ibc:IBC - Korangi", "ke_ibc:IBC - Bin Qasim"}  # fmt: skip
