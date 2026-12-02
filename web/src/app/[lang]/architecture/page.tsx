@@ -91,7 +91,6 @@ export default async function Architecture({ params }: PageProps<"/[lang]/archit
               </span>
               <span className="arch-lamp" aria-hidden="true" />
               <h3 className="headline text-2xl pe-6">{stages[s.key].title}</h3>
-              <p className="mt-1 text-sm">{stages[s.key].body}</p>
               <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={t.toolsLabel} dir="ltr">
                 {s.tools.map((tool) => (
                   <li key={tool} className="arch-tool gap-1.5">
@@ -100,6 +99,10 @@ export default async function Architecture({ params }: PageProps<"/[lang]/archit
                   </li>
                 ))}
               </ul>
+              <details className="arch-more mt-3 text-sm">
+                <summary className="link cursor-pointer">{t.stageMore}</summary>
+                <p className="mt-1">{stages[s.key].body}</p>
+              </details>
             </li>
           ))}
         </ol>

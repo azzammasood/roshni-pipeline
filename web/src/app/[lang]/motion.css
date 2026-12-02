@@ -2070,3 +2070,8 @@ html[dir="rtl"] .ai-node:hover .ai-card {
 .ai-more > .ai-line {
   margin-block-start: 1rem;
 }
+
+/* Architecture page, short form: a stage's paragraph opens under its tools. */
+.arch-more > summary {
+  font-size: 0.8rem;
+}

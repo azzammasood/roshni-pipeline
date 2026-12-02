@@ -179,7 +179,9 @@ export function AiDiagram({ t, locale }: { t: D; locale: string }) {
         </div>
       </ScrollRegion>
       <figcaption className="space-y-3">
-        <ol className="aid-steps">
+        <details className="text-sm">
+          <summary className="link cursor-pointer">{t.stepsMore}</summary>
+        <ol className="aid-steps mt-2">
           {t.steps.map((s, i) => (
             <li key={s}>
               <span className="aid-step-num" aria-hidden="true">
@@ -189,6 +191,7 @@ export function AiDiagram({ t, locale }: { t: D; locale: string }) {
             </li>
           ))}
         </ol>
+        </details>
         <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm" aria-label={t.keyLabel}>
           <li className="flex items-center gap-2">
             <span className="ai-key" aria-hidden="true" />

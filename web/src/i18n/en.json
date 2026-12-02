@@ -473,6 +473,7 @@
     "flowTitle": "The pipeline",
     "flowHint": "The lamps light in the order the data moves.",
     "toolsLabel": "Tools",
+    "stageMore": "What happens here",
     "stages": {
       "sources": {
         "title": "Public sources",
@@ -1035,7 +1036,8 @@
       "The result's facts go to the Worker; the model writes sentences with placeholders, and the prose check tests them.",
       "The checked answer, its table and its SQL appear on the page.",
       "Every morning GitHub Actions rebuilds the data with dbt on DuckDB; every Monday it scores the models and posts the results to the Health page."
-    ]
+    ],
+    "stepsMore": "The numbered steps, in words"
   },
   "digest": {
     "title": "Today, from the published data",
