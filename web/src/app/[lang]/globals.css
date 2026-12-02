@@ -474,6 +474,17 @@ html.intro-seen .intro {
   display: grid;
   gap: 2rem;
 }
+/* Grid items default to min-width: auto: the nav's sideways-scrolling row would widen the column. */
+.arch-layout > *,
+.arch-layout .page-nav {
+  min-width: 0;
+}
+/* Below the column layout the aside steps aside, so the top bar pins to the whole page. */
+@media (max-width: 63.99rem) {
+  .arch-layout > aside {
+    display: contents;
+  }
+}
 @media (min-width: 64rem) {
   .arch-layout {
     grid-template-columns: 12rem minmax(0, 1fr);
