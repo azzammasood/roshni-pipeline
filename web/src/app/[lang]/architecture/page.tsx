@@ -5,6 +5,7 @@ import { resolveLocale } from "@/lib/locale";
 import { Stamp } from "@/components/Clock";
 import { ToolLogo } from "@/components/ToolLogo";
 import { AiLayer } from "@/components/AiLayer";
+import { PageNav } from "@/components/PageNav";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/architecture">): Promise<Metadata> {
   return { title: (await resolveLocale(params)).dict.nav.architecture };
@@ -49,9 +50,22 @@ export default async function Architecture({ params }: PageProps<"/[lang]/archit
     [n(news), t.statNews],
   ];
   const stages = t.stages as Record<(typeof STAGES)[number]["key"], { title: string; body: string }>;
+  const sections: [string, string][] = [
+    ["#flow", t.flowTitle],
+    ["#ai", t.ai.kicker],
+    ["#runs", t.runsTitle],
+    ["#checks", t.checksTitle],
+    ["#today", t.todayTitle],
+    ["#explore", t.exploreTitle],
+    ["#principles", t.principlesTitle],
+  ];
 
   return (
-    <article className="space-y-12">
+    <article className="arch-layout">
+      <aside className="lg:row-span-2">
+        <PageNav side label={dict.home.jumpLabel} links={sections} />
+      </aside>
+      <div className="space-y-12 min-w-0">
       <header className="space-y-3 max-w-4xl">
         <p className="kicker">{t.kicker}</p>
         <h1 className="headline text-4xl sm:text-6xl">{t.title}</h1>
@@ -78,11 +92,11 @@ export default async function Architecture({ params }: PageProps<"/[lang]/archit
               <span className="arch-lamp" aria-hidden="true" />
               <h3 className="headline text-2xl pe-6">{stages[s.key].title}</h3>
               <p className="mt-1 text-sm">{stages[s.key].body}</p>
-              <ul className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(4.25rem,1fr))] gap-x-2 gap-y-3" aria-label={t.toolsLabel} dir="ltr">
+              <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={t.toolsLabel} dir="ltr">
                 {s.tools.map((tool) => (
-                  <li key={tool} className="tool-card">
-                    <ToolLogo name={tool} />
-                    <span>{tool}</span>
+                  <li key={tool} className="arch-tool gap-1.5">
+                    <ToolLogo name={tool} size="sm" />
+                    {tool}
                   </li>
                 ))}
               </ul>
@@ -185,6 +199,7 @@ export default async function Architecture({ params }: PageProps<"/[lang]/archit
         </p>
         <p className="text-xs text-muted max-w-prose">{t.logosNote}</p>
       </section>
+      </div>
     </article>
   );
 }

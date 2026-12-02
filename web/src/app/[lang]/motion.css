@@ -2031,3 +2031,42 @@ html[dir="rtl"] .ai-node:hover .ai-card {
   border: 1px solid var(--accent);
   box-shadow: inset 0 -2px 0 var(--wire);
 }
+
+/* AI layer, short form: each lane's steps on one line (model steps marked); the cards open on
+   request (details.ai-more). */
+.ai-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.78rem;
+}
+.ai-chain > li {
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--line);
+}
+.ai-chain > li.ai-chain-model {
+  background: var(--sky);
+  color: var(--sky-ink);
+  border-color: var(--sky);
+}
+.ai-chain > li:not(:last-child) {
+  margin-inline-end: 1.1rem;
+  position: relative;
+}
+.ai-chain > li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  inset-inline-end: -1rem;
+  color: var(--muted);
+}
+[dir="rtl"] .ai-chain > li:not(:last-child)::after {
+  content: "←";
+}
+.ai-more > .ai-line {
+  margin-block-start: 1rem;
+}

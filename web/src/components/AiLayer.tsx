@@ -129,6 +129,16 @@ export function AiLayer({ dict, locale, health }: { dict: Dictionary; locale: Lo
                 </a>
               </p>
             )}
+            <ol className="ai-chain" aria-label={lt.title}>
+              {lane.stations.map((s) => (
+                <li key={s.key} className={`ai-chain-${s.kind}`}>
+                  {lt.stations[s.key].title}
+                  <span className="sr-only"> ({s.kind === "model" ? t.kindModel : t.kindCode})</span>
+                </li>
+              ))}
+            </ol>
+            <details className="ai-more">
+              <summary className="link cursor-pointer text-sm">{t.moreLabel}</summary>
             <ol className="ai-line" style={{ "--n": lane.stations.length } as React.CSSProperties}>
               {lane.stations.map((s, i) => {
                 const st = lt.stations[s.key];
@@ -152,6 +162,7 @@ export function AiLayer({ dict, locale, health }: { dict: Dictionary; locale: Lo
                 );
               })}
             </ol>
+            </details>
             <ul className="flex flex-wrap gap-1.5 ps-1" aria-label={dict.architecture.toolsLabel} dir="ltr">
               {lane.tools.map((tool) => (
                 <li key={tool} className="arch-tool gap-1.5">
