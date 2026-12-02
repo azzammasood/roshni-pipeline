@@ -5,7 +5,16 @@ import { useEffect, useRef, useState } from "react";
  * "On this page" bar for the home page. It pins to the top once the reader scrolls past it and
  * marks the section in view (aria-current), so the long page is one tap from any section.
  */
-export function PageNav({ label, links }: { label: string; links: [string, string][] }) {
+export function PageNav({
+  label,
+  links,
+  side = false,
+}: {
+  label: string;
+  links: [string, string][];
+  /** A sticky column on the left on wide screens (architecture page); the top bar on phones. */
+  side?: boolean;
+}) {
   const [active, setActive] = useState<string | null>(null);
   const [stuck, setStuck] = useState(false);
   const row = useRef<HTMLDivElement>(null);
@@ -24,7 +33,8 @@ export function PageNav({ label, links }: { label: string; links: [string, strin
     const ids = links.map(([href]) => href.slice(1));
     const check = () => {
       const bar = document.getElementById("page-nav");
-      const top = (bar?.getBoundingClientRect().height ?? 0) + 24;
+      const column = side && window.matchMedia("(min-width: 64rem)").matches;
+      const top = (column ? 0 : (bar?.getBoundingClientRect().height ?? 0)) + 24;
       setStuck((bar?.getBoundingClientRect().top ?? 1) <= 0 && window.scrollY > 0);
       // The section in view is the last one whose heading has passed the bar.
       let current: string | null = null;
@@ -43,10 +53,10 @@ export function PageNav({ label, links }: { label: string; links: [string, strin
       window.removeEventListener("scroll", check);
       window.removeEventListener("resize", check);
     };
-  }, [links]);
+  }, [links, side]);
 
   return (
-    <nav id="page-nav" aria-label={label} className="page-nav" data-stuck={stuck}>
+    <nav id="page-nav" aria-label={label} className={side ? "page-nav is-side" : "page-nav"} data-stuck={stuck}>
       <div ref={row} className="page-nav-inner">
         <span className="page-nav-label kicker text-muted shrink-0">{label}</span>
         <ul className="page-nav-links">

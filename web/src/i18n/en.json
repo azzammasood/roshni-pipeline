@@ -534,6 +534,7 @@
       "kindModel": "Model",
       "kindCode": "Code",
       "stopsLabel": "Stops:",
+      "moreLabel": "Show each step: what it does, what it stops, its files",
       "scoreAsk": "Last weekly eval: Ask Roshni {passed} of {total}",
       "scoreHeal": "parser healing {passed} of {total}",
       "scoreAliases": "{n} column names learned so far",
