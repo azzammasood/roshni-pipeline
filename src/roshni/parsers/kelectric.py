@@ -16,9 +16,13 @@ LIST_RE = re.compile(
 )
 CYCLE = r"(\d{4})\s*~\s*(\d{4})"
 # Name and grid are separated by 2+ spaces; a grid may contain single spaces ("ELENDER RD").
+# A long grid name can leave a single space before the first cycle ("KORANGI SOUTH 1035~1435",
+# October 2026 schedule), so no grid word may itself be a cycle.
 # finditer (not match) so two rows glued onto one line are both recovered.
+_GRID_WORD = r"(?!\d{4}\s*~)\S+"
 SCHED_RE = re.compile(
-    rf"(?P<name>\S.*?)\s{{2,}}(?P<grid>\S+(?: \S+)*)\s{{2,}}{CYCLE}\s+{CYCLE}\s+{CYCLE}\s+{CYCLE}"
+    rf"(?P<name>\S.*?)\s{{2,}}(?P<grid>{_GRID_WORD}(?: {_GRID_WORD})*)\s+"
+    rf"{CYCLE}\s+{CYCLE}\s+{CYCLE}\s+{CYCLE}"
 )
 GLUE_RE = re.compile(r"(\d{4}~\d{4})(?=[A-Z])")
 

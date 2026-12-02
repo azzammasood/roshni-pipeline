@@ -58,3 +58,24 @@ def test_schedule_glued_rows_and_validation(fake_pdf) -> None:
     assert feeders.quarantine == []
     wraps = [c for c in cycles.rows if c.wraps_midnight]
     assert [(c.feeder_name_norm, c.cycle_no, c.minutes) for c in wraps] == [("BLOCK5RMU", 4, 210)]
+
+
+# October 2026 schedule: a long grid name leaves one space before the first cycle.
+SINGLE_SPACE_TEXT = """D AREA                                                  KORANGI SOUTH 1035~1435   1535~1905   2005~2305   0035~0205
+51 - C   (Ex-KORANGI TELEPHONE EXCHANGE # 03)           KORANGI SOUTH 1035~1435   1535~1905   2005~2305   0035~0205
+KDA PUMPING STATION BALDIA                              LABOUR SQUARE 0935~1235   1335~1605   1705~2105   2205~0035
+"""
+
+
+def test_schedule_single_space_before_first_cycle(fake_pdf) -> None:
+    feeders, cycles = parse_schedule(
+        fake_pdf("kelectric-load-shed-schedule.pdf", SINGLE_SPACE_TEXT)
+    )
+    got = {f.feeder_name: (f.grid, f.total_minutes) for f in feeders.rows}
+    assert got == {
+        "D AREA": ("KORANGI SOUTH", 720),
+        "51 - C (Ex-KORANGI TELEPHONE EXCHANGE # 03)": ("KORANGI SOUTH", 720),
+        "KDA PUMPING STATION BALDIA": ("LABOUR SQUARE", 720),
+    }
+    assert feeders.quarantine == []
+    assert len(cycles.rows) == 12

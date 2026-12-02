@@ -2,6 +2,13 @@
 
 Newest first. Format: date — decision — why.
 
+## 2026-12-01 (K-Electric schedule: lines with one space before the first cycle)
+- Owner asked why 23 listed feeders had no schedule row after the November list switch. None was
+  a rename: the October schedule prints a long grid name ("KORANGI SOUTH 1035~1435") with one
+  space before the first cycle, and the parser quarantined those 26 lines since 2026-10-23. The
+  line pattern now accepts one space and forbids a cycle inside the grid name. August file
+  unchanged (618 rows); October: 651 rows, 0 quarantined; November list fully joined (611).
+
 ## 2026-12-01 (K-Electric feeder list: November 2026 republish)
 - **Owner switched the feeder list** to K-Electric's 27 Nov 2026 republish (`config/sources.yml`)
   after a comparison (data-audit.md §3): 611 feeders vs 623, 64 shared feeders recategorised,
