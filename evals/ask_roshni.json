@@ -9,9 +9,9 @@
       "guard_accuracy_pct": 100.0,
       "narration_pass_pct": 100.0,
       "narration_ur_pass_pct": 90.0,
-      "tokens_total": 48391,
-      "latency_mean_s": 0.57,
-      "latency_p95_s": 0.77
+      "tokens_total": 48397,
+      "latency_mean_s": 0.75,
+      "latency_p95_s": 1.27
     },
     {
       "model": "groq/openai/gpt-oss-120b",
