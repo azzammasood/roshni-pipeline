@@ -7,6 +7,7 @@ model passes. One model call a day (~1.5K tokens).
 
 import re
 from datetime import date, datetime, timedelta
+from decimal import Decimal
 
 import duckdb
 
@@ -17,12 +18,21 @@ QUESTION = "What does Roshni's published data say for today?"
 
 # Owner, 2026-11-27: the digest says "scheduled". Every count is a scheduled or announced
 # window, so wording that sounds like an event that happened or was measured is rejected.
+# Owner, 2026-12-03: written for anyone, not only analysts: which company and city, how many
+# feeders, how long, and what to do next (pin a feeder); no bare dates without meaning.
 DIGEST_RULES = """
 Digest rules, also mandatory:
 6. Call every window and shutdown "scheduled" (for example "scheduled maintenance windows",
    "scheduled shutdowns"); the word "scheduled" must appear.
 7. Never say reported, recorded, occurred, happened, took place, affected or affecting: these are
-   plans published in advance, not events."""
+   plans published in advance, not events.
+8. Write for a household reader. Name the company and its city: IESCO for Islamabad and
+   Rawalpindi, K-Electric for Karachi. Use every one of these ids: {maint_feeders},
+   {maint_hours}, {shutdowns_today}, {ke_feeders}, {ke_hours_min}, {ke_hours_max},
+   {ke_effective}. Say K-Electric's schedule is "in effect since {ke_effective}".
+9. End with: "Pin your feeder to see its own hours." """
+REQUIRED = ("maint_feeders", "maint_hours", "shutdowns_today", "ke_feeders", "ke_hours_min",
+            "ke_hours_max", "ke_effective")  # fmt: skip
 NOT_SCHEDULED = re.compile(
     r"\b(report(ed|s)?|record(ed|s)?|occur(red|s)?|happen(ed|s)?|took place|affect(ed|s|ing)?)\b",
     re.I,
@@ -45,24 +55,28 @@ def check_digest(text: str, facts: dict[str, str]) -> list[str]:
         problems.append('say "scheduled"')
     if m := NOT_SCHEDULED.search(text):
         problems.append(f'"{m.group(0)}" describes an event; these are scheduled windows')
+    if absent := [k for k in REQUIRED if k in facts and "{" + k + "}" not in text]:
+        problems.append(f"leaves out {absent}")
     return problems
 
 
 TEMPLATE = (
-    "Today IESCO has {maint_today} scheduled maintenance windows on {maint_feeders} feeders, "
-    "{maint_week} scheduled in the next seven days, and {shutdowns_today} scheduled shutdowns "
-    "announced in press releases. "
-    "K-Electric's schedule in use took effect on {ke_effective}. "
-    "{news_day} new headlines were seen in the last day."
+    "In Islamabad and Rawalpindi, IESCO has scheduled maintenance on {maint_feeders} feeders "
+    "today ({maint_today} windows, {maint_hours} feeder-hours in all; {maint_week} windows in the "
+    "week ahead), and its press releases list {shutdowns_today} scheduled shutdowns. "
+    "In Karachi, K-Electric's {ke_feeders} listed feeders are scheduled for {ke_hours_min} to "
+    "{ke_hours_max} hours of load shedding a day, under the schedule in effect since "
+    "{ke_effective}. Pin your feeder to see its own hours."
 )
 
 
 def facts(con: duckdb.DuckDBPyConnection, today: date, now: datetime) -> dict[str, str]:
-    """Counts for `today` (Pakistan date); `now` is UTC, for the news window."""
+    """Counts for `today` (Pakistan date); `now` is UTC (kept for callers; no clock facts)."""
     week_end = today + timedelta(days=6)
     q = lambda sql, *p: con.execute(sql, list(p)).fetchone()  # noqa: E731
-    mt, mf = q(
-        "select count(*), count(distinct feeder_code) from fct_maintenance_window "
+    mt, mf, mm = q(
+        "select count(*), count(distinct feeder_code), coalesce(sum(window_minutes), 0) "
+        "from fct_maintenance_window "
         "where outage_date = ? and not coalesce(repeats_circle_window, false)",
         today,
     )
@@ -74,19 +88,24 @@ def facts(con: duckdb.DuckDBPyConnection, today: date, now: datetime) -> dict[st
     )
     (st,) = q("select count(*) from fct_planned_shutdown where outage_date = ?", today)
     (ke,) = q("select max(effective_from) from mart_ke_schedule_history")
-    (nd,) = q(
-        "select count(*) from mart_news_headline where first_seen_at >= ?",
-        now - timedelta(hours=24),
+    kf, kmin, kmax = q(
+        "select count(*), min(scheduled_hours_per_day), max(scheduled_hours_per_day) "
+        "from mart_ke_feeder_hours"
     )
     raw = {
         "maint_today": mt,
         "maint_feeders": mf,
+        "maint_hours": mm / 60,
         "maint_week": mw,
         "shutdowns_today": st,
+        "ke_feeders": kf,
+        "ke_hours_min": kmin,
+        "ke_hours_max": kmax,
         "ke_effective": ke,
-        "news_day": nd,
     }
-    return {k: ("none" if v is None else engine.fmt(v)) for k, v in raw.items()}
+    # Whole hours read as "6", not "6.0".
+    whole = lambda v: int(v) if isinstance(v, float | Decimal) and v == int(v) else v  # noqa: E731
+    return {k: ("none" if v is None else engine.fmt(whole(v))) for k, v in raw.items()}
 
 
 def build(con, cfg: ChainConfig | None, today: date, now: datetime, log=print) -> dict:

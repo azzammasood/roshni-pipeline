@@ -21,6 +21,9 @@ export function TodayDigest({ locale, t }: { locale: string; t: Dictionary["dige
       .catch(() => {});
   }, []);
   if (!d) return null;
+  // A digest written before the template gained a fact is hidden on the Urdu page, never broken.
+  const complete = [...t.template.matchAll(/\{(\w+)\}/g)].every(([, k]) => k in d.facts);
+  if (locale !== "en" && !complete) return null;
   const text = locale === "en" ? d.text : fill(t.template, d.facts, locale);
   return (
     <section aria-labelledby="digest" className="ask-digest">
