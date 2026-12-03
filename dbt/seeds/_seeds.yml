@@ -2,27 +2,39 @@ version: 2
 seeds:
 - name: source_documents
   description: 'One row per known source document version (by SHA-256) with its effective date and the
-    basis for that date. Rows for new versions are added by the publish job (roshni effective-dates,
-    owner 2026-11-08): the date the file states, else its HTTP Last-Modified, with an "automatic:" basis.
-    Rows already here are never changed.
+    basis for that date. Rows for new versions are added by the publish job (roshni effective-dates, owner
+    2026-11-08): the date the file states, else its HTTP Last-Modified, with an "automatic:" basis. Rows
+    already here are never changed.
 
     '
   config:
     column_types:
       effective_from: date
   columns:
+  - name: source
+    description: Source id from config/sources.yml.
+  - name: source_file
+    description: Stored file name of this version.
   - name: source_sha256
+    description: SHA-256 of the file; the key every source-derived table joins on.
     data_tests:
     - unique
     - not_null
   - name: effective_from
+    description: Date the document takes effect (the date it states, else its HTTP Last-Modified).
     data_tests:
     - not_null
+  - name: effective_basis
+    description: Why effective_from is that date, in words (a printed date, HTTP Last-Modified, ...);
+      rows added by roshni effective-dates start with `automatic:`.
+  - name: published_label
+    description: The month or version label the publisher gives the document (e.g. Sep-2026), when it
+      gives one.
 - name: review_feeder_locality
   description: Owner review of IESCO feeder -> census locality candidates (roshni resolve). Fill decision
     with accepted or rejected; only auto_exact (identical name, unique in district) counts without review.
   config:
-    column_types: &id001
+    column_types:
       subject_id: string
       subject_name: string
       subject_group: string
@@ -35,7 +47,29 @@ seeds:
       decision: string
       note: string
   columns:
+  - name: subject_id
+    description: 'What is being matched: the IESCO feeder (iesco:circle:code) for localities, circle:name
+      as printed for press releases, or the IBC as printed for the IBC crosswalk.'
+  - name: subject_name
+    description: Subject name as printed in its source.
+  - name: subject_group
+    description: 'Group the candidates were searched in: the IESCO circle, the press release''s circle,
+      or kelectric_ibc.'
+  - name: candidate_id
+    description: Id of the proposed match (a census area id or an IESCO feeder id); empty when there is
+      no candidate.
+  - name: candidate_name
+    description: Name of the proposed match.
+  - name: rank
+    description: Rank of this candidate for the subject (1 = best score; 0 when there is no candidate).
+  - name: score
+    description: Name similarity, 0 to 100 (0 when there is no candidate); stored and shown as the match
+      confidence (score / 100).
+  - name: method
+    description: 'How the candidate was found: exact or fuzzy; empty when there is no candidate.'
   - name: status
+    description: 'What `roshni resolve` proposed: auto_exact (counts without review), suggested, no_candidate
+      or out_of_scope.'
     data_tests:
     - accepted_values:
         arguments:
@@ -45,19 +79,57 @@ seeds:
           - no_candidate
           - out_of_scope
   - name: decision
+    description: 'Review decision: accepted or rejected; empty while pending. An owner or Claude decision
+      is never overwritten by the rules or the LLM.'
     data_tests:
     - accepted_values:
         arguments:
           values:
           - accepted
           - rejected
+  - name: note
+    description: 'Who decided and why: owner, `claude-review ...`, `auto-review: ...` or `llm-review <date>
+      <model>: ...`.'
 - name: review_press_feeder
   description: Owner review of press-release feeder names -> IESCO feeders (same rules). subject_id is
     circle:name as printed.
   config:
-    column_types: *id001
+    column_types:
+      subject_id: string
+      subject_name: string
+      subject_group: string
+      candidate_id: string
+      candidate_name: string
+      rank: integer
+      score: double
+      method: string
+      status: string
+      decision: string
+      note: string
   columns:
+  - name: subject_id
+    description: 'What is being matched: the IESCO feeder (iesco:circle:code) for localities, circle:name
+      as printed for press releases, or the IBC as printed for the IBC crosswalk.'
+  - name: subject_name
+    description: Subject name as printed in its source.
+  - name: subject_group
+    description: 'Group the candidates were searched in: the IESCO circle, the press release''s circle,
+      or kelectric_ibc.'
+  - name: candidate_id
+    description: Id of the proposed match (a census area id or an IESCO feeder id); empty when there is
+      no candidate.
+  - name: candidate_name
+    description: Name of the proposed match.
+  - name: rank
+    description: Rank of this candidate for the subject (1 = best score; 0 when there is no candidate).
+  - name: score
+    description: Name similarity, 0 to 100 (0 when there is no candidate); stored and shown as the match
+      confidence (score / 100).
+  - name: method
+    description: 'How the candidate was found: exact or fuzzy; empty when there is no candidate.'
   - name: status
+    description: 'What `roshni resolve` proposed: auto_exact (counts without review), suggested, no_candidate
+      or out_of_scope.'
     data_tests:
     - accepted_values:
         arguments:
@@ -67,19 +139,57 @@ seeds:
           - no_candidate
           - out_of_scope
   - name: decision
+    description: 'Review decision: accepted or rejected; empty while pending. An owner or Claude decision
+      is never overwritten by the rules or the LLM.'
     data_tests:
     - accepted_values:
         arguments:
           values:
           - accepted
           - rejected
+  - name: note
+    description: 'Who decided and why: owner, `claude-review ...`, `auto-review: ...` or `llm-review <date>
+      <model>: ...`.'
 - name: review_ibc_subdivision
   description: DRAFT K-Electric IBC -> Karachi sub-division crosswalk by name only; nothing counts until
     accepted. Add rows for IBCs without candidates (decision accepted).
   config:
-    column_types: *id001
+    column_types:
+      subject_id: string
+      subject_name: string
+      subject_group: string
+      candidate_id: string
+      candidate_name: string
+      rank: integer
+      score: double
+      method: string
+      status: string
+      decision: string
+      note: string
   columns:
+  - name: subject_id
+    description: 'What is being matched: the IESCO feeder (iesco:circle:code) for localities, circle:name
+      as printed for press releases, or the IBC as printed for the IBC crosswalk.'
+  - name: subject_name
+    description: Subject name as printed in its source.
+  - name: subject_group
+    description: 'Group the candidates were searched in: the IESCO circle, the press release''s circle,
+      or kelectric_ibc.'
+  - name: candidate_id
+    description: Id of the proposed match (a census area id or an IESCO feeder id); empty when there is
+      no candidate.
+  - name: candidate_name
+    description: Name of the proposed match.
+  - name: rank
+    description: Rank of this candidate for the subject (1 = best score; 0 when there is no candidate).
+  - name: score
+    description: Name similarity, 0 to 100 (0 when there is no candidate); stored and shown as the match
+      confidence (score / 100).
+  - name: method
+    description: 'How the candidate was found: exact or fuzzy; empty when there is no candidate.'
   - name: status
+    description: 'What `roshni resolve` proposed: auto_exact (counts without review), suggested, no_candidate
+      or out_of_scope.'
     data_tests:
     - accepted_values:
         arguments:
@@ -89,14 +199,22 @@ seeds:
           - no_candidate
           - out_of_scope
   - name: decision
+    description: 'Review decision: accepted or rejected; empty while pending. An owner or Claude decision
+      is never overwritten by the rules or the LLM.'
     data_tests:
     - accepted_values:
         arguments:
           values:
           - accepted
           - rejected
+  - name: note
+    description: 'Who decided and why: owner, `claude-review ...`, `auto-review: ...` or `llm-review <date>
+      <model>: ...`.'
 - name: hours_of_day
   description: Hours 0-23, a portable numbers table for hourly profiles.
   config:
     column_types:
       hour_of_day: integer
+  columns:
+  - name: hour_of_day
+    description: Hour of the day, 0 to 23 (Pakistan time).
