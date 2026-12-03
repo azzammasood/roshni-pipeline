@@ -1,0 +1,22 @@
+version: 2
+
+data_tests:
+  - name: assert_dark_hours_sum_to_schedule
+    description: >
+      mart_feeder_dark_hours adds back up to each feeder's scheduled daily minutes in
+      fct_schedule_window (per scenario level for IESCO), so splitting windows into hours of the
+      day neither loses nor double-counts minutes, including windows that wrap midnight.
+  - name: assert_feeder_locality_pairs_unique
+    description: A feeder-locality pair appears once in feeder_locality_match.
+  - name: assert_iesco_level_n_has_n_slots
+    description: >
+      At IESCO scenario level N every feeder has exactly N one-hour windows after quarantine (the
+      playbook's own structure; a feeder that breaks it is quarantined, not repaired).
+  - name: assert_ke_four_cycles_six_or_twelve_hours
+    description: >
+      Every K-Electric feeder with a schedule has exactly four cycles totalling 6 h or 12 h a day,
+      the two bands K-Electric publishes.
+  - name: assert_ke_wrap_flag_consistent
+    description: >
+      A K-Electric cycle is flagged as wrapping midnight exactly when its end time is not after
+      its start time.

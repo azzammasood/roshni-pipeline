@@ -538,3 +538,20 @@ html.intro-seen .intro {
 #national, #monthly, #news, #lead, #listings {
   scroll-margin-top: 5.5rem; /* bar plus the kicker above each heading */
 }
+
+/* Long tables (components/ScrollRegion `tall`): scroll inside a capped height so a page never runs
+   on for hundreds of rows; the column headings stay in view. */
+.scroll-tall {
+  max-height: min(32rem, 70vh);
+  overscroll-behavior: contain;
+}
+.scroll-tall table.data thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bg);
+}
+/* Folded lists on the home page (DarkNowPanel Group `folded`). */
+details.group-fold > summary {
+  list-style-position: inside;
+}

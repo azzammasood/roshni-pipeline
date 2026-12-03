@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MaintenancePanel } from "@/components/MaintenancePanel";
+import { MonthlyPanel } from "@/components/MonthlyPanel";
 import { ShutdownNotices } from "@/components/ShutdownNotices";
 import { ShutdownTable } from "@/components/ShutdownTable";
 import { fill } from "@/i18n/dictionaries";
@@ -46,6 +47,10 @@ export default async function Shutdowns({ params }: PageProps<"/[lang]/shutdowns
       <ShutdownNotices locale={locale} maintDays={maintDays} t={{ shutdowns, matchState }} />
       <div className="rule pt-4">
         <MaintenancePanel data={national} locale={locale} t={dict.maintenance} />
+      </div>
+      {/* Moved from the home page (owner, 2026-12-03): Roshni's own monthly totals. */}
+      <div className="rule pt-4 scroll-mt-4">
+        <MonthlyPanel data={national} locale={locale} t={dict.monthly} />
       </div>
       <section aria-labelledby="all-shutdowns" className="rule pt-4 space-y-4">
         <h2 id="all-shutdowns" className="headline text-3xl">

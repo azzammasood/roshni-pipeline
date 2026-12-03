@@ -13,46 +13,560 @@ sources:
     tables:
       - name: iesco_feeder
         description: One row per feeder row in the six IESCO circle workbooks.
+        columns:
+          - name: source_file
+            description: "Name of the stored source file this row was parsed from."
+          - name: source_sha256
+            description: "SHA-256 of the source file; joins to the source_documents seed for the effective date."
+          - name: fetched_at
+            description: "When the source file was fetched (UTC)."
+          - name: circle
+            description: "IESCO circle (workbook sheet)."
+          - name: sheet_row
+            description: "Row number in the sheet."
+          - name: serial
+            description: "Serial number as printed."
+          - name: grid_name
+            description: "Grid station as printed."
+          - name: feeder_name
+            description: "Feeder name as printed."
+          - name: feeder_code_raw
+            description: "Feeder code as printed."
+          - name: feeder_code
+            description: "Feeder code normalised to 6 digits (the join key)."
+          - name: flags
+            description: "Parser flags on this row: known anomalies are kept and flagged, never silently fixed."
+          - name: sheet_title
+            description: "Title row of the IESCO workbook sheet, as printed."
       - name: iesco_schedule_slot
         description: One row per IESCO feeder x scenario level x one-hour slot.
+        columns:
+          - name: circle
+            description: "IESCO circle (workbook sheet)."
+          - name: sheet_row
+            description: "Row number in the sheet."
+          - name: feeder_code
+            description: "Feeder code normalised to 6 digits (the join key)."
+          - name: level_hours
+            description: "Scenario interruption level, hours per day."
+          - name: slot_start_hour
+            description: "Slot start hour (local)."
+          - name: slot_end_hour
+            description: "Slot end hour (local)."
       - name: iesco_press_release_window
         description: One row per feeder named in an IESCO planned-shutdown press release.
+        columns:
+          - name: source_file
+            description: "Name of the stored source file this row was parsed from."
+          - name: source_sha256
+            description: "SHA-256 of the source file; joins to the source_documents seed for the effective date."
+          - name: fetched_at
+            description: "When the source file was fetched (UTC)."
+          - name: release_no
+            description: "Press-release number as printed."
+          - name: release_period
+            description: "Period covered, as printed."
+          - name: seq
+            description: "Row sequence within the release file."
+          - name: outage_date
+            description: "Announced outage date."
+          - name: circle
+            description: "IESCO circle as printed in the release."
+          - name: feeder_name
+            description: "Feeder name as printed."
+          - name: start_local
+            description: "Start, local time as printed."
+          - name: end_local
+            description: "End, local time as printed."
+          - name: start_utc
+            description: "Start in UTC."
+          - name: end_utc
+            description: "End in UTC."
+          - name: flags
+            description: "Parser flags on this row: known anomalies are kept and flagged, never silently fixed."
       - name: iesco_maintenance_window
         description: >
           IESCO monthly maintenance schedules (owner approval 2026-10-18): one row per printed
           window per stored workbook version. Announced maintenance, not load shedding.
+        columns:
+          - name: source_file
+            description: "Name of the stored source file this row was parsed from."
+          - name: source_sha256
+            description: "SHA-256 of the source file; joins to the source_documents seed for the effective date."
+          - name: fetched_at
+            description: "When the source file was fetched (UTC)."
+          - name: item
+            description: "Listing-page row the workbook came from (a circle, gso or construction)."
+          - name: sheet
+            description: "Name of the sheet the row was read from (the first sheet of the workbook)."
+          - name: sheet_row
+            description: "Row number in the sheet."
+          - name: serial
+            description: "Serial number as printed."
+          - name: circle_as_printed
+            description: "Circle as printed in the row (e.g. ISLAMABAD, or ISLAMABAD/PESCO, flagged)."
+          - name: division
+            description: "Division as printed (often blank in the Islamabad file)."
+          - name: subdivision
+            description: "Sub-division as printed."
+          - name: grid
+            description: "Grid station as printed."
+          - name: feeder_name
+            description: "Feeder name as printed."
+          - name: feeder_code_raw
+            description: "Feeder code as printed."
+          - name: feeder_code
+            description: "Feeder code normalised to 6 digits (the join key)."
+          - name: outage_date
+            description: "Announced outage date."
+          - name: start_local
+            description: "Start, local time as printed."
+          - name: end_local
+            description: "End, local time as printed."
+          - name: start_utc
+            description: "Start in UTC."
+          - name: end_utc
+            description: "End in UTC."
+          - name: purpose
+            description: "Purpose as printed (Annual Maintenance, Construction/Development Work, ...)."
+          - name: area_affected
+            description: "Area affected as printed, when the file gives one."
+          - name: flags
+            description: "Parser flags on this row: known anomalies are kept and flagged, never silently fixed."
       - name: kelectric_feeder_list
         description: K-Electric list of feeders under load shed (category, loss, IBC).
+        columns:
+          - name: source_file
+            description: "Name of the stored source file this row was parsed from."
+          - name: source_sha256
+            description: "SHA-256 of the source file; joins to the source_documents seed for the effective date."
+          - name: fetched_at
+            description: "When the source file was fetched (UTC)."
+          - name: serial
+            description: "Serial number as printed."
+          - name: feeder_name
+            description: "Feeder name as printed."
+          - name: feeder_name_norm
+            description: "Normalised name (join key)."
+          - name: ibc
+            description: "IBC area as printed."
+          - name: atc_loss_pct
+            description: "ATC loss percent; null when printed as '-'."
+          - name: category
+            description: "Loss category: Medium, High or Very High."
+          - name: page
+            description: "PDF page of the row."
       - name: kelectric_schedule
         description: K-Electric schedule, one row per feeder (grid, total daily minutes).
+        columns:
+          - name: source_file
+            description: "Name of the stored source file this row was parsed from."
+          - name: source_sha256
+            description: "SHA-256 of the source file; joins to the source_documents seed for the effective date."
+          - name: fetched_at
+            description: "When the source file was fetched (UTC)."
+          - name: feeder_name
+            description: "Feeder name as printed."
+          - name: feeder_name_norm
+            description: "Normalised name (join key)."
+          - name: grid
+            description: "Grid station as printed."
+          - name: page
+            description: "PDF page of the row."
+          - name: total_minutes
+            description: "Total scheduled minutes a day. 360 or 720 in every file so far; another total is kept and flagged total_not_6_or_12_h (owner, 2026-11-08)."
+          - name: flags
+            description: "Parser flags on this row: known anomalies are kept and flagged, never silently fixed."
       - name: kelectric_schedule_cycle
         description: K-Electric schedule, one row per feeder x cycle (four per feeder).
+        columns:
+          - name: feeder_name_norm
+            description: "Normalised name (join key)."
+          - name: grid
+            description: "Grid station as printed."
+          - name: cycle_no
+            description: "Cycle number, 1 to 4."
+          - name: start_hhmm
+            description: "Start as HHMM, as printed."
+          - name: end_hhmm
+            description: "End as HHMM, as printed."
+          - name: wraps_midnight
+            description: "True when the cycle crosses midnight."
+          - name: minutes
+            description: "Cycle length in minutes."
       - name: nepra_load_shedding
         description: >
           NEPRA Performance Evaluation Reports, section 3.6: average daily load-shedding hours each
           distribution company reported to NEPRA, one row per report x fiscal year x company
           (reports restate the previous four years).
+        columns:
+          - name: source_file
+            description: "Name of the stored source file this row was parsed from."
+          - name: source_sha256
+            description: "SHA-256 of the source file; joins to the source_documents seed for the effective date."
+          - name: fetched_at
+            description: "When the source file was fetched (UTC)."
+          - name: report_year
+            description: "Year of the NEPRA report that lists it."
+          - name: fiscal_year
+            description: "Fiscal year of the value."
+          - name: company
+            description: "Company as named."
+          - name: reported_hours_per_day
+            description: "Average daily load-shedding hours as reported to NEPRA."
+          - name: line
+            description: "Line number in the extracted report text."
       - name: kelectric_schedule_version
         description: >
           Every stored version of K-Electric's schedule PDF: feeders and mean daily scheduled
           minutes (schedule, not measured); effective date from the source_documents seed.
+        columns:
+          - name: source_file
+            description: "Name of the stored source file this row was parsed from."
+          - name: source_sha256
+            description: "SHA-256 of the source file; joins to the source_documents seed for the effective date."
+          - name: fetched_at
+            description: "When the source file was fetched (UTC)."
+          - name: feeders
+            description: "Feeders in this schedule version."
+          - name: avg_scheduled_minutes
+            description: "Mean scheduled minutes a day per feeder."
+          - name: quarantined
+            description: "Rows of this schedule version the parser could not read (sent to quarantine with a reason)."
       - name: nepra_ke_order_category
         description: >
           NEPRA's order on K-Electric (2026-08-31): feeders, consumers, average AT&C % and
           K-Electric's scheduled hours per loss category, as printed (NEPRA's analysis of
           K-Electric data, not measured by Roshni).
+        columns:
+          - name: source_file
+            description: "Name of the stored source file this row was parsed from."
+          - name: source_sha256
+            description: "SHA-256 of the source file; joins to the source_documents seed for the effective date."
+          - name: fetched_at
+            description: "When the source file was fetched (UTC)."
+          - name: order_date
+            description: "Date of the NEPRA order."
+          - name: category
+            description: "Loss category: Medium, High or Very High."
+          - name: feeders
+            description: "Feeders in the loss category, as printed in the order."
+          - name: consumers
+            description: "Consumers in the loss category, as printed in the order."
+          - name: avg_atc_loss_pct
+            description: "Average ATC loss percent of the category, per the order."
+          - name: scheduled_minutes_per_day
+            description: "Daily scheduled minutes for the category, per the order."
       - name: nepra_ke_order_band
         description: >
           Same order: feeders and consumers per average daily outage band and loss category.
+        columns:
+          - name: source_file
+            description: "Name of the stored source file this row was parsed from."
+          - name: source_sha256
+            description: "SHA-256 of the source file; joins to the source_documents seed for the effective date."
+          - name: fetched_at
+            description: "When the source file was fetched (UTC)."
+          - name: category
+            description: "Loss category: Medium, High or Very High."
+          - name: band
+            description: "Average daily outage band label as printed."
+          - name: lower_minutes
+            description: "Lower bound of the band in minutes a day."
+          - name: upper_minutes
+            description: "Upper bound of the band in minutes a day."
+          - name: feeders
+            description: "Feeders in the band, as printed in the order."
+          - name: consumers
+            description: "Consumers in the band, as printed in the order."
+          - name: pct_feeders
+            description: "Percent of the category's feeders in the band."
+          - name: pct_consumers
+            description: "Percent of the category's consumers in the band."
       - name: news_headline
         description: >
           Load-shedding headlines from the approved outlets' RSS feeds (trimmed before storage):
           headline, outlet, link, publication time; one row per story link.
+        columns:
+          - name: source_file
+            description: "Name of the stored source file this row was parsed from."
+          - name: source_sha256
+            description: "SHA-256 of the source file; joins to the source_documents seed for the effective date."
+          - name: fetched_at
+            description: "When the source file was fetched (UTC)."
+          - name: outlet
+            description: "News outlet (one of the approved feeds in docs/data-audit.md)."
+          - name: title
+            description: "Headline as published."
+          - name: link
+            description: "Story URL."
+          - name: published_at
+            description: "Feed publication time; may be null."
+          - name: first_seen_at
+            description: "When first seen by the pipeline."
       - name: pbs_urban_population
         description: PBS Census 2023 table 33, urban localities, population.
+        columns:
+          - name: source_file
+            description: "Name of the stored source file this row was parsed from."
+          - name: source_sha256
+            description: "SHA-256 of the source file; joins to the source_documents seed for the effective date."
+          - name: fetched_at
+            description: "When the source file was fetched (UTC)."
+          - name: table_no
+            description: "PBS Census 2023 table number the row was printed in (31-34)."
+          - name: province
+            description: "Province."
+          - name: location
+            description: "Locality line as printed in the census table, before it is split into levels."
+          - name: level
+            description: "Level in the PBS hierarchy."
+          - name: name
+            description: "Area name as printed."
+          - name: district
+            description: "District."
+          - name: tehsil
+            description: "Tehsil."
+          - name: body
+            description: "Local body."
+          - name: charge
+            description: "Charge."
+          - name: circle
+            description: "Census circle (lowest urban level in the PBS hierarchy)."
+          - name: area_key
+            description: "Hierarchical census key within the province."
+          - name: flags
+            description: "Parser flags on this row: known anomalies are kept and flagged, never silently fixed."
+          - name: pop_total
+            description: "Total population."
+          - name: pop_male
+            description: "Population, male, as printed."
+          - name: pop_female
+            description: "Population, female, as printed."
+          - name: pop_transgender
+            description: "Population, transgender, as printed."
+          - name: literacy_pct_total
+            description: "Literacy rate, percent."
+          - name: literacy_pct_male
+            description: "Literacy rate (%), male, as printed."
+          - name: literacy_pct_female
+            description: "Literacy rate (%), female, as printed."
+          - name: literacy_pct_transgender
+            description: "Literacy rate (%), transgender, as printed."
+          - name: edu_primary_below_matric_male
+            description: "Population (male) whose highest education is primary to below matric, as printed."
+          - name: edu_primary_below_matric_female
+            description: "Population (female) whose highest education is primary to below matric, as printed."
+          - name: edu_primary_below_matric_transgender
+            description: "Population (transgender) whose highest education is primary to below matric, as printed."
+          - name: edu_matric_below_degree_male
+            description: "Population (male) whose highest education is matric to below degree, as printed."
+          - name: edu_matric_below_degree_female
+            description: "Population (female) whose highest education is matric to below degree, as printed."
+          - name: edu_matric_below_degree_transgender
+            description: "Population (transgender) whose highest education is matric to below degree, as printed."
+          - name: edu_degree_above_male
+            description: "Population (male) with a degree or above, as printed."
+          - name: edu_degree_above_female
+            description: "Population (female) with a degree or above, as printed."
+          - name: edu_degree_above_transgender
+            description: "Population (transgender) with a degree or above, as printed."
+          - name: religion_muslim
+            description: "Muslim population, as printed."
+          - name: religion_non_muslim
+            description: "Non-Muslim population, as printed."
+          - name: age_10_plus
+            description: "Population aged 10 and over, as printed."
+          - name: age_18_plus
+            description: "Population aged 18 and over, as printed."
+          - name: age_60_plus
+            description: "Population aged 60 and over, as printed."
       - name: pbs_urban_housing
         description: PBS Census 2023 table 34, urban localities, housing.
+        columns:
+          - name: source_file
+            description: "Name of the stored source file this row was parsed from."
+          - name: source_sha256
+            description: "SHA-256 of the source file; joins to the source_documents seed for the effective date."
+          - name: fetched_at
+            description: "When the source file was fetched (UTC)."
+          - name: table_no
+            description: "PBS Census 2023 table number the row was printed in (31-34)."
+          - name: province
+            description: "Province."
+          - name: location
+            description: "Locality line as printed in the census table, before it is split into levels."
+          - name: level
+            description: "Level in the PBS hierarchy."
+          - name: name
+            description: "Area name as printed."
+          - name: district
+            description: "District."
+          - name: tehsil
+            description: "Tehsil."
+          - name: body
+            description: "Local body."
+          - name: charge
+            description: "Charge."
+          - name: circle
+            description: "Census circle (lowest urban level in the PBS hierarchy)."
+          - name: area_key
+            description: "Hierarchical census key within the province."
+          - name: flags
+            description: "Parser flags on this row: known anomalies are kept and flagged, never silently fixed."
+          - name: housing_units_total
+            description: "Total housing units."
+          - name: structure_pacca
+            description: "Housing units with pacca structure."
+          - name: structure_semi_pacca
+            description: "Housing units with a semi-pacca structure, as printed."
+          - name: structure_kacha
+            description: "Housing units with a kacha (mud or unbaked brick) structure, as printed."
+          - name: potable_water
+            description: "Housing units with a potable water source inside or near the unit, as printed."
+          - name: electricity
+            description: "Housing units using electricity."
+          - name: gas
+            description: "Housing units with a gas connection, as printed. Never used as a wealth proxy (project rule)."
+          - name: kitchen
+            description: "Housing units with a separate kitchen, as printed."
+          - name: bathroom
+            description: "Housing units with a bathroom, as printed."
+          - name: latrine
+            description: "Housing units with a latrine, as printed."
+          - name: avg_household_size
+            description: "Average household size."
       - name: pbs_rural_population
         description: PBS Census 2023 table 31, rural localities, population.
+        columns:
+          - name: source_file
+            description: "Name of the stored source file this row was parsed from."
+          - name: source_sha256
+            description: "SHA-256 of the source file; joins to the source_documents seed for the effective date."
+          - name: fetched_at
+            description: "When the source file was fetched (UTC)."
+          - name: table_no
+            description: "PBS Census 2023 table number the row was printed in (31-34)."
+          - name: province
+            description: "Province."
+          - name: location
+            description: "Locality line as printed in the census table, before it is split into levels."
+          - name: level
+            description: "Level in the PBS hierarchy."
+          - name: name
+            description: "Area name as printed."
+          - name: hadbast
+            description: "Hadbast number."
+          - name: district
+            description: "District."
+          - name: tehsil
+            description: "Tehsil."
+          - name: qh
+            description: "Qanungo halqa."
+          - name: pc
+            description: "Patwar circle."
+          - name: area_key
+            description: "Hierarchical census key within the province."
+          - name: flags
+            description: "Parser flags on this row: known anomalies are kept and flagged, never silently fixed."
+          - name: pop_total
+            description: "Total population."
+          - name: pop_male
+            description: "Population, male, as printed."
+          - name: pop_female
+            description: "Population, female, as printed."
+          - name: pop_transgender
+            description: "Population, transgender, as printed."
+          - name: literacy_pct_total
+            description: "Literacy rate, percent."
+          - name: literacy_pct_male
+            description: "Literacy rate (%), male, as printed."
+          - name: literacy_pct_female
+            description: "Literacy rate (%), female, as printed."
+          - name: literacy_pct_transgender
+            description: "Literacy rate (%), transgender, as printed."
+          - name: edu_primary_below_matric_male
+            description: "Population (male) whose highest education is primary to below matric, as printed."
+          - name: edu_primary_below_matric_female
+            description: "Population (female) whose highest education is primary to below matric, as printed."
+          - name: edu_primary_below_matric_transgender
+            description: "Population (transgender) whose highest education is primary to below matric, as printed."
+          - name: edu_matric_below_degree_male
+            description: "Population (male) whose highest education is matric to below degree, as printed."
+          - name: edu_matric_below_degree_female
+            description: "Population (female) whose highest education is matric to below degree, as printed."
+          - name: edu_matric_below_degree_transgender
+            description: "Population (transgender) whose highest education is matric to below degree, as printed."
+          - name: edu_degree_above_male
+            description: "Population (male) with a degree or above, as printed."
+          - name: edu_degree_above_female
+            description: "Population (female) with a degree or above, as printed."
+          - name: edu_degree_above_transgender
+            description: "Population (transgender) with a degree or above, as printed."
+          - name: religion_muslim
+            description: "Muslim population, as printed."
+          - name: religion_others
+            description: "Population of other religions, as printed."
+          - name: age_10_plus
+            description: "Population aged 10 and over, as printed."
+          - name: age_18_plus
+            description: "Population aged 18 and over, as printed."
+          - name: age_60_plus
+            description: "Population aged 60 and over, as printed."
+          - name: area_acres
+            description: "Area in acres."
       - name: pbs_rural_housing
         description: PBS Census 2023 table 32, rural localities, housing.
+        columns:
+          - name: source_file
+            description: "Name of the stored source file this row was parsed from."
+          - name: source_sha256
+            description: "SHA-256 of the source file; joins to the source_documents seed for the effective date."
+          - name: fetched_at
+            description: "When the source file was fetched (UTC)."
+          - name: table_no
+            description: "PBS Census 2023 table number the row was printed in (31-34)."
+          - name: province
+            description: "Province."
+          - name: location
+            description: "Locality line as printed in the census table, before it is split into levels."
+          - name: level
+            description: "Level in the PBS hierarchy."
+          - name: name
+            description: "Area name as printed."
+          - name: hadbast
+            description: "Hadbast number."
+          - name: district
+            description: "District."
+          - name: tehsil
+            description: "Tehsil."
+          - name: qh
+            description: "Qanungo halqa."
+          - name: pc
+            description: "Patwar circle."
+          - name: area_key
+            description: "Hierarchical census key within the province."
+          - name: flags
+            description: "Parser flags on this row: known anomalies are kept and flagged, never silently fixed."
+          - name: housing_units_total
+            description: "Total housing units."
+          - name: structure_pacca
+            description: "Housing units with pacca structure."
+          - name: structure_semi_pacca
+            description: "Housing units with a semi-pacca structure, as printed."
+          - name: structure_kacha
+            description: "Housing units with a kacha (mud or unbaked brick) structure, as printed."
+          - name: potable_water
+            description: "Housing units with a potable water source inside or near the unit, as printed."
+          - name: electricity
+            description: "Housing units using electricity."
+          - name: gas
+            description: "Housing units with a gas connection, as printed. Never used as a wealth proxy (project rule)."
+          - name: kitchen
+            description: "Housing units with a separate kitchen, as printed."
+          - name: bathroom
+            description: "Housing units with a bathroom, as printed."
+          - name: latrine
+            description: "Housing units with a latrine, as printed."
+          - name: avg_household_size
+            description: "Average household size."

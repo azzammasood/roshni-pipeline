@@ -1,0 +1,98 @@
+version: 2
+
+# What reads the warehouse. `roshni export` writes static JSON (data/export/v1, validated against
+# schemas/v1) and the site, Ask Roshni and the MCP server read only that export, never the warehouse.
+exposures:
+  - name: static_export_v1
+    label: Static JSON export (v1)
+    type: application
+    maturity: high
+    url: https://azzammasood.github.io/roshni-site/data/v1/meta.json
+    description: >
+      `roshni export`: the versioned JSON documents the site reads (feeders, schedules, planned
+      shutdowns, maintenance, national context, equity, news, health). Every document carries its
+      source, effective date and last_updated. Built daily by publish.yml.
+    depends_on:
+      - ref('dim_feeder')
+      - ref('dim_area')
+      - ref('dim_area_indicators')
+      - ref('fct_schedule_window')
+      - ref('fct_maintenance_window')
+      - ref('fct_planned_shutdown')
+      - ref('fct_planned_shutdown_feeder')
+      - ref('feeder_locality_match')
+      - ref('mart_build_info')
+      - ref('mart_feeder_dark_hours')
+      - ref('mart_ke_ibc_equity')
+      - ref('mart_ke_subdivision_equity')
+      - ref('mart_ke_schedule_history')
+      - ref('mart_monthly_iesco_shutdowns')
+      - ref('mart_monthly_maintenance')
+      - ref('mart_nepra_load_shedding')
+      - ref('mart_nepra_ke_order')
+      - ref('mart_news_headline')
+      - ref('rpt_ke_anomalies')
+      - ref('rpt_spearman')
+    owner:
+      name: azzammasood
+
+  - name: roshni_site
+    label: Roshni website
+    type: dashboard
+    maturity: high
+    url: https://azzammasood.github.io/roshni-site/
+    description: >
+      Static Next.js site (English and Urdu): scheduled-now view, feeder pages, cities, planned
+      shutdowns, Karachi schedule hours by IBC, pipeline health. Reads only the static export;
+      schedules are shown as schedules, never as measured outages.
+    depends_on:
+      - ref('dim_feeder')
+      - ref('fct_schedule_window')
+      - ref('fct_maintenance_window')
+      - ref('fct_planned_shutdown')
+      - ref('mart_ke_ibc_equity')
+      - ref('mart_ke_subdivision_equity')
+      - ref('mart_nepra_load_shedding')
+      - ref('mart_news_headline')
+    owner:
+      name: azzammasood
+
+  - name: ask_roshni
+    label: Ask Roshni
+    type: application
+    maturity: medium
+    url: https://azzammasood.github.io/roshni-site/en/ask/
+    description: >
+      Plain-language questions answered by SQL over the semantic layer (config/semantic_layer.yml),
+      checked by sqlglot and, in the browser, by DuckDB-WASM over the export; numbers come from
+      the query, never the model (docs/ask-roshni.md).
+    depends_on:
+      - ref('dim_feeder')
+      - ref('fct_maintenance_window')
+      - ref('mart_feeder_dark_hours')
+      - ref('mart_ke_feeder_hours')
+      - ref('mart_ke_ibc_equity')
+      - ref('mart_ke_schedule_history')
+      - ref('mart_ke_subdivision_equity')
+      - ref('mart_monthly_iesco_shutdowns')
+      - ref('mart_monthly_maintenance')
+      - ref('mart_nepra_load_shedding')
+    owner:
+      name: azzammasood
+
+  - name: weekly_equity_report
+    label: Weekly K-Electric equity report
+    type: analysis
+    maturity: medium
+    description: >
+      `roshni report`: descriptive statistics on K-Electric's schedule (always with n, shares among
+      listed feeders only); the LLM writes prose around numbers injected from these models.
+    depends_on:
+      - ref('dim_feeder')
+      - ref('fct_schedule_window')
+      - ref('mart_ke_feeder_hours')
+      - ref('mart_ke_ibc_equity')
+      - ref('rpt_ke_anomalies')
+      - ref('rpt_spearman')
+    owner:
+      name: azzammasood

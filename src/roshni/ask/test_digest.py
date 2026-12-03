@@ -8,20 +8,20 @@ from roshni.ask import digest
 def _warehouse():
     con = duckdb.connect()
     con.execute(
-        "create table fct_maintenance_window (feeder_code varchar, outage_date date, repeats_circle_window boolean)"
+        "create table fct_maintenance_window (feeder_code varchar, outage_date date, "
+        "repeats_circle_window boolean, window_minutes integer)"
     )
     con.execute(
-        "insert into fct_maintenance_window values ('1','2026-11-27',false),('2','2026-11-27',false),"
-        "('2','2026-11-27',true),('3','2026-11-30',false),('4','2026-12-10',false)"
+        "insert into fct_maintenance_window values ('1','2026-11-27',false,120),"
+        "('2','2026-11-27',false,90),('2','2026-11-27',true,90),('3','2026-11-30',false,60),"
+        "('4','2026-12-10',false,60)"
     )
     con.execute("create table fct_planned_shutdown (outage_date date)")
     con.execute("insert into fct_planned_shutdown values ('2026-11-27'),('2026-11-28')")
     con.execute("create table mart_ke_schedule_history (effective_from date)")
     con.execute("insert into mart_ke_schedule_history values ('2026-09-01'),('2026-11-01')")
-    con.execute("create table mart_news_headline (first_seen_at timestamptz)")
-    con.execute(
-        "insert into mart_news_headline values ('2026-11-27 01:00:00+00'),('2026-11-20 01:00:00+00')"
-    )
+    con.execute("create table mart_ke_feeder_hours (scheduled_hours_per_day double)")
+    con.execute("insert into mart_ke_feeder_hours values (6.0),(12.0),(7.5)")
     return con
 
 
@@ -30,10 +30,13 @@ def test_facts_count_today_and_the_week():
     assert f == {
         "maint_today": "2",
         "maint_feeders": "2",
+        "maint_hours": "3.5",
         "maint_week": "3",
         "shutdowns_today": "1",
+        "ke_feeders": "3",
+        "ke_hours_min": "6",
+        "ke_hours_max": "12",
         "ke_effective": "2026-11-01",
-        "news_day": "1",
     }
 
 
@@ -45,8 +48,18 @@ def test_template_without_a_model():
         datetime(2026, 11, 27, 6, tzinfo=UTC),
         log=lambda *_: None,
     )
-    assert d["narrated_by"] == "" and "2 scheduled maintenance windows on 2 feeders" in d["text"]
+    assert d["narrated_by"] == ""
+    assert "scheduled maintenance on 2 feeders today (2 windows, 3.5 feeder-hours" in d["text"]
+    assert "K-Electric's 3 listed feeders are scheduled for 6 to 12 hours" in d["text"]
     assert "{" not in d["text"]
+    # The fallback itself passes the digest checks.
+    assert digest.check_digest(digest.TEMPLATE, d["facts"]) == []
+
+
+def test_digest_must_carry_the_reader_facts():
+    f = {"maint_feeders": "2", "ke_feeders": "3", "ke_effective": "2026-11-01"}
+    thin = "Today has {maint_feeders} feeders with scheduled maintenance."
+    assert any("leaves out" in p for p in digest.check_digest(thin, f))
 
 
 def test_digest_wording_must_say_scheduled():

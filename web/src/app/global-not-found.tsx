@@ -39,7 +39,7 @@ export default function GlobalNotFound() {
             const pages = [
               ["", d.nav.home],
               ["shutdowns/", d.nav.shutdowns],
-              ["karachi-equity/", d.nav.equity],
+              ["city/", d.nav.cities],
               ["about/", d.nav.about],
             ] as const;
             return (

@@ -3,6 +3,7 @@
 // the lead story (now or next scheduled window), what is coming up (announced maintenance and
 // press-release shutdowns from today on), and its hours a day under each schedule. The pin is
 // kept in this browser only (lib/pin).
+import { DateText } from "@/components/DateText";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -140,7 +141,7 @@ export function MyFeederPanel({ locale, t }: { locale: string; t: Strings }) {
                 {upcoming.slice(0, UPCOMING).map((u) => (
                   <tr key={u.key}>
                     <td className="tabular-nums whitespace-nowrap">
-                      {u.date}
+                      <DateText iso={u.date} locale={locale} />
                       {u.date === today && <span className="mark ms-2 font-semibold">{m.today}</span>}
                     </td>
                     <td>

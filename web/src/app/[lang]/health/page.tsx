@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import { DateText } from "@/components/DateText";
 import { fill } from "@/i18n/dictionaries";
 import { loadDocument } from "@/lib/data";
 import { num } from "@/lib/format";
 import { resolveLocale } from "@/lib/locale";
 import { Stamp } from "@/components/Clock";
 import { ScrollRegion } from "@/components/ScrollRegion";
+import { HealthBars } from "@/components/HealthBars";
+import { dateLabel, hhmm, karachiStamp } from "@/lib/time";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { AskUsage } from "@/components/AskUsage";
@@ -67,7 +70,7 @@ export default async function Health({ params }: PageProps<"/[lang]/health">) {
               {label}
               {label === t.lastRun && last && (
                 <span className="block text-muted">
-                  <Stamp iso={last.started_at} />
+                  <Stamp iso={last.started_at} locale={locale} />
                 </span>
               )}
             </dt>
@@ -85,12 +88,17 @@ export default async function Health({ params }: PageProps<"/[lang]/health">) {
           <p className="text-muted">{t.noRuns}</p>
         ) : (
           <>
-            <Bars
+            <HealthBars
               label={t.runsLabel}
-              bars={runs.map((r) => ({
-                value: r.duration_seconds,
-                failed: r.conclusion !== "success",
-              }))}
+              hint={t.chartHint}
+              bars={runs.map((r) => {
+                const at = karachiStamp(r.started_at);
+                return {
+                  value: r.duration_seconds,
+                  failed: r.conclusion !== "success",
+                  tip: `${dateLabel(at.date, locale)} ${hhmm(at.minute)} · ${minutes(r.duration_seconds)} · ${r.conclusion === "success" ? t.succeeded : t.failed}`,
+                };
+              })}
             />
             <details>
               <summary className="link cursor-pointer text-sm">{t.showNumbers}</summary>
@@ -107,7 +115,7 @@ export default async function Health({ params }: PageProps<"/[lang]/health">) {
                     {[...runs].reverse().map((r) => (
                       <tr key={r.url}>
                         <td className="whitespace-nowrap">
-                          <Stamp iso={r.started_at} />
+                          <Stamp iso={r.started_at} locale={locale} />
                         </td>
                         <td className="tabular-nums whitespace-nowrap">{minutes(r.duration_seconds)}</td>
                         <td>
@@ -132,9 +140,15 @@ export default async function Health({ params }: PageProps<"/[lang]/health">) {
             {t.fetchTitle}
           </h2>
           <p className="text-sm max-w-prose">{t.fetchNote}</p>
-          <Bars
+          <HealthBars
             label={t.fetchLabel}
-            bars={days.map((d) => ({ value: d.fetches, part: d.new_files, failed: d.errors > 0 }))}
+            hint={t.chartHint}
+            bars={days.map((d) => ({
+              value: d.fetches,
+              part: d.new_files,
+              failed: d.errors > 0,
+              tip: `${dateLabel(d.date, locale)} · ${t.fetches} ${n(d.fetches)} · ${t.newFiles} ${n(d.new_files)} · ${t.errors} ${n(d.errors)}`,
+            }))}
           />
           <details>
             <summary className="link cursor-pointer text-sm">{t.showNumbers}</summary>
@@ -151,8 +165,8 @@ export default async function Health({ params }: PageProps<"/[lang]/health">) {
                 <tbody>
                   {[...days].reverse().map((d) => (
                     <tr key={d.date}>
-                      <td className="tabular-nums whitespace-nowrap" dir="ltr">
-                        {d.date}
+                      <td className="tabular-nums whitespace-nowrap">
+                        <DateText iso={d.date} locale={locale} />
                       </td>
                       <td className="tabular-nums">{n(d.fetches)}</td>
                       <td className="tabular-nums">{n(d.new_files)}</td>
@@ -279,7 +293,7 @@ function Healing({
                 {label}
                 {label === t.healChecked && (
                   <span className="block text-muted">
-                    {t.healCheckedAt} <Stamp iso={c.checked_at} />
+                    {t.healCheckedAt} <Stamp iso={c.checked_at} locale={locale} />
                   </span>
                 )}
               </dt>
@@ -398,8 +412,8 @@ function EvalHistory({
           <tbody>
             {rows.map((p) => (
               <tr key={`${p.date}:${p.model}`}>
-                <th scope="row" className="font-normal tabular-nums" dir="ltr">
-                  {p.date}
+                <th scope="row" className="font-normal tabular-nums">
+                  <DateText iso={p.date} locale={locale} />
                 </th>
                 <td className="font-mono text-xs" dir="ltr">
                   {p.model}
@@ -522,41 +536,5 @@ function AskSection({
         </>
       )}
     </section>
-  );
-}
-
-type Bar = { value: number; part?: number; failed: boolean };
-
-/** Bars scaled to the largest value; `part` is drawn darker inside its bar; a failed bar is red
- *  and carries a cross, so the state never depends on colour alone. Decorative: the table under
- *  each chart carries the numbers. */
-function Bars({ bars, label }: { bars: Bar[]; label: string }) {
-  const W = 600;
-  const H = 120;
-  const gap = 2;
-  const max = Math.max(1, ...bars.map((b) => b.value));
-  const w = W / bars.length;
-  return (
-    <figure className="m-0" dir="ltr">
-      <svg viewBox={`0 0 ${W} ${H + 14}`} className="w-full h-36" role="img" aria-label={label}>
-        <line x1={0} x2={W} y1={H} y2={H} className="stroke-line" strokeWidth={1} />
-        {bars.map((b, i) => {
-          const x = i * w + gap / 2;
-          const h = Math.max(2, (b.value / max) * (H - 4));
-          const ph = b.part ? Math.max(1, (b.part / max) * (H - 4)) : 0;
-          return (
-            <g key={i}>
-              <rect x={x} y={H - h} width={Math.max(1, w - gap)} height={h} className={b.failed ? "fill-signal" : "fill-accent opacity-40"} />
-              {ph > 0 && <rect x={x} y={H - ph} width={Math.max(1, w - gap)} height={ph} className="fill-accent" />}
-              {b.failed && (
-                <text x={x + (w - gap) / 2} y={H + 11} textAnchor="middle" className="fill-signal" fontSize={10}>
-                  ×
-                </text>
-              )}
-            </g>
-          );
-        })}
-      </svg>
-    </figure>
   );
 }

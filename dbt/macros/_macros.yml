@@ -1,0 +1,33 @@
+version: 2
+
+macros:
+  - name: accepted_matches
+    description: >
+      Rows of a review seed that count as matches: `auto_exact` unless a reviewer rejected it, or
+      any row a reviewer accepted (owner, Claude, the written auto-review rules or the LLM review;
+      see DECISIONS.md). Everything else (suggested, no_candidate, out_of_scope) is not a match.
+      Adds `match_status` (accepted / auto_exact) and `match_confidence` (score / 100), which the
+      site always shows next to an approximate match.
+    arguments:
+      - name: review_seed
+        type: string
+        description: Name of the review seed to read (review_feeder_locality, review_press_feeder or review_ibc_subdivision).
+
+  - name: test_accepted_range
+    description: >
+      Generic test `accepted_range`: fails on rows where the column is outside
+      [min_value, max_value]. Nulls pass; either bound may be left out. Portable SQL, so it runs
+      on DuckDB and Databricks alike.
+    arguments:
+      - name: model
+        type: relation
+        description: The model under test (filled in by dbt).
+      - name: column_name
+        type: string
+        description: The column under test (filled in by dbt).
+      - name: min_value
+        type: float
+        description: Lowest allowed value, inclusive; none for no lower bound.
+      - name: max_value
+        type: float
+        description: Highest allowed value, inclusive; none for no upper bound.

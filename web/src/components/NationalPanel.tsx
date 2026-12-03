@@ -2,6 +2,7 @@
 // REPORTED TO NEPRA, per fiscal year, as a company x year grid. Cells shade from lamp yellow
 // (little reported shedding) through dusk to night blue (more), in five steps. An HTML table, so every value is text.
 // Never call these measurements: the basis and NEPRA's own caveat are always shown.
+import { DateText } from "@/components/DateText";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { fill, fromExport } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/config";
@@ -104,10 +105,17 @@ export function NationalPanel({
               { year: latest, from: latest.slice(0, 4), to: `20${latest.slice(5)}`, next: nextFiscalYear(latest) },
               locale,
             )}{" "}
-            <a href="#monthly" className="link">
+            <a href={`/${locale}/shutdowns/#monthly`} className="link">
               {fill(t.monthlyLink, { year: (data.as_of ?? "").slice(0, 4) }, locale)}
             </a>
           </p>
+        </figcaption>
+      </figure>
+
+      {/* Notes, caveats and policy events fold away so the heatmap leads (owner, 2026-12-03). */}
+      <details className="rule-thin !mt-6 pt-3 space-y-4">
+        <summary className="kicker cursor-pointer">{t.aboutFigures}</summary>
+        <div className="space-y-3 text-sm">
           {hasZero && <p className="max-w-prose">{t.zeroNote}</p>}
           {plans && Object.keys(plans).length > 0 && <p className="max-w-prose">{t.planNote}</p>}
           {flagged.length > 0 && (
@@ -124,41 +132,38 @@ export function NationalPanel({
               ))}
             </ul>
           )}
-        </figcaption>
-      </figure>
-
-      <div className="grid gap-6 sm:grid-cols-2 text-sm max-w-5xl rule-thin !mt-8 pt-6">
-        <p className="border-s-4 border-wire ps-3">
-          <strong className="kicker text-ink me-1">{t.caveatLabel}</strong>{" "}
-          <ExportText value={fromExport(data.caveat, locale)} />
-        </p>
-        <p className="border-s-4 border-line ps-3">
-          <strong className="kicker text-ink me-1">{t.basisLabel}</strong>{" "}
-          <ExportText value={fromExport(data.basis, locale)} />
-          {data.gaps.map((g) => (
-            <span key={g}>
-              {" "}
-              <ExportText value={fromExport(g, locale)} />
-            </span>
-          ))}
-        </p>
-      </div>
-      {data.events.length > 0 && (
-        <ul className="text-sm space-y-1">
-          {data.events.map((e) => (
-            <li key={e.id}>
-              <span className="kicker me-2">{t.policy}</span>
-              <time dateTime={e.date} dir="ltr" className="font-mono me-2">
-                {e.date}
-              </time>
-              {e.max_hours != null ? fill(t.eventMax, { hours: n(e.max_hours) }, locale) : e.summary}{" "}
-              <a href={e.source_url} className="link" rel="noopener noreferrer" target="_blank">
-                {t.eventSource}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
+        </div>
+        <div className="grid gap-6 sm:grid-cols-2 text-sm max-w-5xl">
+          <p className="border-s-4 border-wire ps-3">
+            <strong className="kicker text-ink me-1">{t.caveatLabel}</strong>{" "}
+            <ExportText value={fromExport(data.caveat, locale)} />
+          </p>
+          <p className="border-s-4 border-line ps-3">
+            <strong className="kicker text-ink me-1">{t.basisLabel}</strong>{" "}
+            <ExportText value={fromExport(data.basis, locale)} />
+            {data.gaps.map((g) => (
+              <span key={g}>
+                {" "}
+                <ExportText value={fromExport(g, locale)} />
+              </span>
+            ))}
+          </p>
+        </div>
+        {data.events.length > 0 && (
+          <ul className="text-sm space-y-1">
+            {data.events.map((e) => (
+              <li key={e.id}>
+                <span className="kicker me-2">{t.policy}</span>
+                <DateText iso={e.date} locale={locale} className="font-mono me-2" />
+                {e.max_hours != null ? fill(t.eventMax, { hours: n(e.max_hours) }, locale) : e.summary}{" "}
+                <a href={e.source_url} className="link" rel="noopener noreferrer" target="_blank">
+                  {t.eventSource}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </details>
     </section>
   );
 }

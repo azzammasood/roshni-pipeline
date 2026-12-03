@@ -8,8 +8,10 @@ import { useEffect, useRef } from "react";
  *  in the matching direction (PageTransition); the wire glides to the new tab. */
 export function NavLinks({ locale, items }: { locale: string; items: readonly (readonly [string, string])[] }) {
   const path = usePathname() ?? "";
+  // The Karachi IBC page sits under Cities (linked from Karachi's city page).
+  const section = path.startsWith(`/${locale}/karachi-equity`) ? `/${locale}/city/` : path;
   const current = (href: string) =>
-    href ? path.startsWith(`/${locale}/${href}`) : path === `/${locale}` || path === `/${locale}/`;
+    href ? section.startsWith(`/${locale}/${href}`) : path === `/${locale}` || path === `/${locale}/`;
   const here = items.findIndex(([href]) => current(href));
   const list = useRef<HTMLUListElement>(null);
   useEffect(() => {

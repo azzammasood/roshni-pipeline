@@ -2,6 +2,39 @@
 
 Newest first. Format: date — decision — why.
 
+## 2026-12-03 (site review round: home page, Urdu dates, dbt documentation)
+- **Home page made shorter (owner review).** The NEPRA heatmap stays first; its notes, caveats
+  and policy dates fold under "About these figures". "Month by month" moved to the Planned
+  shutdowns page with an intro saying how it differs from NEPRA's yearly figures. On the home
+  page the planned-shutdown and maintenance lists for the chosen time are folded (counts stay in
+  the stat row) with a link to the full lists; news shows six headlines and folds the rest. Long
+  tables (home, shutdowns, feeder pages) scroll inside a capped height with sticky headings.
+- **One disclaimer, not many.** The masthead line "Scheduled (published schedule data), not
+  measured outages" and the trailing "Schedules, not measured outages" on the digest and the
+  Ask Roshni personal answer are gone; the footer, About page, section notes and every
+  narration check still keep schedules and outages apart.
+- **Karachi schedule hours by IBC** leaves the header nav (it read as a second Karachi page). It
+  stays at /karachi-equity/ (its numbers are traced in CI), linked prominently from Karachi's city
+  page; the Cities tab stays underlined there.
+- **Urdu dates read as dates:** "3 دسمبر 2026" instead of 2026-12-03 (lib/time.ts `dateLabel`,
+  applied by `fill()` and `DateText`); digits stay Western (the 2026-10-12 decision stands, owner
+  confirmed). English keeps ISO dates. The equity trace reads Urdu dates back to ISO.
+- **Headlines stay in the language the outlet used**; the Urdu page says so under the title (no
+  machine translation: the words are the outlet's).
+- **Today digest written for anyone:** company and city, feeders, feeder-hours, the week ahead,
+  K-Electric's listed feeders and their hours-a-day range, "in effect since" the schedule date,
+  and "pin your feeder". The model must use every reader fact (check_digest), else the template.
+  News count dropped from the digest.
+- **Pipeline health charts are interactive:** hover, tap or drag to read a bar's date and numbers
+  in the line under the chart; the tables still carry every number for keyboard users.
+- **Theme switch flash fixed:** the new theme's snapshot started fully visible for a frame before
+  the circle animation, and the named nav wire swapped at once; the snapshot now starts as a
+  zero circle and nothing else is named during the swap.
+- **dbt fully documented:** all 16 source tables now list every column (249), every seed column,
+  both macros and the five singular tests are described, and exposures name what reads the
+  warehouse (export, site, Ask Roshni, weekly report). `tests/test_dbt_docs.py` fails CI when
+  anything new is left undocumented.
+
 ## 2026-12-01 (K-Electric schedule: lines with one space before the first cycle)
 - Owner asked why 23 listed feeders had no schedule row after the November list switch. None was
   a rename: the October schedule prints a long grid name ("KORANGI SOUTH 1035~1435") with one

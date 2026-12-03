@@ -1,4 +1,5 @@
 "use client";
+import { DateText } from "@/components/DateText";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -123,7 +124,7 @@ export function ShutdownTable({ locale, t }: { locale: string; t: Strings }) {
       <p aria-live="polite">{fill(t.shutdowns.results, { n: rows.length }, locale)}</p>
 
       {rows.length > 0 && (
-        <ScrollRegion label={t.shutdowns.title}>
+        <ScrollRegion label={t.shutdowns.title} tall>
           <table className="data">
             <thead>
               <tr>
@@ -143,7 +144,7 @@ export function ShutdownTable({ locale, t }: { locale: string; t: Strings }) {
               {shown.map((s) => (
                 <tr key={s.shutdown_id}>
                   <td className="tabular-nums whitespace-nowrap">
-                    {s.outage_date}
+                    <DateText iso={s.outage_date} locale={locale} />
                     {/* Narrow screens: window under the date, so the match column stays in view. */}
                     <span className="block text-xs text-muted sm:hidden">
                       <ClockRange start={s.start_local} end={s.end_local} />

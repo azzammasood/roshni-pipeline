@@ -1,6 +1,7 @@
 "use client";
 // Live Ask Roshni usage on /health/: counts the Worker keeps per Pakistan day (lib/ask/stats.ts).
 // Loaded in the browser, so it is current even though the page itself is built once a day.
+import { DateText } from "@/components/DateText";
 import { useEffect, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { fill } from "@/i18n/fill";
@@ -89,8 +90,8 @@ export function AskUsage({ locale, t }: { locale: string; t: Dictionary["health"
             <tbody>
               {recent.map((d) => (
                 <tr key={d.date}>
-                  <th scope="row" className="font-normal tabular-nums" dir="ltr">
-                    {d.date}
+                  <th scope="row" className="font-normal tabular-nums">
+                    <DateText iso={d.date} locale={locale} />
                   </th>
                   <td className="tabular-nums">{n(d.questions)}</td>
                   <td className="tabular-nums">{n(d.visitors)}</td>

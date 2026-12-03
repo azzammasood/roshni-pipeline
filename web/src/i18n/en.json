@@ -45,9 +45,6 @@
     "health": "Pipeline health",
     "ask": "Ask Roshni"
   },
-  "banner": {
-    "scheduled": "Scheduled (published schedule data), not measured outages."
-  },
   "footer": {
     "lastUpdated": "Data last updated",
     "timezone": "All times are Pakistan Standard Time (Asia/Karachi, UTC+5).",
@@ -117,7 +114,7 @@
     "nilCell": "nil reported",
     "fyShort": "FY",
     "latestNote": "Years are fiscal years, July to June. FY {year} (July {from} to June {to}) is the newest year in NEPRA's reports; FY {next} will appear once NEPRA publishes its report (Roshni checks NEPRA's list every day).",
-    "monthlyLink": "{year} so far: Roshni's own month-by-month records",
+    "monthlyLink": "Month by month, from Roshni's own records",
     "zeroNote": "A grey hatched cell, \"nil reported\", is a 0 the company reported to NEPRA. It is kept off the colour scale because it is the company's own figure, not a measurement and not proof that the power stayed on. NEPRA's caveat below says some companies under-report.",
     "leadZero": "In FY {year}, {zeros} reported no load shedding to NEPRA; the other companies reported between {min} and {max} hours a day.",
     "and": "and",
@@ -133,11 +130,12 @@
     "planBadge": "own schedule: {hours} h a day",
     "planNote": "Where Roshni has a company's own published schedule, its row also shows how many hours a day that schedule plans per feeder. These are plans, not measurements. IESCO's depends on the interruption level, which it does not publish, so it is a range.",
     "popZero": "The company reported 0 hours to NEPRA: its own figure, not a measurement, so the grid shows \"nil reported\" off the colour scale.",
-    "popPlan": "Its own published schedule plans {hours} hours a day per feeder."
+    "popPlan": "Its own published schedule plans {hours} hours a day per feeder.",
+    "aboutFigures": "About these figures: caveats, gaps and policy dates"
   },
   "monthly": {
     "kicker": "Month by month",
-    "title": "From Roshni's own records",
+    "title": "Planned shutdown hours and K-Electric's schedule, month by month",
     "shutTitle": "IESCO planned shutdowns announced",
     "shutNote": "Maintenance shutdowns announced in IESCO's press releases, by outage month: the window lengths added up, one per feeder window. Announcements, not load shedding and not measurements.",
     "hours": "{h} h",
@@ -152,7 +150,8 @@
     "keHours": "{h} h a day",
     "keNone": "No schedule on file",
     "keNote": "Average scheduled hours a day across the {n} feeders in K-Electric's schedule, from the schedule effective {date}; each month shows the schedule in force at its end. No earlier K-Electric schedule is on file, so earlier months are blank. A schedule, not a measurement.",
-    "keChanged": "new schedule from {date}"
+    "keChanged": "new schedule from {date}",
+    "intro": "NEPRA's figures on the home page are yearly and come from the companies. These monthly totals come from the schedules Roshni has collected itself: IESCO's announced shutdowns added up per month, and the hours a day in K-Electric's schedule at each month's end."
   },
   "news": {
     "kicker": "In the news",
@@ -164,7 +163,9 @@
     "cadence": "Roshni checks the feeds for load-shedding headlines several times a day, and the site is rebuilt every morning.",
     "placesLabel": "Places named in the headline",
     "fuzzy": "{c} name match",
-    "placesNote": "Places under a headline are found in its words by name (near-spellings show their match score). They say what the news is about, not where power went out."
+    "placesNote": "Places under a headline are found in its words by name (near-spellings show their match score). They say what the news is about, not where power went out.",
+    "inEnglish": "Headlines are shown in the language the outlet published them in.",
+    "more": "Show {n} more headlines"
   },
   "home": {
     "title": "Who is scheduled to be dark now?",
@@ -190,12 +191,12 @@
     "minute": "Minute",
     "jumpLabel": "On this page",
     "jumpNational": "Pakistan",
-    "jumpMonthly": "Month by month",
     "jumpNews": "In the news",
     "jumpNow": "Dark now",
     "yourFeederPinned": "Your feeder: {name}",
     "yourFeederOpen": "Open My feeder",
-    "yourFeederNone": "Find and pin your feeder on the My feeder tab"
+    "yourFeederNone": "Find and pin your feeder on the My feeder tab",
+    "allPlanned": "All planned shutdowns and maintenance, by date"
   },
   "lead": {
     "kicker": "Your feeder",
@@ -683,7 +684,7 @@
     "iescoNote": "From IESCO's published schedule (in use since {date}). Choose a circle and an interruption level: each spoke of the clock is one hour, as long as the share of the circle's feeders scheduled dark in it, and the table shows the same for each grid.",
     "keTitle": "K-Electric's schedule, hour by hour",
     "keNote": "From K-Electric's published schedule (effective {date}). Each spoke of the clock is one hour, as long as the share of listed feeders scheduled dark in it; the table shows the same for each IBC. Among listed feeders only: exempt feeders are not published.",
-    "equityLink": "Karachi schedule hours by IBC",
+    "equityLink": "How K-Electric's schedule hours are spread across Karachi's areas (IBCs), with census indicators",
     "circleLabel": "Circle",
     "levelLabel": "Interruption level",
     "clockCenter": "h a day per feeder",
@@ -894,7 +895,8 @@
     "askRollingCi": "(95% interval {lo}–{hi}%)",
     "askRolling": "Last 7 days: {p} of {t} answers right over {runs} daily runs ({from} to {to}). Each run scores one seventh of the {all} golden questions and paraphrases, so the week covers every one; the interval shows how much a score from this many questions can move by chance.",
     "askByQuestion": "Grouped by question: {s}% (95% interval {lo}–{hi}%) over the {q} golden questions, from each of {i} items' latest result. Paraphrases of one question tend to pass or fail together, so this wider interval is the honest one.",
-    "askNarratedUr": "Urdu answer"
+    "askNarratedUr": "Urdu answer",
+    "chartHint": "Point at or tap a bar to read its numbers."
   },
   "ask": {
     "kicker": "Ask the data",
@@ -942,7 +944,7 @@
     "engineIdle": "Query engine loads when you start",
     "engineWarming": "Warming up the query engine…",
     "engineReady": "Query engine ready",
-    "mineRoute": "Answered by the site's schedule engine for your feeder: no AI model, and no question used up. Schedules, not measured outages.",
+    "mineRoute": "Answered by the site's schedule engine for your feeder: no AI model, and no question used up.",
     "mineMore": "Everything about this feeder on My feeder",
     "mineNoPin": "To answer that, Roshni needs to know your feeder. Find it once below: it is kept in this browser only, and next time this question is answered straight away.",
     "mineOffer": "Asking about your own supply?",
@@ -1041,8 +1043,8 @@
   },
   "digest": {
     "title": "Today, from the published data",
-    "template": "Today IESCO has {maint_today} scheduled maintenance windows on {maint_feeders} feeders, {maint_week} scheduled in the next seven days, and {shutdowns_today} scheduled shutdowns announced in press releases. K-Electric's schedule in use took effect on {ke_effective}. {news_day} new headlines were seen in the last day.",
-    "byModel": "Counts by SQL on this morning's data; sentences by {m}, checked like Ask Roshni's answers. Schedules, not measured outages.",
-    "byCode": "Counts by SQL on this morning's data, in a fixed sentence. Schedules, not measured outages."
+    "template": "In Islamabad and Rawalpindi, IESCO has scheduled maintenance on {maint_feeders} feeders today ({maint_today} windows, {maint_hours} feeder-hours in all; {maint_week} windows in the week ahead), and its press releases list {shutdowns_today} scheduled shutdowns. In Karachi, K-Electric's {ke_feeders} listed feeders are scheduled for {ke_hours_min} to {ke_hours_max} hours of load shedding a day, under the schedule in effect since {ke_effective}. Pin your feeder to see its own hours.",
+    "byModel": "Counts by SQL on this morning's data; sentences by {m}, checked like Ask Roshni's answers.",
+    "byCode": "Counts by SQL on this morning's data, in a fixed sentence."
   }
 }

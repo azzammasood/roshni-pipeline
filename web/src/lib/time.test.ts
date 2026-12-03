@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   clockText,
+  dateLabel,
   formatKarachi,
   hhmm,
   isoMonth,
@@ -36,5 +37,13 @@ describe("Karachi time", () => {
     expect(isoWeekMonday("2026-W01")).toBe("2025-12-29");
     expect(isoMonth("10/2026")).toBe("2026-10");
     expect(isoMonth("7/2026")).toBe("2026-07");
+  });
+});
+
+describe("dateLabel", () => {
+  it("keeps ISO in English and reads Urdu dates with Western digits", () => {
+    expect(dateLabel("2026-12-03", "en")).toBe("2026-12-03");
+    expect(dateLabel("2026-12-03", "ur")).toBe("3 دسمبر 2026");
+    expect(dateLabel("2026-12", "ur")).toBe("2026-12");
   });
 });

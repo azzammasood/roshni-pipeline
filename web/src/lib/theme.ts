@@ -42,6 +42,10 @@ export function setTheme(theme: Theme, from?: { x: number; y: number }) {
   const root = document.documentElement;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!from || still || typeof document.startViewTransition !== "function") return apply(theme);
+  // The new snapshot starts as a zero circle (motion.css) so it never shows in full before the
+  // animation below begins; named elements join the root snapshot so nothing swaps early.
+  root.style.setProperty("--swap-x", `${from.x}px`);
+  root.style.setProperty("--swap-y", `${from.y}px`);
   root.classList.add("theme-swap");
   const vt = document.startViewTransition(() => apply(theme));
   const radius = Math.hypot(Math.max(from.x, innerWidth - from.x), Math.max(from.y, innerHeight - from.y));
@@ -49,7 +53,7 @@ export function setTheme(theme: Theme, from?: { x: number; y: number }) {
     .then(() =>
       root.animate(
         { clipPath: [`circle(0px at ${from.x}px ${from.y}px)`, `circle(${radius}px at ${from.x}px ${from.y}px)`] },
-        { duration: 650, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
+        { duration: 650, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)", fill: "forwards" },
       ),
     )
     .catch(() => {});

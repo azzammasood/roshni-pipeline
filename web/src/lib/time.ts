@@ -70,6 +70,15 @@ const MONTHS: Record<string, readonly string[]> = {
   ur: ["جنوری", "فروری", "مارچ", "اپریل", "مئی", "جون", "جولائی", "اگست", "ستمبر", "اکتوبر", "نومبر", "دسمبر"],
 };
 
+/** "2026-12-03" -> Urdu "3 دسمبر 2026" (Western digits, DECISIONS.md); English and anything
+ *  that is not an ISO date stay as given. `dateTime` attributes stay ISO. */
+export function dateLabel(iso: string, locale: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  const names = MONTHS[locale];
+  if (!m || locale === "en" || !names) return iso;
+  return `${Number(m[3])} ${names[Number(m[2]) - 1]} ${m[1]}`;
+}
+
 /** "2026-09" -> "Sep 2026" (Urdu "ستمبر 2026"). Data and `dateTime` attributes stay ISO; anything
  *  that is not an ISO month is returned unchanged. */
 export function monthLabel(isoMonth: string, locale: string): string {

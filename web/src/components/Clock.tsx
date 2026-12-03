@@ -11,6 +11,7 @@ import {
   parseHhmm,
   type ClockMode,
   type DayHalves,
+  dateLabel,
 } from "@/lib/time";
 
 const KEY = "roshni:clock";
@@ -69,19 +70,19 @@ export function ClockRange({ start, end }: { start: number | string; end: number
 }
 
 /** A UTC timestamp as "2026-10-13 17:21" (date always ISO, time in the viewer's clock). */
-export function Stamp({ iso }: { iso: string }) {
+export function Stamp({ iso, locale = "en" }: { iso: string; locale?: string }) {
   const clock = useClock();
   const { date, minute } = karachiStamp(iso);
   return (
-    <time dateTime={iso} dir="ltr" className="tabular-nums">
-      {date} {clock(minute)}
+    <time dateTime={iso} dir={locale === "en" ? "ltr" : undefined} className="tabular-nums">
+      {dateLabel(date, locale)} <span dir="ltr">{clock(minute)}</span>
     </time>
   );
 }
 
 /** The current Karachi date and time ("2026-10-13 15:10"), ticking each 30 s. Empty in the static
  *  HTML so a build-time "now" is never shown. */
-export function NowStamp() {
+export function NowStamp({ locale = "en" }: { locale?: string }) {
   const clock = useClock();
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
@@ -92,8 +93,8 @@ export function NowStamp() {
   }, []);
   if (!now) return null;
   return (
-    <time dateTime={now.toISOString()} dir="ltr" className="tabular-nums">
-      {karachiDate(now)} {clock(karachiMinuteOfDay(now))}
+    <time dateTime={now.toISOString()} dir={locale === "en" ? "ltr" : undefined} className="tabular-nums">
+      {dateLabel(karachiDate(now), locale)} <span dir="ltr">{clock(karachiMinuteOfDay(now))}</span>
     </time>
   );
 }
