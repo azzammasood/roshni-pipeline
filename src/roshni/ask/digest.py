@@ -30,6 +30,8 @@ Digest rules, also mandatory:
    Rawalpindi, K-Electric for Karachi. Use every one of these ids: {maint_feeders},
    {maint_hours}, {shutdowns_today}, {ke_feeders}, {ke_hours_min}, {ke_hours_max},
    {ke_effective}. Say K-Electric's schedule is "in effect since {ke_effective}".
+   {maint_hours} is the total across all feeders: write it as "{maint_hours} feeder-hours",
+   never plain "hours".
 9. End with: "Pin your feeder to see its own hours." """
 REQUIRED = ("maint_feeders", "maint_hours", "shutdowns_today", "ke_feeders", "ke_hours_min",
             "ke_hours_max", "ke_effective")  # fmt: skip
@@ -40,6 +42,7 @@ NOT_SCHEDULED = re.compile(
 
 
 ZERO_WORDS = re.compile(r"\b(no|none|nil|zero|nothing)\b", re.I)
+FEEDER_HOURS = re.compile(r"\{maint_hours\}\s+feeder[- ]hours\b", re.I)
 
 
 def check_digest(text: str, facts: dict[str, str]) -> list[str]:
@@ -57,6 +60,9 @@ def check_digest(text: str, facts: dict[str, str]) -> list[str]:
         problems.append(f'"{m.group(0)}" describes an event; these are scheduled windows')
     if absent := [k for k in REQUIRED if k in facts and "{" + k + "}" not in text]:
         problems.append(f"leaves out {absent}")
+    # Owner, 2026-12-03: the summed window length is feeder-hours, not hours of the day.
+    if "{maint_hours}" in text and not FEEDER_HOURS.search(text):
+        problems.append('write "{maint_hours} feeder-hours"')
     return problems
 
 
