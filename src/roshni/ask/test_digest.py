@@ -78,3 +78,11 @@ def test_zero_words_need_a_zero_placeholder():
     assert digest.check_digest("{maint_today} scheduled windows, no scheduled shutdowns.", f0)
     ok = "{maint_today} scheduled windows and {shutdowns_today} scheduled shutdowns."
     assert digest.check_digest(ok, f0) == []
+
+
+def test_maintenance_hours_must_read_feeder_hours():
+    f = {"maint_hours": "1,147"}
+    bad = "IESCO has scheduled maintenance totaling {maint_hours} hours."
+    good = "IESCO has scheduled maintenance totaling {maint_hours} feeder-hours."
+    assert any("feeder-hours" in p for p in digest.check_digest(bad, f))
+    assert not any("feeder-hours" in p for p in digest.check_digest(good, f))
