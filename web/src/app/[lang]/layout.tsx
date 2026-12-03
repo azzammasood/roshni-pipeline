@@ -45,7 +45,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     ...(process.env.NEXT_PUBLIC_ASK_URL ? ([["ask/", dict.nav.ask]] as const) : []),
     ["city/", dict.nav.cities],
     ["shutdowns/", dict.nav.shutdowns],
-    ["karachi-equity/", dict.nav.equity],
     ["about/", dict.nav.about],
     ["architecture/", dict.nav.architecture],
     ["maker/", dict.nav.maker],
@@ -90,12 +89,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
                   )}
                 </span>
                 <div className="w-full border-y border-line py-1 flex flex-wrap gap-x-4 gap-y-0.5 font-mono text-[11px] text-muted">
-                  <NowStamp />
+                  <NowStamp locale={locale} />
                   <Freshness iso={meta.last_updated} locale={locale} t={dict.site.freshness} />
                   <span dir="ltr">PKT · UTC+5</span>
-                  <p role="note" className="text-ink">
-                    {dict.banner.scheduled}
-                  </p>
                 </div>
               </div>
               <Skyline className="block w-full h-12 sm:h-16" />
@@ -115,7 +111,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
               <p className="headline text-2xl">{dict.site.name}</p>
               <div className="space-y-1 text-muted">
                 <p>
-                  {dict.footer.lastUpdated}: <Stamp iso={meta.last_updated} />
+                  {dict.footer.lastUpdated}: <Stamp iso={meta.last_updated} locale={locale} />
                 </p>
                 <p>{dict.footer.timezone}</p>
                 <ExportText as="p" value={fromExport(meta.data.disclaimer, locale)} />

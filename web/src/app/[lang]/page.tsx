@@ -1,6 +1,5 @@
 import { DarkNowPanel } from "@/components/DarkNowPanel";
 import { NationalPanel } from "@/components/NationalPanel";
-import { MonthlyPanel } from "@/components/MonthlyPanel";
 import { NewsStrip } from "@/components/NewsStrip";
 import { TodayDigest } from "@/components/TodayDigest";
 import { PageNav } from "@/components/PageNav";
@@ -20,7 +19,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { home, common, matchState, sources, lead } = dict;
   const jump: [string, string][] = [
     ["#national", home.jumpNational],
-    ["#monthly", home.jumpMonthly],
     ["#news", home.jumpNews],
     ["#listings", home.jumpNow],
   ];
@@ -31,10 +29,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       {/* The national picture first (owner, 2026-10-13), then the visitor's own feeder. */}
       <NationalPanel data={national.data} locale={locale} t={dict.national} plans={plans} />
       <Reveal>
-        <MonthlyPanel data={national.data} locale={locale} t={dict.monthly} />
-      </Reveal>
-      <Reveal>
-        <NewsStrip items={news.data} builtAt={news.generated_at} locale={locale} t={dict.news} />
+        <NewsStrip items={news.data} limit={6} builtAt={news.generated_at} locale={locale} t={dict.news} />
       </Reveal>
       <div className="rule pt-6 scroll-mt-4">
         <DarkNowPanel

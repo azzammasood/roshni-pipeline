@@ -1,3 +1,4 @@
+import { dateLabel } from "../lib/time";
 import { dirOf, NUMBER_OPTS } from "./config";
 
 // First-strong isolate / pop: keeps an inserted date, time or number as its own run inside
@@ -11,7 +12,7 @@ export function fill(template: string, values: Record<string, string | number>, 
   return template.replace(/\{(\w+)\}/g, (_, key: string) => {
     const v = values[key];
     if (v === undefined) throw new Error(`missing value for {${key}} in "${template}"`);
-    const text = typeof v === "number" ? v.toLocaleString(locale, NUMBER_OPTS) : v;
+    const text = typeof v === "number" ? v.toLocaleString(locale, NUMBER_OPTS) : dateLabel(v, locale);
     return isolate ? `${FSI}${text}${PDI}` : text;
   });
 }

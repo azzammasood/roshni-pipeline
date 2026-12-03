@@ -9,6 +9,7 @@ import { circleName, ibcName } from "@/lib/names";
 import { KARACHI_OFFSET_MIN, parseHhmm } from "@/lib/time";
 import { feederHref } from "@/lib/urls";
 import { useExport } from "@/lib/useExport";
+import { DateText } from "@/components/DateText";
 import { ScrollRegion } from "@/components/ScrollRegion";
 import { useClock, useClockMode } from "@/components/Clock";
 import { usePin } from "@/lib/pin";
@@ -255,15 +256,21 @@ export function DarkNowPanel({ locale, t, counts }: { locale: string; t: Strings
           {level !== null && (
             <Group title={fill(t.home.groupScenario, { n: level }, locale)} rows={scenario} locale={locale} t={t} />
           )}
-          <Group title={t.home.groupPlanned} rows={planned} locale={locale} t={t} />
+          <Group title={t.home.groupPlanned} rows={planned} folded locale={locale} t={t} />
           <Group
             title={t.home.groupMaintenance}
             note={t.home.groupMaintenanceNote}
             rows={maintenance}
             status={maint.status}
+            folded
             locale={locale}
             t={t}
           />
+          <p>
+            <Link prefetch={false} href={`/${locale}/shutdowns/`} transitionTypes={["nav-forward"]} className="link">
+              {t.home.allPlanned}
+            </Link>
+          </p>
         </>
       )}
       </section>
@@ -394,11 +401,14 @@ function Group({
   note,
   rows,
   status = "ready",
+  folded = false,
   locale,
   t,
 }: {
   title: string;
   note?: string;
+  /** Closed by default (home stays short; the full lists are on the Planned shutdowns page). */
+  folded?: boolean;
   rows: DarkRow[];
   /** Load state of a document fetched apart from the schedules (maintenance). */
   status?: "loading" | "error" | "ready";
@@ -407,12 +417,14 @@ function Group({
 }) {
   const [all, setAll] = useState(false);
   const shown = all ? rows : rows.slice(0, PREVIEW_ROWS);
-  return (
-    <section className="space-y-2">
-      <h3 className="headline text-2xl">
-        {title}{" "}
-        {status === "ready" && <span className="font-mono text-base text-muted">({num(rows.length, locale)})</span>}
-      </h3>
+  const heading = (
+    <>
+      {title}{" "}
+      {status === "ready" && <span className="font-mono text-base text-muted">({num(rows.length, locale)})</span>}
+    </>
+  );
+  const content = (
+    <>
       {note && <p className="text-sm text-muted max-w-prose">{note}</p>}
       {status === "loading" ? (
         <p className="text-muted">{t.common.loading}</p>
@@ -421,7 +433,7 @@ function Group({
       ) : rows.length === 0 ? (
         <p className="text-muted">{t.common.none}</p>
       ) : (
-        <ScrollRegion label={title}>
+        <ScrollRegion label={title} tall>
           <table className="data">
             <thead>
               <tr>
@@ -456,10 +468,12 @@ function Group({
                   <td className="tabular-nums whitespace-nowrap">
                     <WindowText value={r.windowLocal} />
                     <span className="block text-xs text-muted sm:hidden">
-                      {t.common.effectiveFrom} {r.effectiveFrom}
+                      {t.common.effectiveFrom} <DateText iso={r.effectiveFrom} locale={locale} />
                     </span>
                   </td>
-                  <td className="hidden sm:table-cell tabular-nums whitespace-nowrap">{r.effectiveFrom}</td>
+                  <td className="hidden sm:table-cell tabular-nums whitespace-nowrap">
+                    <DateText iso={r.effectiveFrom} locale={locale} />
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -471,6 +485,17 @@ function Group({
           {all ? t.common.showFewer : fill(t.common.showAll, { n: rows.length }, locale)}
         </button>
       )}
+    </>
+  );
+  return folded ? (
+    <details className="group-fold space-y-2">
+      <summary className="headline text-2xl cursor-pointer">{heading}</summary>
+      {content}
+    </details>
+  ) : (
+    <section className="space-y-2">
+      <h3 className="headline text-2xl">{heading}</h3>
+      {content}
     </section>
   );
 }

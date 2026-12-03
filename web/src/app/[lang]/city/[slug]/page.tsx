@@ -186,8 +186,11 @@ export default async function City({ params }: PageProps<"/[lang]/city/[slug]">)
           <h2 id="schedule" className="headline text-3xl sm:text-4xl">{t.keTitle}</h2>
           <p className="text-sm max-w-prose">{fill(t.keNote, { date: k.effective ?? "–" }, locale)}</p>
           <ScheduleClock data={k.data} initial={{}} locale={locale} t={clockStrings} />
-          <p className="text-sm">
-            <Link prefetch={false} href={`/${locale}/karachi-equity/`} className="link">{t.equityLink}</Link>
+          {/* The IBC fairness page lives under Karachi, not in the header (owner, 2026-12-03). */}
+          <p>
+            <Link prefetch={false} href={`/${locale}/karachi-equity/`} transitionTypes={["nav-forward"]} className="link headline text-lg">
+              {t.equityLink}
+            </Link>
           </p>
         </section>
       )}

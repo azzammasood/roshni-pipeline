@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DateText } from "@/components/DateText";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HourBars } from "@/components/HourBars";
@@ -111,7 +112,7 @@ export default async function FeederPage({ params }: PageProps<"/[lang]/feeder/[
         </dl>
         <p className="text-sm text-muted">
           <ExportText value={fromExport(profilesDoc.label, locale)} />. {dict.footer.lastUpdated}:{" "}
-          <Stamp iso={profilesDoc.last_updated} />
+          <Stamp iso={profilesDoc.last_updated} locale={locale} />
         </p>
       </header>
 
@@ -203,7 +204,7 @@ export default async function FeederPage({ params }: PageProps<"/[lang]/feeder/[
             {t.shutdownsTitle}{" "}
             <span className="font-mono text-base text-muted">({num(shutdowns.length, locale)})</span>
           </h2>
-          <ScrollRegion label={t.shutdownsTitle}>
+          <ScrollRegion label={t.shutdownsTitle} tall>
             <table className="data">
               <thead>
                 <tr>
@@ -216,7 +217,7 @@ export default async function FeederPage({ params }: PageProps<"/[lang]/feeder/[
               <tbody>
                 {shutdowns.map((s) => (
                   <tr key={s.shutdown_id}>
-                    <td className="tabular-nums whitespace-nowrap">{s.outage_date}</td>
+                    <td className="tabular-nums whitespace-nowrap"><DateText iso={s.outage_date} locale={locale} /></td>
                     <td>
                       <ClockRange start={s.start_local} end={s.end_local} />
                     </td>
@@ -250,7 +251,7 @@ export default async function FeederPage({ params }: PageProps<"/[lang]/feeder/[
             <span className="font-mono text-base text-muted">({num(maintenance.length, locale)})</span>
           </h2>
           <p className="text-sm text-muted max-w-prose">{dict.maintenance.feederNote}</p>
-          <ScrollRegion label={dict.maintenance.feederTitle}>
+          <ScrollRegion label={dict.maintenance.feederTitle} tall>
             <table className="data">
               <thead>
                 <tr>
@@ -263,7 +264,7 @@ export default async function FeederPage({ params }: PageProps<"/[lang]/feeder/[
               <tbody>
                 {maintenance.map((w) => (
                   <tr key={w.window_id}>
-                    <td className="tabular-nums whitespace-nowrap">{w.outage_date}</td>
+                    <td className="tabular-nums whitespace-nowrap"><DateText iso={w.outage_date} locale={locale} /></td>
                     <td>
                       <ClockRange start={w.start_local} end={w.end_local} />
                     </td>

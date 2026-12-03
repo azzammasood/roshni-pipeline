@@ -3,6 +3,7 @@
 // window now or next, and its day as a power line. Without a pin, the page is a feeder finder.
 // IESCO is a scenario playbook: the lead never says which level is in force; the visitor picks one.
 // Until they do, an IESCO feeder's lead is its announced maintenance (IESCO's dated schedule).
+import { DateText } from "@/components/DateText";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -142,13 +143,13 @@ export function PinnedFeeder({
           <span className="block kicker text-signal mb-2">{fill(lead.ifLevel, { n: level }, locale)}</span>
         )}
         {notYet
-          ? rich(lead.notYet, { name, date: <span dir="ltr">{profile!.effective_from}</span> })
+          ? rich(lead.notYet, { name, date: <DateText iso={profile!.effective_from} locale={locale} /> })
           : maintNow
             ? rich(lead.maintNow, { name, end: time(parseHhmm(maintNow.end_local)) })
             : maintNext
               ? rich(maintNext.outage_date === today ? lead.maintNextToday : lead.maintNext, {
                   name,
-                  date: <span dir="ltr" className="mark tabular-nums whitespace-nowrap">{maintNext.outage_date}</span>,
+                  date: <DateText iso={maintNext.outage_date} locale={locale} className="mark tabular-nums whitespace-nowrap" />,
                   start: time(parseHhmm(maintNext.start_local)),
                   end: time(parseHhmm(maintNext.end_local)),
                 })

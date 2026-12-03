@@ -39,6 +39,7 @@ export function MonthlyPanel({
       <h2 id="monthly" className="headline text-2xl sm:text-3xl">
         {t.title}
       </h2>
+      <p className="max-w-prose">{t.intro}</p>
 
       <div className="space-y-2">
         <h3 className="headline text-xl">{t.shutTitle}</h3>

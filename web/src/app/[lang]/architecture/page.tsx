@@ -154,7 +154,7 @@ export default async function Architecture({ params }: PageProps<"/[lang]/archit
           ))}
         </dl>
         <p className="text-sm text-muted">
-          {t.todayNote} <Stamp iso={meta.last_updated} />
+          {t.todayNote} <Stamp iso={meta.last_updated} locale={locale} />
         </p>
       </section>
 

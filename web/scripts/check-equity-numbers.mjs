@@ -74,9 +74,16 @@ const text = main
   .replace(/&[a-z#0-9]+;/gi, " ");
 
 const problems = [];
-const shownDates = text.match(DATE) ?? [];
+// Urdu pages show dates as "3 دسمبر 2026" (lib/time.ts dateLabel): read them back as ISO dates.
+const UR_MONTHS = ["جنوری", "فروری", "مارچ", "اپریل", "مئی", "جون", "جولائی", "اگست", "ستمبر", "اکتوبر", "نومبر", "دسمبر"];
+const GAP = String.raw`[\s⁦-⁩]+`; // spaces and the bidi isolates fill() adds
+const UR_DATE = new RegExp(String.raw`(?<!\d)(\d{1,2})` + GAP + `(${UR_MONTHS.join("|")})` + GAP + String.raw`(\d{4})(?!\d)`, "g");
+const isoText = text.replace(UR_DATE, (_, d, m, y) =>
+  ` ${y}-${String(UR_MONTHS.indexOf(m) + 1).padStart(2, "0")}-${d.padStart(2, "0")} `,
+);
+const shownDates = isoText.match(DATE) ?? [];
 for (const d of shownDates) if (!dates.has(d)) problems.push(`date ${d} is not in the export`);
-const shown = (text.replace(DATE, " ").match(NUMBER) ?? []).map((s) => [s, toNum(s)]);
+const shown = (isoText.replace(DATE, " ").match(NUMBER) ?? []).map((s) => [s, toNum(s)]);
 const sources = new Map();
 for (const [raw, v] of shown) {
   const hit = [...allowed.keys()].find((a) => Math.abs(a - v) < 1e-9);

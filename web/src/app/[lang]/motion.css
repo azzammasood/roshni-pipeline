@@ -44,6 +44,12 @@ html.theme-swap::view-transition-new(root) {
 }
 html.theme-swap::view-transition-new(root) {
   z-index: 1;
+  clip-path: circle(0px at var(--swap-x, 50%) var(--swap-y, 0px));
+}
+/* During the theme swap every element is part of the root snapshot: a separately named element
+   (the nav wire) would otherwise show the new theme at once, as a flash before the circle. */
+html.theme-swap * {
+  view-transition-name: none !important;
 }
 
 /* Section changes (header tabs, components/PageTransition.tsx): the page slides toward the
