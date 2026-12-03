@@ -6,7 +6,7 @@ import { fill } from "@/i18n/fill";
 import { darkNow, IESCO_LEVELS, type DarkNote, type DarkRow, type IescoLevel } from "@/lib/darkNow";
 import { num } from "@/lib/format";
 import { circleName, ibcName } from "@/lib/names";
-import { KARACHI_OFFSET_MIN, parseHhmm } from "@/lib/time";
+import { dateLabel, KARACHI_OFFSET_MIN, parseHhmm } from "@/lib/time";
 import { feederHref } from "@/lib/urls";
 import { useExport } from "@/lib/useExport";
 import { DateText } from "@/components/DateText";
@@ -202,6 +202,7 @@ export function DarkNowPanel({ locale, t, counts }: { locale: string; t: Strings
           value={chosen ?? (now ? toInput(now) : "")}
           following={!chosen}
           onChange={setChosen}
+          locale={locale}
           t={t}
         />
         <label className="grid gap-1 text-sm">
@@ -328,10 +329,12 @@ function WhenField({
   following,
   onChange,
   t,
+  locale,
 }: {
   value: string;
   following: boolean;
   onChange: (v: string | null) => void;
+  locale: string;
   t: Strings;
 }) {
   const mode = useClockMode();
@@ -347,7 +350,7 @@ function WhenField({
       <div className="flex flex-wrap gap-2" dir="ltr">
         <label className="field relative flex items-center gap-2 cursor-pointer focus-within:outline-2 focus-within:outline-accent tabular-nums">
           <span className="sr-only">{t.home.date}</span>
-          <span aria-hidden="true">{date || "––––-––-––"}</span>
+          <span aria-hidden="true" dir={locale === "en" ? undefined : "rtl"}>{date ? dateLabel(date, locale) : "––––-––-––"}</span>
           <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4 fill-none stroke-current text-muted">
             <rect x="2" y="3" width="12" height="11" rx="1.5" />
             <path d="M2 6.5h12M5 1.5v3M11 1.5v3" />
