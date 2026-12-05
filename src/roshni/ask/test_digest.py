@@ -86,3 +86,23 @@ def test_maintenance_hours_must_read_feeder_hours():
     good = "IESCO has scheduled maintenance totaling {maint_hours} feeder-hours."
     assert any("feeder-hours" in p for p in digest.check_digest(bad, f))
     assert not any("feeder-hours" in p for p in digest.check_digest(good, f))
+
+
+def test_template_fallback_logs_why(monkeypatch):
+    from roshni.llm.chain import Attempt, Completion
+
+    monkeypatch.setattr(
+        digest,
+        "complete",
+        lambda *a, **k: Completion(None, [Attempt("groq", "qwen", "HTTP 429 (rate limited)")]),
+    )
+    lines = []
+    d = digest.build(
+        _warehouse(),
+        object(),
+        date(2026, 11, 27),
+        datetime(2026, 11, 27, 6, tzinfo=UTC),
+        log=lines.append,
+    )
+    assert d["narrated_by"] == ""
+    assert "  digest model not used: groq/qwen: HTTP 429 (rate limited)" in lines
