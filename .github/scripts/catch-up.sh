@@ -3,7 +3,8 @@
 # best-effort basis and under load starts them hours late or not at all (snapshot skipped
 # 2026-12-03 and 2026-12-05; news ran 1-3 times a day instead of 8). Called by the watchdog:
 # - snapshot: none started today (UTC) by SNAPSHOT_GRACE_H (default 3 h after midnight; the cron
-#   is 00:30) -> dispatch it once; publish follows it as usual. Still once a day: a late schedule
+#   is 00:30) -> dispatch it once; that run starts publish itself (snapshot.yml, last step: a
+#   token-started run fires no workflow_run). Still once a day: a late schedule
 #   that later starts finds the concurrency group busy and queues behind it, and the snapshot
 #   store's ETag/If-Modified-Since keep a second fetch cheap.
 # - news: the newest run started more than NEWS_MAX_AGE_H (default 4) ago and none is queued or
