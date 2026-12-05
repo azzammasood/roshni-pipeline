@@ -106,3 +106,19 @@ def test_template_fallback_logs_why(monkeypatch):
     )
     assert d["narrated_by"] == ""
     assert "  digest model not used: groq/qwen: HTTP 429 (rate limited)" in lines
+
+
+def test_k_electric_hours_are_load_shedding_a_day():
+    f = {"ke_feeders": "611", "ke_hours_min": "6", "ke_hours_max": "12"}
+    bad = (
+        "K-Electric in Karachi has scheduled maintenance for {ke_feeders} feeders with windows "
+        "ranging from {ke_hours_min} to {ke_hours_max} hours."
+    )
+    good = (
+        "In Karachi, K-Electric's {ke_feeders} listed feeders are scheduled for {ke_hours_min} "
+        "to {ke_hours_max} hours of load shedding a day."
+    )
+    problems = digest.check_digest(bad, f)
+    assert any("load shedding a day" in p for p in problems)
+    assert any("not maintenance" in p for p in problems)
+    assert not any("load shedding" in p for p in digest.check_digest(good, f))
