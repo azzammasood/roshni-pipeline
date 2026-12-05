@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DateText } from "@/components/DateText";
-import { fill } from "@/i18n/dictionaries";
+import { fill, fromExport } from "@/i18n/dictionaries";
+import { ExportText } from "@/components/ExportText";
 import { loadDocument } from "@/lib/data";
 import { num } from "@/lib/format";
 import { resolveLocale } from "@/lib/locale";
@@ -240,8 +241,16 @@ export default async function Health({ params }: PageProps<"/[lang]/health">) {
                   </th>
                   <td className="tabular-nums">{n(p.rows)}</td>
                   <td className="tabular-nums">{n(p.quarantined)}</td>
-                  <td className="text-sm" lang="en" dir="ltr">
-                    {p.top_reasons.map((r) => `${r.reason} (${num(r.rows, locale)})`).join("; ") || "–"}
+                  <td className="text-sm">
+                    {/* Parser reasons in Urdu where export-text.ur.json has them, else English. */}
+                    {p.top_reasons.length === 0
+                      ? "–"
+                      : p.top_reasons.map((r, i) => (
+                          <span key={r.reason}>
+                            {i > 0 && "; "}
+                            <ExportText value={fromExport(r.reason, locale)} /> ({num(r.rows, locale)})
+                          </span>
+                        ))}
                   </td>
                 </tr>
               ))}
