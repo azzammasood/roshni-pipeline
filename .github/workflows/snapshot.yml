@@ -16,6 +16,7 @@ on:
 permissions:
   contents: write
   issues: write # failure-issue.sh, notice-issue.sh
+  actions: write # start publish after a catch-up run (last step)
 
 concurrency:
   group: snapshot
@@ -83,3 +84,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash .github/scripts/failure-issue.sh ok "snapshot"
+
+      # A run the watchdog's catch-up started (with the workflow token) fires no workflow_run
+      # event, so publish would not follow it (seen 2026-12-05); start publish here instead. Runs
+      # started by the schedule or by a person keep the usual workflow_run trigger.
+      - name: Start publish after a catch-up run
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && github.triggering_actor == 'github-actions[bot]' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish.yml --repo "$GITHUB_REPOSITORY"
