@@ -5,7 +5,9 @@
 # - keep-enabled (weekly): GitHub disables scheduled workflows in a public repo after 60 days with
 #   no repository activity, and snapshots commit to the private store, not here. Re-enabling each
 #   scheduled workflow through the API resets that timer without commits to main.
-# Pull requests that change this file or the script run both jobs as a live check.
+# - catch-up (every 3 h): GitHub drops or delays scheduled runs under load; start a missed daily
+#   snapshot or an overdue news run (.github/scripts/catch-up.sh, owner 2026-12-05).
+# Pull requests that change this file or the scripts run the jobs as a live check (catch-up dry).
 name: watchdog
 
 on:
@@ -17,6 +19,7 @@ on:
     paths:
       - .github/workflows/watchdog.yml
       - .github/scripts/stale-site.sh
+      - .github/scripts/catch-up.sh
 
 permissions:
   contents: read
@@ -47,6 +50,22 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           NOTIFY: azzammasood
         run: bash .github/scripts/ask-health.sh
+
+  catch-up:
+    if: github.event.schedule != '50 6 * * 1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write # POST .../actions/workflows/{id}/dispatches
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/scripts
+      - name: Start a missed snapshot or an overdue news run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ github.event_name == 'pull_request' && '1' || '' }}
+        run: bash .github/scripts/catch-up.sh
 
   keep-enabled:
     if: github.event.schedule != '45 */3 * * *'

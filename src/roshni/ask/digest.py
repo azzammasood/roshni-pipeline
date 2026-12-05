@@ -116,7 +116,7 @@ def facts(con: duckdb.DuckDBPyConnection, today: date, now: datetime) -> dict[st
 
 def build(con, cfg: ChainConfig | None, today: date, now: datetime, log=print) -> dict:
     f = facts(con, today, now)
-    text, model, tokens = None, "", 0
+    text, model, tokens, why = None, "", 0, "no model configured"
     if cfg is not None:
         listing = "\n".join(f"{k} = {v}" for k, v in f.items())
         comp = complete(
@@ -134,7 +134,12 @@ def build(con, cfg: ChainConfig | None, today: date, now: datetime, log=print) -
         tokens = sum(a.tokens_in + a.tokens_out for a in comp.attempts)
         if comp.text is not None:
             text, model = " ".join(engine.render(comp.text, f).split()), comp.accepted.label
+        # Owner, 2026-12-05: say why the template was used (HTTP 429, a rejected check, a
+        # missing key), one entry per model tried.
+        why = "; ".join(f"{a.label}: {a.outcome}" for a in comp.attempts) or "no attempt made"
     log(f"  digest: {'narrated by ' + model if text else 'template'} ({tokens} tokens)")
+    if not text:
+        log(f"  digest model not used: {why}")
     return {
         "date": str(today),
         "facts": f,
