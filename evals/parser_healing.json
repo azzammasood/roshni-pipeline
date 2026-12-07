@@ -10,15 +10,6 @@
       "latency_mean_s": 0.71
     },
     {
-      "model": "groq/qwen/qwen3.8-27b",
-      "cases": 27,
-      "recovered": 27,
-      "healed_but_different": 0,
-      "failed": 0,
-      "tokens_total": 53945,
-      "latency_mean_s": 0.87
-    },
-    {
       "model": "groq/openai/gpt-oss-120b",
       "cases": 27,
       "recovered": 26,
@@ -26,9 +17,18 @@
       "failed": 1,
       "tokens_total": 50570,
       "latency_mean_s": 0.95
+    },
+    {
+      "model": "groq/qwen/qwen3.8-27b",
+      "cases": 27,
+      "recovered": 25,
+      "healed_but_different": 2,
+      "failed": 0,
+      "tokens_total": 54324,
+      "latency_mean_s": 0.53
     }
   ],
-  "run_on": "2026-11-30",
+  "run_on": "2026-12-07",
   "workbooks": 9,
   "scenarios": [
     "renamed",
@@ -70,6 +70,13 @@
       "passed": 27,
       "total": 27,
       "score_pct": 100.0
+    },
+    {
+      "date": "2026-12-07",
+      "model": "groq/qwen/qwen3.8-27b",
+      "passed": 25,
+      "total": 27,
+      "score_pct": 92.6
     }
   ]
 }
