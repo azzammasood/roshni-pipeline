@@ -7,11 +7,11 @@
       "answer_accuracy_pct": 100.0,
       "refusal_accuracy_pct": 100.0,
       "guard_accuracy_pct": 100.0,
-      "narration_pass_pct": 100.0,
+      "narration_pass_pct": 90.9,
       "narration_ur_pass_pct": 90.9,
-      "tokens_total": 56648,
-      "latency_mean_s": 0.61,
-      "latency_p95_s": 0.93
+      "tokens_total": 56640,
+      "latency_mean_s": 0.99,
+      "latency_p95_s": 1.69
     },
     {
       "model": "groq/openai/gpt-oss-20b",
