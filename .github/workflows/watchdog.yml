@@ -1,18 +1,19 @@
 # Watchdog (owner audit, 2026-11-08): the site sat 17 days stale in October 2026 and nobody saw the
 # failure issues. Two jobs, no checkout of data and no third-party fetch beyond our own site:
-# - freshness (every 3 h): the live meta.json must be under 36 h old, else a "Live site is out of
+# - freshness (hourly): the live meta.json must be under 36 h old, else a "Live site is out of
 #   date" issue that @-mentions the owner (.github/scripts/stale-site.sh); closed when fresh again.
 # - keep-enabled (weekly): GitHub disables scheduled workflows in a public repo after 60 days with
 #   no repository activity, and snapshots commit to the private store, not here. Re-enabling each
 #   scheduled workflow through the API resets that timer without commits to main.
-# - catch-up (every 3 h): GitHub drops or delays scheduled runs under load; start a missed daily
-#   snapshot or an overdue news run (.github/scripts/catch-up.sh, owner 2026-12-05).
+# - catch-up (hourly): GitHub drops or delays scheduled runs under load; start a missed daily
+#   snapshot or an overdue news run (.github/scripts/catch-up.sh, owner 2026-12-05). Hourly since
+#   2026-12-07: at every 3 h only 3 of 8 runs a day started, so a dropped snapshot waited 8 h.
 # Pull requests that change this file or the scripts run the jobs as a live check (catch-up dry).
 name: watchdog
 
 on:
   schedule:
-    - cron: "45 */3 * * *" # freshness, every 3 hours at :45 UTC
+    - cron: "45 * * * *" # freshness and catch-up, hourly at :45 UTC (GitHub drops many)
     - cron: "50 6 * * 1" # keep-enabled, Mondays 06:50 UTC
   workflow_dispatch:
   pull_request:
@@ -68,7 +69,7 @@ jobs:
         run: bash .github/scripts/catch-up.sh
 
   keep-enabled:
-    if: github.event.schedule != '45 */3 * * *'
+    if: github.event.schedule != '45 * * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
