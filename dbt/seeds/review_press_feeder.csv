@@ -484,6 +484,7 @@ Chakwal:AHMED ABAD,AHMED ABAD,Chakwal,iesco:chakwal:029003,AHMAD ABAD,1,90.0,fuz
 Chakwal:AKWAL,AKWAL,Chakwal,iesco:chakwal:102413,AKWAL,1,100.0,exact,auto_exact,,
 Chakwal:AKWAL,AKWAL,Chakwal,iesco:chakwal:058201,RAWAL,2,80.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Chakwal:AKWAL,AKWAL,Chakwal,iesco:chakwal:024605,DALWAL,3,72.7,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
+Chakwal:ANWARABAD,ANWARABAD,Chakwal,,,0,0,,no_candidate,,
 Chakwal:ARAA BAZAR,ARAA BAZAR,Chakwal,iesco:chakwal:002218,ARA BAZAR,1,94.7,fuzzy,suggested,,
 Chakwal:ARAA BAZAR,ARAA BAZAR,Chakwal,iesco:chakwal:102406,MAIN BAZAR,2,70.0,fuzzy,suggested,,
 Chakwal:Abdullah Pur,Abdullah Pur,Chakwal,iesco:chakwal:058206,ABDULLAH PUR,1,100.0,exact,auto_exact,,
@@ -543,6 +544,7 @@ Chakwal:DERA MUSLIM,DERA MUSLIM,Chakwal,iesco:chakwal:007411,DHERA MUSLIM,1,95.7
 Chakwal:DHAROGI RAJGAN,DHAROGI RAJGAN,Chakwal,iesco:chakwal:079113,DHRUGI RAJGAN,1,88.9,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Chakwal:DHARUKNA,DHARUKNA,Chakwal,iesco:chakwal:059708,DHARUKNA,1,100.0,exact,auto_exact,,
 Chakwal:DHARYALA JALIP,DHARYALA JALIP,Chakwal,iesco:chakwal:058205,DHRYALA JALIP,1,96.3,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
+Chakwal:DHERMOND,DHERMOND,Chakwal,iesco:chakwal:072206,DHER MOND,1,94.1,fuzzy,suggested,,
 Chakwal:DHODA,DHODA,Chakwal,iesco:chakwal:079105,DHODA,1,100.0,exact,auto_exact,,
 Chakwal:DHODA,DHODA,Chakwal,iesco:chakwal:102416,DHOLAR,2,72.7,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Chakwal:DHOK GHAZAN,DHOK GHAZAN,Chakwal,iesco:chakwal:025910,DHOKE GHAZAN,1,95.7,fuzzy,suggested,accepted,llm-review 2026-11-27 anthropic/claude-haiku-5.5: DHOK is a standard abbreviation of DHOKE
@@ -675,6 +677,7 @@ Chakwal:MADINA TOWN,MADINA TOWN,Chakwal,iesco:chakwal:102415,MADINA TOWN,1,100.0
 Chakwal:MAIN BAZAR,MAIN BAZAR,Chakwal,iesco:chakwal:102406,MAIN BAZAR,1,100.0,exact,auto_exact,,
 Chakwal:MAIN BAZAR,MAIN BAZAR,Chakwal,iesco:chakwal:002218,ARA BAZAR,2,73.7,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Chakwal:MAIN BAZAR,MAIN BAZAR,Chakwal,iesco:chakwal:002214,MAIN BAZAR (CHAKWAL),3,71.4,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
+Chakwal:MENGAN,MENGAN,Chakwal,iesco:chakwal:002211,MANGAN,1,83.3,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Chakwal:MIAL,MIAL,Chakwal,iesco:chakwal:072208,MIAL,1,100.0,exact,auto_exact,,
 Chakwal:MILLAT CHOWK,MILLAT CHOWK,Chakwal,iesco:chakwal:002220,MILLAT CHOWK,1,100.0,exact,auto_exact,,
 Chakwal:MILLAT CHOWK,MILLAT CHOWK,Chakwal,iesco:chakwal:002223,ISLAMIA CHOWK,2,72.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
@@ -1408,6 +1411,9 @@ Islamabad:G-11/4,G-11/4,Islamabad,iesco:islamabad:122314,G-10/4,3,83.3,fuzzy,sug
 Islamabad:G-11/M,G-11/M,Islamabad,iesco:islamabad:069205,G-11/1,1,83.3,fuzzy,suggested,rejected,auto-review: numbers differ
 Islamabad:G-11/M,G-11/M,Islamabad,iesco:islamabad:069206,G-11/2,2,83.3,fuzzy,suggested,rejected,auto-review: numbers differ
 Islamabad:G-11/M,G-11/M,Islamabad,iesco:islamabad:069213,G-11/3,3,83.3,fuzzy,suggested,rejected,auto-review: numbers differ
+Islamabad:G-13/1,G-13/1,Islamabad,iesco:islamabad:106703,G-13/1,1,100.0,exact,auto_exact,,
+Islamabad:G-13/1,G-13/1,Islamabad,iesco:islamabad:106705,G-13-2/1,2,85.7,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
+Islamabad:G-13/1,G-13/1,Islamabad,iesco:islamabad:122308,G-10/1,3,83.3,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Islamabad:G-13/3,G-13/3,Islamabad,iesco:islamabad:106702,G-13/3,1,100.0,exact,auto_exact,,
 Islamabad:G-13/3,G-13/3,Islamabad,iesco:islamabad:122310,G-10/3,2,83.3,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Islamabad:G-13/3,G-13/3,Islamabad,iesco:islamabad:069213,G-11/3,3,83.3,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
@@ -2289,6 +2295,7 @@ Rawalpindi Cantt:BHALL,BHALL,Rawalpindi Cantt,iesco:rawalpindi:064507,BHALL,1,10
 Rawalpindi Cantt:BHANGALI,BHANGALI,Rawalpindi Cantt,iesco:rawalpindi:007406,BHANGALI,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:BHANGALI,BHANGALI,Rawalpindi Cantt,iesco:rawalpindi:017728,BASALI,2,71.4,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Rawalpindi Cantt:BHANGALI,BHANGALI,Rawalpindi Cantt,iesco:rawalpindi:008608,JHANGI,3,71.4,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
+Rawalpindi Cantt:Bahtar More,Bahtar More,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:Bank Road,Bank Road,Rawalpindi Cantt,iesco:rawalpindi:017901,BANK ROAD 1,1,90.0,fuzzy,suggested,,
 Rawalpindi Cantt:Bank Road,Bank Road,Rawalpindi Cantt,iesco:rawalpindi:017928,BANK ROAD 2,2,90.0,fuzzy,suggested,,
 Rawalpindi Cantt:Bank Road,Bank Road,Rawalpindi Cantt,iesco:rawalpindi:043306,IQBAL ROAD,3,73.7,fuzzy,suggested,,
@@ -2508,6 +2515,9 @@ Rawalpindi Cantt:Khadim Hussain,Khadim Hussain,Rawalpindi Cantt,iesco:rawalpindi
 Rawalpindi Cantt:Khana Road,Khana Road,Rawalpindi Cantt,iesco:rawalpindi:002517,KHANNA ROAD,1,95.2,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Rawalpindi Cantt:Khana Road,Khana Road,Rawalpindi Cantt,iesco:rawalpindi:107604,KIANI ROAD,2,80.0,fuzzy,suggested,rejected,auto-review: another candidate matched
 Rawalpindi Cantt:Khana Road,Khana Road,Rawalpindi Cantt,iesco:rawalpindi:002505,JHANGIR ROAD,3,72.7,fuzzy,suggested,rejected,auto-review: another candidate matched
+Rawalpindi Cantt:Khanabad,Khanabad,Rawalpindi Cantt,iesco:rawalpindi:043332,AHSANABAD,1,82.4,fuzzy,suggested,,
+Rawalpindi Cantt:Khanabad,Khanabad,Rawalpindi Cantt,iesco:rawalpindi:109102,GULSHANABAD,2,73.7,fuzzy,suggested,,
+Rawalpindi Cantt:Khanabad,Khanabad,Rawalpindi Cantt,iesco:rawalpindi:002517,KHANNA ROAD,3,73.7,fuzzy,suggested,,
 Rawalpindi Cantt:Khasala,Khasala,Rawalpindi Cantt,iesco:rawalpindi:109108,KHASALA,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:Khasala,Khasala,Rawalpindi Cantt,iesco:rawalpindi:120404,KOHALA,2,76.9,fuzzy,suggested,rejected,claude-review 2026-10-10: subject already has an exact match
 Rawalpindi Cantt:Khasala,Khasala,Rawalpindi Cantt,iesco:rawalpindi:009004,KHAWAJA,3,71.4,fuzzy,suggested,rejected,claude-review 2026-10-10: subject already has an exact match
@@ -2519,6 +2529,7 @@ Rawalpindi Cantt:Kohala,Kohala,Rawalpindi Cantt,iesco:rawalpindi:109108,KHASALA,
 Rawalpindi Cantt:Kot Jabbi,Kot Jabbi,Rawalpindi Cantt,iesco:rawalpindi:002539,KOT JABBI,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:Kurnb Kaswal,Kurnb Kaswal,Rawalpindi Cantt,iesco:rawalpindi:007410,KURUNB KASWAL,1,96.0,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Rawalpindi Cantt:L.T.C,L.T.C,Rawalpindi Cantt,,,0,0,,no_candidate,,
+Rawalpindi Cantt:L/KURTI,L/KURTI,Rawalpindi Cantt,iesco:rawalpindi:001004,LAL KURTI,1,87.5,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Rawalpindi Cantt:L/Kurti,L/Kurti,Rawalpindi Cantt,iesco:rawalpindi:001004,LAL KURTI,1,87.5,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Rawalpindi Cantt:LAB-NO: I,LAB-NO: I,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:LAB-NO: II,LAB-NO: II,Rawalpindi Cantt,,,0,0,,no_candidate,,
@@ -2542,6 +2553,7 @@ Rawalpindi Cantt:MANSOOR SHAHEED,MANSOOR SHAHEED,Rawalpindi Cantt,iesco:rawalpin
 Rawalpindi Cantt:MES,MES,Rawalpindi Cantt,iesco:rawalpindi:002506,MES,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:MODEL TOWN,MODEL TOWN,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:MOORAT,MOORAT,Rawalpindi Cantt,,,0,0,,no_candidate,,
+Rawalpindi Cantt:MORGAH,MORGAH,Rawalpindi Cantt,iesco:rawalpindi:087406,MORGAH,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:Macca Chowk,Macca Chowk,Rawalpindi Cantt,iesco:rawalpindi:002535,MAKKA CHOWK,1,81.8,fuzzy,suggested,,
 Rawalpindi Cantt:Macca Chowk,Macca Chowk,Rawalpindi Cantt,iesco:rawalpindi:087414,CAR CHOWK,2,80.0,fuzzy,suggested,,
 Rawalpindi Cantt:Mahoota,Mahoota,Rawalpindi Cantt,iesco:rawalpindi:096810,MAHOOTA,1,100.0,exact,auto_exact,,
@@ -2830,6 +2842,7 @@ Rawalpindi City:Ameer Hamza Colony,Ameer Hamza Colony,Rawalpindi City,iesco:rawa
 Rawalpindi City:Ameer Hamza Colony,Ameer Hamza Colony,Rawalpindi City,iesco:rawalpindi:008626,SHAMAS COLONY,2,71.0,fuzzy,suggested,rejected,auto-review: another candidate matched
 Rawalpindi City:Amin Town,Amin Town,Rawalpindi City,iesco:rawalpindi:006437,AMIN TOWN,1,100.0,exact,auto_exact,,
 Rawalpindi City:Arya Mohallah,Arya Mohallah,Rawalpindi City,iesco:rawalpindi:017933,ARIA MOHALLHA,1,84.6,fuzzy,suggested,,
+Rawalpindi City:Asghar Mall,Asghar Mall,Rawalpindi City,iesco:rawalpindi:095805,ASGHAR MALL,1,100.0,exact,auto_exact,,
 Rawalpindi City:Askari XI,Askari XI,Rawalpindi City,iesco:rawalpindi:043325,ASKARI XI,1,100.0,exact,auto_exact,,
 Rawalpindi City:Askari XI,Askari XI,Rawalpindi City,iesco:rawalpindi:017919,ASKARI 7,2,82.4,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Rawalpindi City:Askari XI,Askari XI,Rawalpindi City,iesco:rawalpindi:109112,ASKRI 14,3,70.6,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
@@ -2989,6 +3002,9 @@ Rawalpindi City:Haidri Chowk,Haidri Chowk,Rawalpindi City,iesco:rawalpindi:00643
 Rawalpindi City:Hamza Camp,Hamza Camp,Rawalpindi City,,,0,0,,no_candidate,,
 Rawalpindi City:Holy Family,Holy Family,Rawalpindi City,,,0,0,,no_candidate,,
 Rawalpindi City:Holy Family Hospital,Holy Family Hospital,Rawalpindi City,,,0,0,,no_candidate,,
+Rawalpindi City:I- 14/3,I- 14/3,Rawalpindi City,iesco:rawalpindi:104602,I-14/3,1,100.0,exact,auto_exact,,
+Rawalpindi City:I- 14/3,I- 14/3,Rawalpindi City,iesco:rawalpindi:104610,I-14/4,2,83.3,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
+Rawalpindi City:I- 14/3,I- 14/3,Rawalpindi City,iesco:rawalpindi:104605,I-16/3,3,83.3,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Rawalpindi City:I-14-3,I-14-3,Rawalpindi City,iesco:rawalpindi:104602,I-14/3,1,100.0,exact,auto_exact,,
 Rawalpindi City:I-14-3,I-14-3,Rawalpindi City,iesco:rawalpindi:104610,I-14/4,2,83.3,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Rawalpindi City:I-14-3,I-14-3,Rawalpindi City,iesco:rawalpindi:104605,I-16/3,3,83.3,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
