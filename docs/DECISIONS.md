@@ -2,6 +2,18 @@
 
 Newest first. Format: date — decision — why.
 
+## 2026-12-09 (scheduler gaps: once-a-day snapshot, robots.txt failures)
+- **One snapshot and publish a day.** GitHub ran the 00:30 schedule at 08:40, 11:02 and 11:44
+  on 7–9 Dec, after the watchdog's catch-up had already run that day's snapshot and publish, so
+  the pipeline ran twice and spent the day's Groq budget twice (digest, prepared answers, eval
+  slice). A scheduled snapshot now cancels itself when a run already succeeded today (UTC);
+  publish already skips cancelled runs. Manual and catch-up dispatches always run.
+- **robots.txt answering 5xx means "do not fetch"** (RFC 9309), as 401/403 already did; before,
+  a 5xx was read as "no rules". The refusal now names the status ("robots.txt unavailable
+  (HTTP 403)") instead of "robots.txt disallows". Dawn and Business Recorder answered our
+  robots.txt request with a refusal for a few hours on 7–8 Dec: two news runs went red, the
+  next runs fetched normally, and their rules still allow the feeds.
+
 ## 2026-12-03 (site review round: home page, Urdu dates, dbt documentation)
 - **Home page made shorter (owner review).** The NEPRA heatmap stays first; its notes, caveats
   and policy dates fold under "About these figures". "Month by month" moved to the Planned
