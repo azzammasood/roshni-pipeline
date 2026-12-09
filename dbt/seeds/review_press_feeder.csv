@@ -59,6 +59,7 @@ Attock:Amin Abad,Amin Abad,Attock,iesco:attock:012025,MISKIN ABAD,2,80.0,fuzzy,s
 Attock:Amin Abad,Amin Abad,Attock,iesco:attock:012001,QAZI ABAD,3,77.8,fuzzy,suggested,rejected,llm-review 2026-11-26 google/gemma-4-26b-a4b-it:free: another candidate accepted
 Attock:Artillery Centre,Artillery Centre,Attock,,,0,0,,no_candidate,,
 Attock:Attock Cantt,Attock Cantt,Attock,iesco:attock:018901,ATTOCK CANTT,1,100.0,exact,auto_exact,,
+Attock:Attock RURAL,Attock RURAL,Attock,iesco:attock:075101,ATTOCK RURAL,1,100.0,exact,auto_exact,,
 Attock:Attock Rural,Attock Rural,Attock,iesco:attock:075101,ATTOCK RURAL,1,100.0,exact,auto_exact,,
 Attock:Attock cantt,Attock cantt,Attock,iesco:attock:018901,ATTOCK CANTT,1,100.0,exact,auto_exact,,
 Attock:Azeem Shaeed,Azeem Shaeed,Attock,iesco:attock:103902,AZEEM SHAHEED,1,96.0,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
@@ -495,6 +496,7 @@ Chakwal:Ahmed Abad,Ahmed Abad,Chakwal,iesco:chakwal:029003,AHMAD ABAD,1,90.0,fuz
 Chakwal:Akwal,Akwal,Chakwal,iesco:chakwal:102413,AKWAL,1,100.0,exact,auto_exact,,
 Chakwal:Akwal,Akwal,Chakwal,iesco:chakwal:058201,RAWAL,2,80.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Chakwal:Akwal,Akwal,Chakwal,iesco:chakwal:024605,DALWAL,3,72.7,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
+Chakwal:Al Qaim Mill,Al Qaim Mill,Chakwal,,,0,0,,no_candidate,,
 Chakwal:Al- Qaim Mills,Al- Qaim Mills,Chakwal,,,0,0,,no_candidate,,claude-review 2026-10-10: no candidate; left unmatched
 Chakwal:Al-Qadir Mills,Al-Qadir Mills,Chakwal,,,0,0,,no_candidate,,
 Chakwal:Al-Qaim Mill,Al-Qaim Mill,Chakwal,,,0,0,,no_candidate,,
@@ -523,6 +525,7 @@ Chakwal:Bhoun,Bhoun,Chakwal,iesco:chakwal:002202,BHOUN,1,100.0,exact,auto_exact,
 Chakwal:Bilalabad,Bilalabad,Chakwal,iesco:chakwal:102405,BILAL ABAD,1,94.7,fuzzy,suggested,accepted,llm-review 2026-11-26 google/gemma-4-26b-a4b-it:free: Spelling variant
 Chakwal:Budhial,Budhial,Chakwal,iesco:chakwal:072210,BHUDIAL,1,85.7,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Chakwal:C.S. Shah,C.S. Shah,Chakwal,iesco:chakwal:024601,CS SHAH,1,93.3,fuzzy,suggested,accepted,llm-review 2026-11-26 google/gemma-4-26b-a4b-it:free: Abbreviation match
+Chakwal:C.S.SHAH,C.S.SHAH,Chakwal,iesco:chakwal:024601,CS SHAH,1,93.3,fuzzy,suggested,,
 Chakwal:C.T.M,C.T.M,Chakwal,,,0,0,,no_candidate,,
 Chakwal:CHAKRAL,CHAKRAL,Chakwal,iesco:chakwal:002221,CHAKRAL,1,100.0,exact,auto_exact,,
 Chakwal:CHAKRAL,CHAKRAL,Chakwal,iesco:chakwal:024606,THARPAL,2,71.4,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
@@ -714,6 +717,7 @@ Chakwal:PATWALI,PATWALI,Chakwal,iesco:chakwal:072207,PATWALI,1,100.0,exact,auto_
 Chakwal:PD Khan,PD Khan,Chakwal,iesco:chakwal:029005,P D KHAN,1,93.3,fuzzy,suggested,accepted,claude-review 2026-10-10: same consonant skeleton: spelling variant
 Chakwal:PD Khan,PD Khan,Chakwal,iesco:chakwal:102412,TM KHAN,2,71.4,fuzzy,suggested,rejected,claude-review 2026-10-10: names differ in substance or are ambiguous
 Chakwal:PERA FATIHAL,PERA FATIHAL,Chakwal,iesco:chakwal:102410,PIRA FATYAL,1,78.3,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
+Chakwal:PINWAL,PINWAL,Chakwal,iesco:chakwal:002224,PINWAL,1,100.0,exact,auto_exact,,
 Chakwal:PIPLI,PIPLI,Chakwal,iesco:chakwal:064305,PIPLI,1,100.0,exact,auto_exact,,
 Chakwal:Patwali,Patwali,Chakwal,iesco:chakwal:072207,PATWALI,1,100.0,exact,auto_exact,,
 Chakwal:Pera Fatihal,Pera Fatihal,Chakwal,iesco:chakwal:102410,PIRA FATYAL,1,78.3,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
@@ -1210,6 +1214,8 @@ Islamabad:Bhalote,Bhalote,Islamabad,,,0,0,,no_candidate,,
 Islamabad:Bhar Pur; GSO Circle:,Bhar Pur; GSO Circle:,Islamabad,,,0,0,,no_candidate,,
 Islamabad:Bhara Kahu,Bhara Kahu,Islamabad,iesco:islamabad:089201,BHARAKHAU 1,1,76.2,fuzzy,suggested,rejected,"llm-review 2026-11-27 anthropic/claude-haiku-5.5: Two equally plausible candidates, BHARAKHAU 1 and 2"
 Islamabad:Bhara Kahu,Bhara Kahu,Islamabad,iesco:islamabad:089219,BHARAKHAU 2,2,76.2,fuzzy,suggested,rejected,"llm-review 2026-11-27 anthropic/claude-haiku-5.5: Two equally plausible candidates, BHARAKHAU 1 and 2"
+Islamabad:Bhara Kahu- II,Bhara Kahu- II,Islamabad,iesco:islamabad:089201,BHARAKHAU 1,1,75.0,fuzzy,suggested,rejected,auto-review: numbers differ
+Islamabad:Bhara Kahu- II,Bhara Kahu- II,Islamabad,iesco:islamabad:089219,BHARAKHAU 2,2,75.0,fuzzy,suggested,,
 Islamabad:Bhara Kahu-II,Bhara Kahu-II,Islamabad,iesco:islamabad:089201,BHARAKHAU 1,1,75.0,fuzzy,suggested,rejected,auto-review: numbers differ
 Islamabad:Bhara Kahu-II,Bhara Kahu-II,Islamabad,iesco:islamabad:089219,BHARAKHAU 2,2,75.0,fuzzy,suggested,accepted,llm-review 2026-11-27 anthropic/claude-haiku-5.5: Roman numeral II equals 2 in BHARAKHAU 2
 Islamabad:Bhoi Gar,Bhoi Gar,Islamabad,,,0,0,,no_candidate,,
@@ -1220,6 +1226,7 @@ Islamabad:Bostan Khan,Bostan Khan,Islamabad,,,0,0,,no_candidate,,
 Islamabad:Brahma,Brahma,Islamabad,iesco:islamabad:105502,BARMA,1,72.7,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Islamabad:Burhan,Burhan,Islamabad,,,0,0,,no_candidate,,
 Islamabad:Burma,Burma,Islamabad,iesco:islamabad:105502,BARMA,1,80.0,fuzzy,suggested,accepted,claude-review 2026-10-10: same consonant skeleton: spelling variant
+Islamabad:C-8 (T&T COLONY),C-8 (T&T COLONY),Islamabad,,,0,0,,no_candidate,,
 Islamabad:C-8 (T&T Colony),C-8 (T&T Colony),Islamabad,,,0,0,,no_candidate,,
 Islamabad:C.S.T,C.S.T,Islamabad,,,0,0,,no_candidate,,
 Islamabad:CBR,CBR,Islamabad,,,0,0,,no_candidate,,
@@ -1302,6 +1309,7 @@ Islamabad:E-Block,E-Block,Islamabad,,,0,0,,no_candidate,,
 Islamabad:E.C. Mill,E.C. Mill,Islamabad,,,0,0,,no_candidate,,
 Islamabad:E.C. Mill; Attock Circle:,E.C. Mill; Attock Circle:,Islamabad,,,0,0,,no_candidate,,
 Islamabad:E11/1 MPCHS,E11/1 MPCHS,Islamabad,,,0,0,,no_candidate,,
+Islamabad:E11/3 MPCHS,E11/3 MPCHS,Islamabad,,,0,0,,no_candidate,,
 Islamabad:ETPB,ETPB,Islamabad,,,0,0,,no_candidate,,
 Islamabad:EVC-I,EVC-I,Islamabad,,,0,0,,no_candidate,,
 Islamabad:EVC-III,EVC-III,Islamabad,,,0,0,,no_candidate,,
@@ -1358,6 +1366,9 @@ Islamabad:F-8/1,F-8/1,Islamabad,iesco:islamabad:075519,F-8/2,3,80.0,fuzzy,sugges
 Islamabad:F-8/2,F-8/2,Islamabad,iesco:islamabad:075519,F-8/2,1,100.0,exact,auto_exact,,
 Islamabad:F-8/2,F-8/2,Islamabad,iesco:islamabad:075005,F-6/2,2,80.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Islamabad:F-8/2,F-8/2,Islamabad,iesco:islamabad:122317,F-8/1,3,80.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
+Islamabad:F-8/3,F-8/3,Islamabad,iesco:islamabad:122317,F-8/1,1,80.0,fuzzy,suggested,rejected,auto-review: numbers differ
+Islamabad:F-8/3,F-8/3,Islamabad,iesco:islamabad:075519,F-8/2,2,80.0,fuzzy,suggested,rejected,auto-review: numbers differ
+Islamabad:F-8/3,F-8/3,Islamabad,iesco:islamabad:022337,I-8/3,3,80.0,fuzzy,suggested,rejected,auto-review: numbers differ
 Islamabad:F-9 Park,F-9 Park,Islamabad,iesco:islamabad:122302,F9 PARK,1,93.3,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Islamabad:FBR,FBR,Islamabad,,,0,0,,no_candidate,,claude-review 2026-10-10: no candidate; left unmatched
 Islamabad:FHS,FHS,Islamabad,iesco:islamabad:061120,FHS,1,100.0,exact,auto_exact,,
@@ -1414,6 +1425,9 @@ Islamabad:G-11/M,G-11/M,Islamabad,iesco:islamabad:069213,G-11/3,3,83.3,fuzzy,sug
 Islamabad:G-13/1,G-13/1,Islamabad,iesco:islamabad:106703,G-13/1,1,100.0,exact,auto_exact,,
 Islamabad:G-13/1,G-13/1,Islamabad,iesco:islamabad:106705,G-13-2/1,2,85.7,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Islamabad:G-13/1,G-13/1,Islamabad,iesco:islamabad:122308,G-10/1,3,83.3,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
+Islamabad:G-13/2,G-13/2,Islamabad,iesco:islamabad:106701,G-13/2,1,100.0,exact,auto_exact,,
+Islamabad:G-13/2,G-13/2,Islamabad,iesco:islamabad:106705,G-13-2/1,2,85.7,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
+Islamabad:G-13/2,G-13/2,Islamabad,iesco:islamabad:122309,G-10 /2,3,83.3,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Islamabad:G-13/3,G-13/3,Islamabad,iesco:islamabad:106702,G-13/3,1,100.0,exact,auto_exact,,
 Islamabad:G-13/3,G-13/3,Islamabad,iesco:islamabad:122310,G-10/3,2,83.3,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Islamabad:G-13/3,G-13/3,Islamabad,iesco:islamabad:069213,G-11/3,3,83.3,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
@@ -1764,6 +1778,7 @@ Islamabad:PINSTECH-4,PINSTECH-4,Islamabad,,,0,0,,no_candidate,,
 Islamabad:PM Colony,PM Colony,Islamabad,iesco:islamabad:022339,H8 GRID COLONY,1,77.8,fuzzy,suggested,rejected,llm-review 2026-10-16 anthropic/claude-haiku-5.5: Candidates differ in substance
 Islamabad:PM Colony,PM Colony,Islamabad,iesco:islamabad:022304,WAPDA COLONY,2,76.2,fuzzy,suggested,rejected,llm-review 2026-10-16 anthropic/claude-haiku-5.5: Candidates differ in substance
 Islamabad:PM Secretariat,PM Secretariat,Islamabad,,,0,0,,no_candidate,,
+Islamabad:POLICE LINE,POLICE LINE,Islamabad,,,0,0,,no_candidate,,
 Islamabad:PTCL,PTCL,Islamabad,,,0,0,,no_candidate,,claude-review 2026-10-10: no candidate; left unmatched
 Islamabad:PTCL (Independent),PTCL (Independent),Islamabad,,,0,0,,no_candidate,,
 Islamabad:Pak China Center,Pak China Center,Islamabad,,,0,0,,no_candidate,,
@@ -2352,6 +2367,7 @@ Rawalpindi Cantt:DHOKE AWAN,DHOKE AWAN,Rawalpindi Cantt,iesco:rawalpindi:087417,
 Rawalpindi Cantt:DHOKE AWAN,DHOKE AWAN,Rawalpindi Cantt,iesco:rawalpindi:043304,DHOK RATTA,2,70.0,fuzzy,suggested,,
 Rawalpindi Cantt:DHOKE AWAN,DHOKE AWAN,Rawalpindi Cantt,iesco:rawalpindi:072715,DHOKE NAJU,3,70.0,fuzzy,suggested,,
 Rawalpindi Cantt:DK. Farman Ali,DK. Farman Ali,Rawalpindi Cantt,iesco:rawalpindi:017922,DHOK FARMAN ALI,1,92.9,fuzzy,suggested,accepted,claude-review 2026-10-10: same consonant skeleton: spelling variant
+Rawalpindi Cantt:DOWN TOWN,DOWN TOWN,Rawalpindi Cantt,iesco:rawalpindi:124201,DOWN TOWN,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:Defence Road,Defence Road,Rawalpindi Cantt,iesco:rawalpindi:109113,DEFENCE ROAD,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:Dhamial Road,Dhamial Road,Rawalpindi Cantt,iesco:rawalpindi:107602,MALL ROAD,1,76.2,fuzzy,suggested,,
 Rawalpindi Cantt:Dhamial Road,Dhamial Road,Rawalpindi Cantt,iesco:rawalpindi:017932,ADAM JI ROAD,2,75.0,fuzzy,suggested,,
@@ -2445,6 +2461,8 @@ Rawalpindi Cantt:Industrial,Industrial,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:Islamabad Feed Mill,Islamabad Feed Mill,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:JAIL PARK-1,JAIL PARK-1,Rawalpindi Cantt,iesco:rawalpindi:087407,JAIL PARK 1,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:JAIL PARK-1,JAIL PARK-1,Rawalpindi Cantt,iesco:rawalpindi:002516,JAIL PARK,2,90.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
+Rawalpindi Cantt:JANDALA,JANDALA,Rawalpindi Cantt,iesco:rawalpindi:109106,ADYALA,1,76.9,fuzzy,suggested,,
+Rawalpindi Cantt:JANDALA,JANDALA,Rawalpindi Cantt,iesco:rawalpindi:017921,JHANDA,2,76.9,fuzzy,suggested,,
 Rawalpindi Cantt:JAPAN ROAD,JAPAN ROAD,Rawalpindi Cantt,iesco:rawalpindi:110901,JAPAN ROAD,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:JAPAN ROAD,JAPAN ROAD,Rawalpindi Cantt,iesco:rawalpindi:002505,JHANGIR ROAD,2,72.7,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Rawalpindi Cantt:JAPAN ROAD,JAPAN ROAD,Rawalpindi Cantt,iesco:rawalpindi:017905,JINHA ROAD,3,70.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
@@ -2611,6 +2629,7 @@ Rawalpindi Cantt:P.A.E.C.H.S,P.A.E.C.H.S,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:PAECHS,PAECHS,Rawalpindi Cantt,iesco:rawalpindi:017723,PEACHS,1,83.3,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Rawalpindi Cantt:PAECHS,PAECHS,Rawalpindi Cantt,iesco:rawalpindi:090001,SECHS,2,72.7,fuzzy,suggested,rejected,auto-review: another candidate matched
 Rawalpindi Cantt:PAF,PAF,Rawalpindi Cantt,iesco:rawalpindi:002509,PAF,1,100.0,exact,auto_exact,,
+Rawalpindi Cantt:PARYAL,PARYAL,Rawalpindi Cantt,iesco:rawalpindi:096809,PARYAL,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:PEPSI,PEPSI,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:PGHS,PGHS,Rawalpindi Cantt,iesco:rawalpindi:109109,PGHS,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:PGHS-1,PGHS-1,Rawalpindi Cantt,iesco:rawalpindi:109109,PGHS,1,80.0,fuzzy,suggested,,
@@ -2679,6 +2698,7 @@ Rawalpindi Cantt:SAGHRI,SAGHRI,Rawalpindi Cantt,iesco:rawalpindi:017713,SAGHRI,1
 Rawalpindi Cantt:SARWAR SHAHEED,SARWAR SHAHEED,Rawalpindi Cantt,iesco:rawalpindi:132104,ISRAR SHAHHEED,1,85.7,fuzzy,suggested,,
 Rawalpindi Cantt:SARWAR SHAHEED,SARWAR SHAHEED,Rawalpindi Cantt,iesco:rawalpindi:132101,SAAD SHAHEED,2,84.6,fuzzy,suggested,,
 Rawalpindi Cantt:SARWAR SHAHEED,SARWAR SHAHEED,Rawalpindi Cantt,iesco:rawalpindi:009008,SEP IBRAR SHAHEED,3,77.4,fuzzy,suggested,,
+Rawalpindi Cantt:SCHEME- III,SCHEME- III,Rawalpindi Cantt,iesco:rawalpindi:002507,SCHEME 3,1,77.8,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Rawalpindi Cantt:SCHEME-III,SCHEME-III,Rawalpindi Cantt,iesco:rawalpindi:002507,SCHEME 3,1,77.8,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Rawalpindi Cantt:SIHALA COLLEGE,SIHALA COLLEGE,Rawalpindi Cantt,iesco:rawalpindi:017708,SIHALA COLLEGE,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:SIR SYED ROAD,SIR SYED ROAD,Rawalpindi Cantt,iesco:rawalpindi:017913,SIR SYED ROAD,1,100.0,exact,auto_exact,,
@@ -2772,6 +2792,7 @@ Rawalpindi Cantt:Tulsa Road,Tulsa Road,Rawalpindi Cantt,iesco:rawalpindi:017916,
 Rawalpindi Cantt:UC Lakhan,UC Lakhan,Rawalpindi Cantt,iesco:rawalpindi:001015,UC LKHAN,1,94.1,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Rawalpindi Cantt:V.I.P,V.I.P,Rawalpindi Cantt,iesco:rawalpindi:017911,VIP,1,75.0,fuzzy,suggested,,
 Rawalpindi Cantt:VVIP,VVIP,Rawalpindi Cantt,iesco:rawalpindi:017911,VIP,1,85.7,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
+Rawalpindi Cantt:W.T.C,W.T.C,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:Walayat Compelx,Walayat Compelx,Rawalpindi Cantt,iesco:rawalpindi:087412,WALAYAT COMPLX,1,96.6,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Rawalpindi Cantt:ZARAJ HOUSING SCHE,ZARAJ HOUSING SCHE,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:ZARAJ-II,ZARAJ-II,Rawalpindi Cantt,iesco:rawalpindi:087423,ZARAJ-II,1,100.0,exact,auto_exact,,
@@ -2971,6 +2992,9 @@ Rawalpindi City:Fizaia-II,Fizaia-II,Rawalpindi City,iesco:rawalpindi:087423,ZARA
 Rawalpindi City:G- 15,G- 15,Rawalpindi City,iesco:rawalpindi:111401,G15,1,85.7,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Rawalpindi City:G- 15,G- 15,Rawalpindi City,iesco:rawalpindi:111402,G-15/1,2,80.0,fuzzy,suggested,rejected,auto-review: numbers differ
 Rawalpindi City:G- 15,G- 15,Rawalpindi City,iesco:rawalpindi:111403,G-15/4,3,80.0,fuzzy,suggested,rejected,auto-review: numbers differ
+Rawalpindi City:G-15,G-15,Rawalpindi City,iesco:rawalpindi:111401,G15,1,85.7,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
+Rawalpindi City:G-15,G-15,Rawalpindi City,iesco:rawalpindi:111402,G-15/1,2,80.0,fuzzy,suggested,rejected,auto-review: numbers differ
+Rawalpindi City:G-15,G-15,Rawalpindi City,iesco:rawalpindi:111403,G-15/4,3,80.0,fuzzy,suggested,rejected,auto-review: numbers differ
 Rawalpindi City:G-15/1,G-15/1,Rawalpindi City,iesco:rawalpindi:111402,G-15/1,1,100.0,exact,auto_exact,,
 Rawalpindi City:G-15/1,G-15/1,Rawalpindi City,iesco:rawalpindi:111403,G-15/4,2,83.3,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Rawalpindi City:G-15/4,G-15/4,Rawalpindi City,iesco:rawalpindi:111403,G-15/4,1,100.0,exact,auto_exact,,
