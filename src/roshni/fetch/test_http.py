@@ -58,6 +58,20 @@ def test_robots_disallow_respected_and_cached() -> None:
     assert calls.count("/robots.txt") == 1
 
 
+@pytest.mark.parametrize("status", [403, 503])
+def test_robots_refused_or_failing_means_no_fetch(status: int) -> None:
+    calls = []
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        calls.append(req.url.path)
+        return httpx.Response(status if req.url.path == "/robots.txt" else 200, text="ok")
+
+    c, _ = make_client(handler)
+    with pytest.raises(FetchRefused, match=rf"robots\.txt unavailable \(HTTP {status}\)"):
+        c.get("https://www.dawn.com/feeds/home")
+    assert "/feeds/home" not in calls
+
+
 def test_user_agent_and_throttle() -> None:
     uas = []
 

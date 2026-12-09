@@ -43,6 +43,7 @@ class PoliteClient:
         self._clock = clock
         self._last: float | None = None
         self._robots: dict[str, urllib.robotparser.RobotFileParser] = {}
+        self._robots_refused: dict[str, int] = {}
         self._client = httpx.Client(
             headers={"User-Agent": user_agent},
             timeout=timeout,
@@ -87,10 +88,14 @@ class PoliteClient:
         if origin not in self._robots:
             rp = urllib.robotparser.RobotFileParser()
             resp = self._raw_get(origin + "/robots.txt")
+            # RFC 9309: 4xx means no rules; 5xx means assume everything is disallowed. 401/403
+            # stay disallowed (a bot wall), and the reason names the status, not the rules
+            # (owner, 2026-12-09: Dawn and Business Recorder answered 403 for a few hours).
             if resp.status_code == 200:
                 rp.parse(resp.text.splitlines())
-            elif resp.status_code in (401, 403):
+            elif resp.status_code in (401, 403) or resp.status_code >= 500:
                 rp.disallow_all = True
+                self._robots_refused[origin] = resp.status_code
             else:  # 404 and similar: no rules
                 rp.allow_all = True
             self._robots[origin] = rp
@@ -100,6 +105,9 @@ class PoliteClient:
         if is_denied_host(url):
             raise FetchRefused(f"host is on the denylist: {url}")
         if not self._robots_for(url).can_fetch(self.user_agent, url):
+            origin = "{0.scheme}://{0.netloc}".format(urlsplit(url))
+            if status := self._robots_refused.get(origin):
+                raise FetchRefused(f"robots.txt unavailable (HTTP {status}), not fetching: {url}")
             raise FetchRefused(f"robots.txt disallows: {url}")
 
     def get(self, url: str, headers: dict[str, str] | None = None) -> httpx.Response:
