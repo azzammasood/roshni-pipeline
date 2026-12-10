@@ -2081,3 +2081,41 @@ html[dir="rtl"] .ai-node:hover .ai-card {
 .arch-more > summary {
   font-size: 0.8rem;
 }
+
+/* Ask Roshni, schedule-engine answers: the three real steps light in turn before the answer. */
+.ask-mine-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.ask-mine-steps > li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.45;
+  transition: opacity 0.25s;
+}
+.ask-mine-steps > li.is-active,
+.ask-mine-steps > li.is-done {
+  opacity: 1;
+}
+.ask-mine-lamp {
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--wire);
+}
+.ask-mine-steps > li.is-done .ask-mine-lamp {
+  background: var(--wire);
+  box-shadow: 0 0 6px rgb(245 197 24 / 0.6);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ask-mine-steps > li.is-active .ask-mine-lamp {
+    animation: aid-glow 0.7s ease-in-out infinite;
+  }
+}

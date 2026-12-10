@@ -192,10 +192,10 @@ export function AskPanel({ locale, t, lt }: { locale: string; t: T; lt: LeadStri
     return true;
   }
 
-  async function submit(q: string) {
+  async function submit(q: string, toModel = false) {
     const text = q.trim();
     if (!text || busy) return;
-    if (isPersonalSchedule(text)) return showMine(text);
+    if (!toModel && isPersonalSchedule(text)) return showMine(text);
     if (showPrepared(text)) return;
     setMine(false);
     setBusy(true);
@@ -383,7 +383,7 @@ export function AskPanel({ locale, t, lt }: { locale: string; t: T; lt: LeadStri
             <p className="ask-asked mb-3" lang="en" dir="auto">
               {asked}
             </p>
-            <AskMySchedule locale={locale} t={t} lt={lt} />
+            <AskMySchedule key={asked} locale={locale} t={t} lt={lt} question={asked} onAskAi={(q) => void submit(q, true)} />
           </>
         )}
         {answer && (
