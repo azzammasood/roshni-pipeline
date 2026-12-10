@@ -9,6 +9,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { fill } from "@/i18n/fill";
 import { IESCO_LEVELS, type IescoLevel } from "@/lib/darkNow";
+import { hourWindows } from "@/lib/windows";
 import { num } from "@/lib/format";
 import { usePin } from "@/lib/pin";
 import { karachiDate, karachiMinuteOfDay } from "@/lib/time";
@@ -77,7 +78,30 @@ export function MyFeederPanel({ locale, t }: { locale: string; t: Strings }) {
   if (!feeder) return <FeederFinder feeders={scheduled} locale={locale} t={t} />;
 
   const m = t.myFeeder;
-  const upcoming = [
+  const hhmm = (min: number) =>
+    `${String(Math.floor((min % 1440) / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
+  // Today's remaining load-shedding windows: IESCO at the hours a day the visitor picked,
+  // K-Electric's daily windows (owner, 2026-12-10: the table had maintenance but no load shedding).
+  const inForce = profile && profile.effective_from <= today;
+  const lsWindows = !inForce
+    ? []
+    : feeder.source === "iesco"
+      ? level !== null && profile.scenario_levels?.[String(level)]
+        ? hourWindows(profile.scenario_levels[String(level)])
+        : []
+      : (profile.daily_windows?.map((w) => ({ start: w.start_min, end: w.end_min })) ?? []);
+  const loadShedding = lsWindows
+    .filter((w) => (w.end > w.start ? w.end : w.end + 1440) > minute)
+    .map((w) => ({
+      key: `ls-${w.start}`,
+      date: today,
+      start: hhmm(w.start),
+      end: hhmm(w.end),
+      kind: feeder.source === "iesco" ? fill(m.kindLoadShedLevel, { n: level ?? 0 }, locale) : m.kindLoadShed,
+      detail: "",
+    }));
+  const rows = [
+    ...loadShedding,
     ...(maintenance ?? []).map((w) => ({
       key: w.window_id,
       date: w.outage_date,
@@ -94,7 +118,20 @@ export function MyFeederPanel({ locale, t }: { locale: string; t: Strings }) {
       kind: m.kindShutdown,
       detail: "",
     })),
-  ].sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
+  ];
+  // The same date and window from two sources (IESCO's maintenance schedule and a press release)
+  // is one row with both kinds, not two rows that look like duplicates.
+  const merged = new Map<string, (typeof rows)[number]>();
+  for (const r of rows) {
+    const k = `${r.date}|${r.start}|${r.end}`;
+    const had = merged.get(k);
+    if (!had) merged.set(k, { ...r });
+    else {
+      if (!had.kind.split(" · ").includes(r.kind)) had.kind = `${had.kind} · ${r.kind}`;
+      had.detail = had.detail || r.detail;
+    }
+  }
+  const upcoming = [...merged.values()].sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
   const hoursAt = (mins: number[]) => mins.reduce((a, b) => a + b, 0) / 60;
   const levels = feeder.source === "iesco" ? profile?.scenario_levels : null;
   // K-Electric: minutes in its daily windows (end <= start wraps midnight).
@@ -120,6 +157,7 @@ export function MyFeederPanel({ locale, t }: { locale: string; t: Strings }) {
           {m.upcomingTitle}
         </h2>
         <p className="text-sm text-muted max-w-prose">{m.upcomingNote}</p>
+        {feeder.source === "iesco" && level === null && <p className="text-sm max-w-prose">{m.upcomingPickLevel}</p>}
         {maintenance === undefined && maint.status !== "error" ? (
           <p className="text-muted">{t.common.loading}</p>
         ) : upcoming.length === 0 ? (

@@ -70,6 +70,7 @@ export function PinnedFeeder({
   const [H, hid, big] = headingOf(heading);
   const clock = useClock();
   const [finding, setFinding] = useState(false);
+  const [lit, setLit] = useState<number | null>(null);
   const { lead } = t;
   const iesco = feeder.source === "iesco";
   const windows = iesco
@@ -181,19 +182,47 @@ export function PinnedFeeder({
       {windows && !notYet && (
         <div className="pt-2">
           <div className="line-draw">
-            <PowerLine windows={windows} now={minute} label={lead.strip} />
+            <PowerLine
+              windows={windows}
+              now={minute}
+              label={lead.strip}
+              active={lit}
+              onActive={setLit}
+              tip={(i) => fill(lead.windowTip, { start: clock(windows[i].start), end: clock(windows[i].end % 1440) }, locale)}
+            />
           </div>
-          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
+          <div className="space-y-2 pt-2">
             <h2 className="kicker">{lead.windows}</h2>
             {windows.length === 0 ? (
               <p>{t.common.none}</p>
             ) : (
-              <ul className="flex flex-wrap gap-x-3 gap-y-1">
-                {windows.map((w) => (
-                  <li key={w.start} dir="ltr" className="tabular-nums whitespace-nowrap">
-                    {clock(w.start)}–{clock(w.end % 1440)}
-                  </li>
-                ))}
+              <ul className="window-chips">
+                {windows.map((w, i) => {
+                  const end = w.end > w.start ? w.end : w.end + 1440;
+                  const state =
+                    status && status.start === w.start
+                      ? status.active
+                        ? "is-now"
+                        : "is-next"
+                      : end <= minute
+                        ? "is-past"
+                        : "";
+                  return (
+                    <li
+                      key={w.start}
+                      dir="ltr"
+                      className={`window-chip ${state}${lit === i ? " is-lit" : ""}`}
+                      onPointerEnter={() => setLit(i)}
+                      onPointerLeave={() => setLit(null)}
+                    >
+                      <span className="tabular-nums whitespace-nowrap">
+                        {clock(w.start)}–{clock(w.end % 1440)}
+                      </span>
+                      {state === "is-now" && <span className="window-chip-tag">{lead.chipNow}</span>}
+                      {state === "is-next" && <span className="window-chip-tag">{lead.chipNext}</span>}
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </div>

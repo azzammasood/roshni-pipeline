@@ -2,6 +2,10 @@
 // power, slack dashed wire over a yellow wash for each scheduled-dark window, and an optional red
 // "now" marker. Time runs left to right in both directions (time axis, not text); the caller lists
 // the windows as text next to it. Axis labels follow the viewer's 24/12-hour clock.
+// With `tip`, each window can be hovered or focused: it lights up and its times show above it
+// (owner, 2026-12-10: "the chart is not interactive"); `active` lights one from outside (the list).
+"use client";
+import { useState } from "react";
 import { HourLabel } from "@/components/Clock";
 import { armTips, Tower } from "@/components/Pylon";
 
@@ -16,10 +20,10 @@ function geometry(compact?: boolean) {
   return { W, Y: left.y, X: (m: number) => left.x + (m / 1440) * (right.x - left.x) };
 }
 
-/** Split windows that cross midnight; returns sorted [start, end) pieces within 0..1440. */
+/** Split windows that cross midnight; returns sorted [start, end, window index] pieces. */
 function pieces(windows: { start: number; end: number }[]) {
   return windows
-    .flatMap((w) => (w.end > w.start ? [[w.start, w.end]] : [[w.start, 1440], [0, w.end]]))
+    .flatMap((w, i) => (w.end > w.start ? [[w.start, w.end, i]] : [[w.start, 1440, i], [0, w.end, i]]))
     .filter(([a, b]) => b > a)
     .sort((p, q) => p[0] - q[0]);
 }
@@ -29,14 +33,30 @@ export function PowerLine({
   now,
   label,
   compact,
+  tip,
+  active = null,
+  onActive,
 }: {
   windows: { start: number; end: number }[];
   now?: number | null;
   label: string;
   compact?: boolean;
+  /** Text for window i ("16:00–17:00, scheduled dark"): makes each window hoverable/focusable. */
+  tip?: (i: number) => string;
+  /** The window lit from outside (the list next to the chart). */
+  active?: number | null;
+  onActive?: (i: number | null) => void;
 }) {
   const { W, Y, X } = geometry(compact);
   const dark = pieces(windows);
+  const [hover, setHover] = useState<number | null>(null);
+  const lit = hover ?? active;
+  const set = (i: number | null) => {
+    setHover(i);
+    onActive?.(i);
+  };
+  const litPieces = lit === null ? [] : dark.filter((p) => p[2] === lit);
+  const tipAt = litPieces.length ? (X(litPieces[0][0]) + X(litPieces[0][1])) / 2 / W : null;
   const taut: [number, number][] = [];
   let cursor = 0;
   for (const [a, b] of dark) {
@@ -46,10 +66,29 @@ export function PowerLine({
   if (cursor < 1440) taut.push([cursor, 1440]);
   const height = compact ? 92 : 94;
   return (
-    <figure dir="ltr" className="m-0">
-      <svg viewBox={`0 0 ${W} ${height}`} className="w-full" role="img" aria-label={label}>
-        {dark.map(([a, b]) => (
-          <g key={`w${a}`} className="text-wire">
+    <figure dir="ltr" className="m-0 relative">
+      {tip && lit !== null && tipAt !== null && (
+        <p className="strip-tip" style={{ left: `${tipAt * 100}%` }} aria-hidden="true">
+          {tip(lit)}
+        </p>
+      )}
+      <svg viewBox={`0 0 ${W} ${height}`} className="w-full" role={tip ? "group" : "img"} aria-label={label}>
+        {dark.map(([a, b, i]) => (
+          <g
+            key={`w${a}`}
+            className={`text-wire${tip ? " strip-window" : ""}${lit === i ? " is-lit" : ""}`}
+            {...(tip
+              ? {
+                  tabIndex: 0,
+                  role: "img",
+                  "aria-label": tip(i),
+                  onPointerEnter: () => set(i),
+                  onPointerLeave: () => set(null),
+                  onFocus: () => set(i),
+                  onBlur: () => set(null),
+                }
+              : {})}
+          >
             <rect x={X(a)} y={6} width={X(b) - X(a)} height={BASE - 10} className="wash" />
             <line x1={X(a)} x2={X(b)} y1={6} y2={6} stroke="currentColor" strokeWidth={4} />
           </g>
