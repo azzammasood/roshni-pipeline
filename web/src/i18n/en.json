@@ -952,7 +952,7 @@
     "mineStep2": "Found your pinned feeder: {f}",
     "mineStep2None": "No feeder is pinned in this browser yet",
     "mineStepNamed": "Found the feeder you named: {f}",
-    "mineStepArea": "The question names {place}, an area of {n} feeders, not one feeder",
+    "mineStepArea": "The question names {place}, an area rather than one feeder",
     "mineStep3Area": "Handing it to the AI, which answers about the whole area from the data",
     "mineStep3": "Ran the schedule engine on the published schedule",
     "mineMore": "Everything about this feeder on My feeder",

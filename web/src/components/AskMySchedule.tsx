@@ -53,7 +53,7 @@ export function AskMySchedule({
   const place = useMemo(() => (ready && question ? namedPlace(question, scheduled) : null), [ready, question, scheduled]);
   const inPlace = useMemo(() => (place ? feedersIn(place, scheduled) : []), [place, scheduled]);
   const pinnedFits = !!(place && pinnedFeeder && placeMatches(place, pinnedFeeder));
-  const area = place && !pinnedFits && inPlace.length > 1 ? place : null;
+  const area = place && !pinnedFits && inPlace.length !== 1 ? place : null;
   const named = place && !pinnedFits && inPlace.length === 1 ? inPlace[0] : undefined;
   const feeder = area ? undefined : (named ?? pinnedFeeder);
   const otherPlace = area;
@@ -71,7 +71,7 @@ export function AskMySchedule({
   const steps = [
     t.mineStep1,
     area
-      ? fill(t.mineStepArea, { place: area.label, n: inPlace.length }, locale)
+      ? fill(t.mineStepArea, { place: area.label }, locale)
       : named
         ? fill(t.mineStepNamed, { f: named.name }, locale)
         : feeder

@@ -58,7 +58,7 @@ test("a question naming an area goes to the AI, not to the pinned feeder", async
   await page.locator("#ask-q").fill("How much load shedding does Pindi have today");
   await page.locator("#ask-q").press("Enter");
   // The schedule engine's steps say why, then the question is sent to the Worker (mocked: 503).
-  await expect(page.locator(".ask-mine-steps")).toContainText("names Pindi, an area of");
+  await expect(page.locator(".ask-mine-steps")).toContainText("names Pindi, an area rather than one feeder");
   await expect.poll(() => calls.ask, { timeout: 15_000 }).toBe(1);
 });
 
