@@ -68,7 +68,14 @@ export function PowerLine({
   return (
     <figure dir="ltr" className="m-0 relative">
       {tip && lit !== null && tipAt !== null && (
-        <p className="strip-tip" style={{ left: `${tipAt * 100}%` }} aria-hidden="true">
+        <p
+          className="strip-tip"
+          style={{
+            left: `${tipAt * 100}%`,
+            transform: `translateX(${tipAt < 0.15 ? "0" : tipAt > 0.85 ? "-100%" : "-50%"})`,
+          }}
+          aria-hidden="true"
+        >
           {tip(lit)}
         </p>
       )}

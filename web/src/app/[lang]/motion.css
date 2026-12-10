@@ -2138,8 +2138,7 @@ html[dir="rtl"] .ai-node:hover .ai-card {
 }
 .strip-tip {
   position: absolute;
-  inset-block-start: -2.2rem;
-  transform: translateX(-50%);
+  inset-block-start: 0.6rem;
   margin: 0;
   padding: 0.25rem 0.55rem;
   background: var(--ink);

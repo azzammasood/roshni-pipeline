@@ -131,7 +131,16 @@ export function MyFeederPanel({ locale, t }: { locale: string; t: Strings }) {
       had.detail = had.detail || r.detail;
     }
   }
-  const upcoming = [...merged.values()].sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
+  // "Coming up": today's windows that have already ended are left out.
+  const ended = (r: { date: string; end: string }) => {
+    if (r.date !== today) return false;
+    const [h, mm] = r.end.split(":").map(Number);
+    const end = h * 60 + mm;
+    return end > 0 && end <= minute;
+  };
+  const upcoming = [...merged.values()]
+    .filter((r) => !ended(r))
+    .sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
   const hoursAt = (mins: number[]) => mins.reduce((a, b) => a + b, 0) / 60;
   const levels = feeder.source === "iesco" ? profile?.scenario_levels : null;
   // K-Electric: minutes in its daily windows (end <= start wraps midnight).
