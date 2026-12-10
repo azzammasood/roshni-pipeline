@@ -9,9 +9,9 @@
       "guard_accuracy_pct": 100.0,
       "narration_pass_pct": 100.0,
       "narration_ur_pass_pct": 90.0,
-      "tokens_total": 48441,
-      "latency_mean_s": 1.2,
-      "latency_p95_s": 2.14
+      "tokens_total": 48389,
+      "latency_mean_s": 0.6,
+      "latency_p95_s": 1.21
     },
     {
       "model": "groq/openai/gpt-oss-20b",
@@ -40,7 +40,7 @@
       "latency_p95_s": 2.0
     }
   ],
-  "run_on": "2026-12-09",
+  "run_on": "2026-12-10",
   "history": [
     {
       "date": "2026-11-26",
@@ -149,6 +149,13 @@
     },
     {
       "date": "2026-12-09",
+      "model": "groq/qwen/qwen3.8-27b",
+      "passed": 15,
+      "total": 15,
+      "score_pct": 100.0
+    },
+    {
+      "date": "2026-12-10",
       "model": "groq/qwen/qwen3.8-27b",
       "passed": 15,
       "total": 15,
