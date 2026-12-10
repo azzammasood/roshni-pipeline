@@ -49,6 +49,7 @@ export function PinnedFeeder({
   locale,
   t,
   heading = "h1",
+  pinned = true,
 }: {
   feeders: Feeder[];
   feeder: Feeder;
@@ -63,6 +64,8 @@ export function PinnedFeeder({
   t: LeadStrings;
   /** h2 when the lead sits inside another page (Ask Roshni). */
   heading?: "h1" | "h2";
+  /** False for a feeder shown without being pinned: offers "Pin" instead of change/unpin. */
+  pinned?: boolean;
 }) {
   const [H, hid, big] = headingOf(heading);
   const clock = useClock();
@@ -201,12 +204,20 @@ export function PinnedFeeder({
         <Link prefetch={false} href={feederHref(locale, feeder.feeder_id)} className="link">
           {lead.open}
         </Link>
-        <button type="button" className="link" onClick={() => setFinding(true)}>
-          {lead.change}
-        </button>
-        <button type="button" className="link" onClick={() => setPin(null)}>
-          {lead.unpin}
-        </button>
+        {pinned ? (
+          <>
+            <button type="button" className="link" onClick={() => setFinding(true)}>
+              {lead.change}
+            </button>
+            <button type="button" className="link" onClick={() => setPin(null)}>
+              {lead.unpin}
+            </button>
+          </>
+        ) : (
+          <button type="button" className="link" onClick={() => setPin(feeder.feeder_id)}>
+            {lead.pinThis}
+          </button>
+        )}
       </p>
     </section>
   );

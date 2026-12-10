@@ -79,6 +79,11 @@ export function namedPlace(question: string, feeders: Feeder[]): NamedPlace | nu
   return { label: label.replace(/\b\w/g, (c) => c.toUpperCase()), term: best };
 }
 
+/** The feeders the named place covers: one for a feeder's own name, many for an area. */
+export function feedersIn(place: NamedPlace, feeders: Feeder[]): Feeder[] {
+  return feeders.filter((f) => placeMatches(place, f));
+}
+
 /** True when the pinned feeder is in (or is) the named place. */
 export function placeMatches(place: NamedPlace, feeder: Feeder): boolean {
   return placeText(feeder).includes(` ${place.term} `);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Feeder } from "@/types/v1";
-import { namedPlace, placeMatches } from "./place";
+import { feedersIn, namedPlace, placeMatches } from "./place";
 
 const feeder = (p: Partial<Feeder>): Feeder =>
   ({
@@ -45,6 +45,12 @@ describe("a place named in a personal question (owner test, 2026-12-10)", () => 
     const k = namedPlace("load shedding in karachi today", ALL);
     expect(placeMatches(k!, KORANGI)).toBe(true);
     expect(placeMatches(k!, BANI)).toBe(false);
+  });
+
+  it("lists the feeders a place covers: one for a feeder's name, many for an area", () => {
+    expect(feedersIn(namedPlace("bani gala today", ALL)!, ALL)).toEqual([BANI]);
+    const many = [...ALL, feeder({ name: "LAL KURTI", circle: "rawalpindi" })];
+    expect(feedersIn(namedPlace("pindi today", many)!, many)).toHaveLength(2);
   });
 
   it("names no place in a plain personal question", () => {
