@@ -10,7 +10,7 @@ import { usePin } from "@/lib/pin";
 import { karachiDate, karachiMinuteOfDay } from "@/lib/time";
 import { useExport } from "@/lib/useExport";
 import { FeederFinder, PinnedFeeder, type LeadStrings } from "@/components/PinnedFeeder";
-import { fill } from "@/i18n/dictionaries";
+import { fill } from "@/i18n/fill";
 import { namedPlace, placeMatches } from "@/lib/ask/place";
 
 const reduceMotion = () =>
