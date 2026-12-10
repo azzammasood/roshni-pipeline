@@ -11,7 +11,7 @@ import { karachiDate, karachiMinuteOfDay } from "@/lib/time";
 import { useExport } from "@/lib/useExport";
 import { FeederFinder, PinnedFeeder, type LeadStrings } from "@/components/PinnedFeeder";
 import { fill } from "@/i18n/fill";
-import { namedPlace, placeMatches } from "@/lib/ask/place";
+import { feedersIn, namedPlace, placeMatches } from "@/lib/ask/place";
 
 const reduceMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -45,11 +45,19 @@ export function AskMySchedule({
 
   const ready = state.status === "ready" ? state.data : null;
   const scheduled = useMemo(() => ready?.feeders.data.filter((f) => f.has_schedule) ?? [], [ready]);
-  const feeder = pin ? scheduled.find((f) => f.feeder_id === pin) : undefined;
-  const profile = feeder ? ready?.dark_profiles.data.find((p) => p.feeder_id === feeder.feeder_id) : undefined;
+  const pinnedFeeder = pin ? scheduled.find((f) => f.feeder_id === pin) : undefined;
   const today = now ? karachiDate(now) : null;
+  // A place the question names wins over the pin (owner, 2026-12-10): one feeder is answered
+  // here without changing the pin; an area of many feeders goes to the AI, which answers about
+  // the whole area from the data. No place named: the pinned feeder.
   const place = useMemo(() => (ready && question ? namedPlace(question, scheduled) : null), [ready, question, scheduled]);
-  const otherPlace = place && (!feeder || !placeMatches(place, feeder)) ? place : null;
+  const inPlace = useMemo(() => (place ? feedersIn(place, scheduled) : []), [place, scheduled]);
+  const pinnedFits = !!(place && pinnedFeeder && placeMatches(place, pinnedFeeder));
+  const area = place && !pinnedFits && inPlace.length > 1 ? place : null;
+  const named = place && !pinnedFits && inPlace.length === 1 ? inPlace[0] : undefined;
+  const feeder = area ? undefined : (named ?? pinnedFeeder);
+  const otherPlace = area;
+  const profile = feeder ? ready?.dark_profiles.data.find((p) => p.feeder_id === feeder.feeder_id) : undefined;
 
   // The three steps light in turn (about a second; at once with reduced motion), then the answer.
   const [step, setStep] = useState(0);
@@ -62,9 +70,19 @@ export function AskMySchedule({
   }, [ready, today === null]); // eslint-disable-line react-hooks/exhaustive-deps
   const steps = [
     t.mineStep1,
-    otherPlace ? fill(t.mineStepPlace, { place: otherPlace.label }, locale) : feeder ? fill(t.mineStep2, { f: feeder.name }, locale) : t.mineStep2None,
-    otherPlace ? t.mineStep3Place : t.mineStep3,
+    area
+      ? fill(t.mineStepArea, { place: area.label, n: inPlace.length }, locale)
+      : named
+        ? fill(t.mineStepNamed, { f: named.name }, locale)
+        : feeder
+          ? fill(t.mineStep2, { f: feeder.name }, locale)
+          : t.mineStep2None,
+    area ? t.mineStep3Area : t.mineStep3,
   ];
+  // An area: once the steps have shown, the question goes to the AI (its own steps follow).
+  useEffect(() => {
+    if (area && step >= 3 && onAskAi) onAskAi(question);
+  }, [area, step]); // eslint-disable-line react-hooks/exhaustive-deps
   const maintenance = useMemo(
     () =>
       feeder && today && maint.status === "ready"
@@ -79,7 +97,7 @@ export function AskMySchedule({
     <section aria-labelledby="ask-lead" className="ask-mine space-y-4">
       <p className="ask-route">
         <span className="ask-route-lamp" aria-hidden="true" />
-        {otherPlace ? t.mineRoutePlace : t.mineRoute}
+        {named || area ? t.mineRoutePlace : t.mineRoute}
       </p>
       {ready && today && (
         <ol className="ask-mine-steps" aria-label={t.mineStepsLabel}>
@@ -95,23 +113,7 @@ export function AskMySchedule({
         <p className="text-muted" id="ask-lead">
           {state.status === "error" ? lt.common.loadError : lt.common.loading}
         </p>
-      ) : step < 3 ? null : otherPlace ? (
-        <>
-          <p className="max-w-prose" id="ask-lead">
-            {feeder
-              ? fill(t.minePlaceOther, { place: otherPlace.label, f: feeder.name }, locale)
-              : fill(t.minePlaceNoPin, { place: otherPlace.label }, locale)}
-          </p>
-          {onAskAi && (
-            <p>
-              <button type="button" className="link font-semibold" onClick={() => onAskAi(question)}>
-                {fill(t.minePlaceAi, { place: otherPlace.label }, locale)}
-              </button>
-            </p>
-          )}
-          <FeederFinder feeders={scheduled} locale={locale} t={lt} heading="h2" initial={otherPlace.term} key={otherPlace.term} />
-        </>
-      ) : feeder ? (
+      ) : step < 3 || otherPlace ? null : feeder ? (
         <>
           <PinnedFeeder
             feeders={scheduled}
@@ -125,6 +127,7 @@ export function AskMySchedule({
             locale={locale}
             t={lt}
             heading="h2"
+            pinned={!named}
           />
           <p className="text-sm">
             <Link prefetch={false} href={`/${locale}/my-feeder/`} className="link">

@@ -52,15 +52,14 @@ test("a personal question goes to the schedule engine", async ({ page }) => {
   expect(calls.ask).toBe(0);
 });
 
-test("a personal question naming another place is not answered with the pinned feeder", async ({ page }) => {
+test("a question naming an area goes to the AI, not to the pinned feeder", async ({ page }) => {
   const calls = await mock(page);
   await page.goto("/roshni-site/en/ask/");
   await page.locator("#ask-q").fill("How much load shedding does Pindi have today");
   await page.locator("#ask-q").press("Enter");
-  await expect(page.locator(".ask-mine-steps li")).toHaveCount(3);
-  await expect(page.locator(".ask-mine")).toContainText("You asked about Pindi");
-  await expect(page.getByRole("button", { name: "Ask the AI about Pindi as a whole instead" })).toBeVisible();
-  expect(calls.ask).toBe(0);
+  // The schedule engine's steps say why, then the question is sent to the Worker (mocked: 503).
+  await expect(page.locator(".ask-mine-steps")).toContainText("names Pindi, an area of");
+  await expect.poll(() => calls.ask, { timeout: 15_000 }).toBe(1);
 });
 
 test("the equity page's link opens the prepared answer", async ({ page }) => {
