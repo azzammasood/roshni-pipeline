@@ -219,16 +219,19 @@ export function FeederFinder({
   feeders,
   onDone,
   heading = "h1",
+  initial = "",
 }: {
   locale: string;
   t: LeadStrings;
   feeders: Feeder[];
   onDone?: () => void;
   heading?: "h1" | "h2";
+  /** Start with this search, its matches listed (Ask Roshni: the place a question named). */
+  initial?: string;
 }) {
   const [H, hid, big] = headingOf(heading);
-  const [q, setQ] = useState("");
-  const [open, setOpen] = useState(false);
+  const [q, setQ] = useState(initial);
+  const [open, setOpen] = useState(initial.trim().length >= 2);
   const [picked, setPicked] = useState<Feeder | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const listId = useId();
