@@ -226,12 +226,13 @@ export function FeederFinder({
   feeders: Feeder[];
   onDone?: () => void;
   heading?: "h1" | "h2";
-  /** Start with this search, its matches listed (Ask Roshni: the place a question named). */
+  /** Start with this search filled in (Ask Roshni: the place a question named); the list opens
+   *  when the box is used. */
   initial?: string;
 }) {
   const [H, hid, big] = headingOf(heading);
   const [q, setQ] = useState(initial);
-  const [open, setOpen] = useState(initial.trim().length >= 2);
+  const [open, setOpen] = useState(false);
   const [picked, setPicked] = useState<Feeder | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const listId = useId();

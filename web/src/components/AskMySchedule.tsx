@@ -79,7 +79,7 @@ export function AskMySchedule({
     <section aria-labelledby="ask-lead" className="ask-mine space-y-4">
       <p className="ask-route">
         <span className="ask-route-lamp" aria-hidden="true" />
-        {t.mineRoute}
+        {otherPlace ? t.mineRoutePlace : t.mineRoute}
       </p>
       {ready && today && (
         <ol className="ask-mine-steps" aria-label={t.mineStepsLabel}>
@@ -102,7 +102,6 @@ export function AskMySchedule({
               ? fill(t.minePlaceOther, { place: otherPlace.label, f: feeder.name }, locale)
               : fill(t.minePlaceNoPin, { place: otherPlace.label }, locale)}
           </p>
-          <FeederFinder feeders={scheduled} locale={locale} t={lt} heading="h2" initial={otherPlace.term} key={otherPlace.term} />
           {onAskAi && (
             <p>
               <button type="button" className="link font-semibold" onClick={() => onAskAi(question)}>
@@ -110,6 +109,7 @@ export function AskMySchedule({
               </button>
             </p>
           )}
+          <FeederFinder feeders={scheduled} locale={locale} t={lt} heading="h2" initial={otherPlace.term} key={otherPlace.term} />
         </>
       ) : feeder ? (
         <>

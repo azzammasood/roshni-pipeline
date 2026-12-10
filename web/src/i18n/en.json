@@ -945,6 +945,7 @@
     "engineWarming": "Warming up the query engine…",
     "engineReady": "Query engine ready",
     "mineRoute": "Answered by the site's schedule engine for your feeder: no AI model, and no question used up.",
+    "mineRoutePlace": "Answered by the site's schedule engine: no AI model, and no question used up.",
     "mineStepsLabel": "How this answer was made",
     "mineStep1": "Read the question: it asks about one feeder's schedule today",
     "mineStep2": "Found your pinned feeder: {f}",
