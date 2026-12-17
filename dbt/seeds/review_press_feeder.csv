@@ -1544,6 +1544,7 @@ Islamabad:G-9/M,G-9/M,Islamabad,iesco:islamabad:122304,G-9/1,1,80.0,fuzzy,sugges
 Islamabad:G-9/M,G-9/M,Islamabad,iesco:islamabad:122305,G-9/2,2,80.0,fuzzy,suggested,rejected,auto-review: numbers differ
 Islamabad:G-9/M,G-9/M,Islamabad,iesco:islamabad:122306,G-9/3,3,80.0,fuzzy,suggested,rejected,auto-review: numbers differ
 Islamabad:G.H.Q,G.H.Q,Islamabad,,,0,0,,no_candidate,,
+Islamabad:GHOURI GARDEN,GHOURI GARDEN,Islamabad,iesco:islamabad:105513,GHORI GRADEN,1,88.0,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Islamabad:GOLRA-II,GOLRA-II,Islamabad,iesco:islamabad:069207,GOLRA II,1,100.0,exact,auto_exact,,
 Islamabad:GOR,GOR,Islamabad,iesco:islamabad:061103,GOR,1,100.0,exact,auto_exact,,
 Islamabad:GPO Chowk,GPO Chowk,Islamabad,,,0,0,,no_candidate,,
@@ -1702,6 +1703,7 @@ Islamabad:Jinnah Super,Jinnah Super,Islamabad,iesco:islamabad:086411,JINNAH SUPE
 Islamabad:Jinnah Super,Jinnah Super,Islamabad,iesco:islamabad:086405,JINNAH AVENUE,2,72.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Islamabad:K.S.S,K.S.S,Islamabad,,,0,0,,no_candidate,,
 Islamabad:K.T.M-2,K.T.M-2,Islamabad,,,0,0,,no_candidate,,
+Islamabad:KARAKORAM,KARAKORAM,Islamabad,iesco:islamabad:075026,KARA KORAM,1,94.7,fuzzy,suggested,,
 Islamabad:KIRPA,KIRPA,Islamabad,iesco:islamabad:014719,KIRPA,1,100.0,exact,auto_exact,,
 Islamabad:KOHSAR MARKET,KOHSAR MARKET,Islamabad,iesco:islamabad:017401,KOHSAR MARKET,1,100.0,exact,auto_exact,,
 Islamabad:KOHSAR MARKET,KOHSAR MARKET,Islamabad,iesco:islamabad:022301,SITARA MARKET,2,76.9,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
@@ -1714,6 +1716,7 @@ Islamabad:Kahuta City,Kahuta City,Islamabad,,,0,0,,no_candidate,,
 Islamabad:Kalyal,Kalyal,Islamabad,,,0,0,,no_candidate,,
 Islamabad:Kamrial,Kamrial,Islamabad,iesco:islamabad:013711,GHARIAL,1,71.4,fuzzy,suggested,rejected,llm-review 2026-10-16 anthropic/claude-haiku-5.5: GHARIAL differs in substance
 Islamabad:Kanggar Thathi,Kanggar Thathi,Islamabad,,,0,0,,no_candidate,,
+Islamabad:Karachi Company,Karachi Company,Islamabad,iesco:islamabad:122311,KARACHI COMPANY,1,100.0,exact,auto_exact,,
 Islamabad:Katchery 4/C,Katchery 4/C,Islamabad,,,0,0,,no_candidate,,
 Islamabad:Khadhraper,Khadhraper,Islamabad,,,0,0,,no_candidate,,claude-review 2026-10-10: no candidate; left unmatched
 Islamabad:Khadhrapur,Khadhrapur,Islamabad,iesco:islamabad:089218,SHAHPUR,1,70.6,fuzzy,suggested,rejected,claude-review 2026-10-10: names differ in substance or are ambiguous
@@ -2054,6 +2057,7 @@ Islamabad:University,University,Islamabad,iesco:islamabad:089204,T&T (UNIVERISTY
 Islamabad:University,University,Islamabad,iesco:islamabad:072736,BAHRIA UNIVERSITY,3,74.1,fuzzy,suggested,,
 Islamabad:Upper Topa,Upper Topa,Islamabad,iesco:islamabad:013705,UPPER TOPA,1,100.0,exact,auto_exact,,
 Islamabad:V.I.P,V.I.P,Islamabad,iesco:islamabad:022320,V I P,1,100.0,exact,auto_exact,,
+Islamabad:VIP,VIP,Islamabad,iesco:islamabad:022320,V I P,1,75.0,fuzzy,suggested,,
 Islamabad:VVIP,VVIP,Islamabad,,,0,0,,no_candidate,,
 Islamabad:WAPDA Colony,WAPDA Colony,Islamabad,iesco:islamabad:022304,WAPDA COLONY,1,100.0,exact,auto_exact,,
 Islamabad:WARID TELECOM,WARID TELECOM,Islamabad,iesco:islamabad:006439,WARID TELECOM,1,100.0,exact,auto_exact,,
@@ -2101,6 +2105,7 @@ Jhelum:Bhai Khan,Bhai Khan,Jhelum,,,0,0,,no_candidate,,
 Jhelum:Bhini,Bhini,Jhelum,iesco:jhelum:012602,BINNIE,1,72.7,fuzzy,suggested,,
 Jhelum:Bilal Town,Bilal Town,Jhelum,iesco:jhelum:007730,BILAL TOWN,1,100.0,exact,auto_exact,,
 Jhelum:Bolani,Bolani,Jhelum,iesco:jhelum:047006,BOLANI,1,100.0,exact,auto_exact,,
+Jhelum:Bong-1,Bong-1,Jhelum,,,0,0,,no_candidate,,
 Jhelum:Bong-II,Bong-II,Jhelum,,,0,0,,no_candidate,,
 Jhelum:Borian,Borian,Jhelum,iesco:jhelum:007726,BORIAN,1,100.0,exact,auto_exact,,
 Jhelum:C.W.O,C.W.O,Jhelum,,,0,0,,no_candidate,,claude-review 2026-10-10: no candidate; left unmatched
@@ -2174,6 +2179,7 @@ Jhelum:Gujar Khan,Gujar Khan,Jhelum,iesco:jhelum:004901,GUJAR KHAN,1,100.0,exact
 Jhelum:Gujjar Khan City,Gujjar Khan City,Jhelum,iesco:jhelum:004901,GUJAR KHAN,1,76.9,fuzzy,suggested,accepted,claude-review 2026-10-10: spelling variant; city feeder
 Jhelum:Gulyana,Gulyana,Jhelum,iesco:jhelum:004902,GULIANA,1,85.7,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Jhelum:Hamid Jhangi,Hamid Jhangi,Jhelum,,,0,0,,no_candidate,,claude-review 2026-10-10: no candidate; left unmatched
+Jhelum:Hamlet,Hamlet,Jhelum,iesco:jhelum:066905,HAMLET,1,100.0,exact,auto_exact,,
 Jhelum:Hasnote,Hasnote,Jhelum,iesco:jhelum:063004,HASNOTE,1,100.0,exact,auto_exact,,
 Jhelum:Hayat Sir Road,Hayat Sir Road,Jhelum,iesco:jhelum:004908,MANKIALA (HAYAT SIR ROAD),1,75.7,fuzzy,suggested,accepted,claude-review 2026-10-10: parenthetical names the feeder
 Jhelum:Hayat Sir road,Hayat Sir road,Jhelum,iesco:jhelum:004908,MANKIALA (HAYAT SIR ROAD),1,75.7,fuzzy,suggested,accepted,claude-review 2026-10-10: parenthetical names the feeder
@@ -2218,7 +2224,12 @@ Jhelum:Langer Pur,Langer Pur,Jhelum,iesco:jhelum:007725,LANGAR PUR,1,90.0,fuzzy,
 Jhelum:M. Riaz Shaheed,M. Riaz Shaheed,Jhelum,iesco:jhelum:046808,RIAZ SHAHEED,1,92.3,fuzzy,suggested,rejected,auto-review: names differ only in single letters
 Jhelum:M. Riaz Shaheed,M. Riaz Shaheed,Jhelum,iesco:jhelum:046809,MUMTAZ SHAHEED,2,78.6,fuzzy,suggested,,
 Jhelum:M. Riaz Shaheed,M. Riaz Shaheed,Jhelum,iesco:jhelum:007718,AJMAL SHAHEED,3,74.1,fuzzy,suggested,,
+Jhelum:MANGLA COLONY,MANGLA COLONY,Jhelum,iesco:jhelum:066903,MANGLA COLONY,1,100.0,exact,auto_exact,,
 Jhelum:MANGLA METAL,MANGLA METAL,Jhelum,,,0,0,,no_candidate,,
+Jhelum:MDRP,MDRP,Jhelum,,,0,0,,no_candidate,,
+Jhelum:MIRPUR-2,MIRPUR-2,Jhelum,,,0,0,,no_candidate,,
+Jhelum:MIRPUR-3,MIRPUR-3,Jhelum,,,0,0,,no_candidate,,
+Jhelum:MIRPUR-4,MIRPUR-4,Jhelum,,,0,0,,no_candidate,,
 Jhelum:Madu Kalas,Madu Kalas,Jhelum,iesco:jhelum:046805,MADU KALAS,1,100.0,exact,auto_exact,,
 Jhelum:Main Bazar,Main Bazar,Jhelum,iesco:jhelum:125004,MAIN BAZAR (SOHAWA),1,74.1,fuzzy,suggested,,
 Jhelum:Mal Awan,Mal Awan,Jhelum,iesco:jhelum:098108,MAL AWAN,1,100.0,exact,auto_exact,,
@@ -2228,6 +2239,7 @@ Jhelum:Mangla Cantt,Mangla Cantt,Jhelum,,,0,0,,no_candidate,,
 Jhelum:Matwa,Matwa,Jhelum,iesco:jhelum:004906,MATWA,1,100.0,exact,auto_exact,,
 Jhelum:Metro City,Metro City,Jhelum,iesco:jhelum:047012,NEW METRO CITY,1,83.3,fuzzy,suggested,accepted,claude-review 2026-10-10: only Metro City feeder in the circle
 Jhelum:Military College,Military College,Jhelum,,,0,0,,no_candidate,,claude-review 2026-10-10: no candidate; left unmatched
+Jhelum:Mirpur-1,Mirpur-1,Jhelum,,,0,0,,no_candidate,,
 Jhelum:Mohalla Shaheedian,Mohalla Shaheedian,Jhelum,iesco:jhelum:047014,MOHALLAH SHAHEEDAN,1,94.4,fuzzy,suggested,,
 Jhelum:Mohalla Shaheedian,Mohalla Shaheedian,Jhelum,iesco:jhelum:007718,AJMAL SHAHEED,2,71.0,fuzzy,suggested,,
 Jhelum:Mohalla Shaheedian,Mohalla Shaheedian,Jhelum,iesco:jhelum:007711,SANAULLA SHAHEED,3,70.6,fuzzy,suggested,,
@@ -2257,6 +2269,7 @@ Jhelum:Pind Sweeka,Pind Sweeka,Jhelum,,,0,0,,no_candidate,,
 Jhelum:Poona,Poona,Jhelum,,,0,0,,no_candidate,,
 Jhelum:Poona-2,Poona-2,Jhelum,,,0,0,,no_candidate,,
 Jhelum:Pooran,Pooran,Jhelum,iesco:jhelum:047001,PURAN,1,72.7,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
+Jhelum:Power House,Power House,Jhelum,,,0,0,,no_candidate,,
 Jhelum:Puran,Puran,Jhelum,iesco:jhelum:047001,PURAN,1,100.0,exact,auto_exact,,
 Jhelum:Qazian,Qazian,Jhelum,,,0,0,,no_candidate,,claude-review 2026-10-10: no candidate; left unmatched
 Jhelum:RTM Mills,RTM Mills,Jhelum,,,0,0,,no_candidate,,
@@ -2693,6 +2706,8 @@ Rawalpindi Cantt:MALL ROAD,MALL ROAD,Rawalpindi Cantt,iesco:rawalpindi:043318,MI
 Rawalpindi Cantt:MANSOOR SHAHEED,MANSOOR SHAHEED,Rawalpindi Cantt,iesco:rawalpindi:017731,MANSOOR SHAHEED,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:MANSOOR SHAHEED,MANSOOR SHAHEED,Rawalpindi Cantt,iesco:rawalpindi:009007,HANIF SHAHEED,2,71.4,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Rawalpindi Cantt:MANSOOR SHAHEED,MANSOOR SHAHEED,Rawalpindi Cantt,iesco:rawalpindi:095826,TARIQ SHAHEED,3,71.4,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
+Rawalpindi Cantt:MEDIA TOWN-I,MEDIA TOWN-I,Rawalpindi Cantt,iesco:rawalpindi:090005,MEDIA 1,1,85.7,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
+Rawalpindi Cantt:MEDIA TOWN-I,MEDIA TOWN-I,Rawalpindi Cantt,iesco:rawalpindi:090006,MEDIA 2,2,85.7,fuzzy,suggested,rejected,auto-review: numbers differ
 Rawalpindi Cantt:MES,MES,Rawalpindi Cantt,iesco:rawalpindi:002506,MES,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:MODEL TOWN,MODEL TOWN,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:MOHRA NAGIAL,MOHRA NAGIAL,Rawalpindi Cantt,iesco:rawalpindi:087422,MORA NAGHYAL,1,83.3,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
