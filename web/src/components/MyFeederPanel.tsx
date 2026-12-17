@@ -2,7 +2,8 @@
 // "My feeder" tab: find and pin a feeder, then everything Roshni knows about that one feeder:
 // the lead story (now or next scheduled window), what is coming up (announced maintenance and
 // press-release shutdowns from today on), and its hours a day under each schedule. The pin is
-// kept in this browser only (lib/pin).
+// kept in this browser only (lib/pin). A shared link (?pin=<feeder slug>, SharePanel) shows that
+// feeder with a one-tap Pin; opening the link never pins it by itself.
 import { DateText } from "@/components/DateText";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -11,7 +12,9 @@ import { fill } from "@/i18n/fill";
 import { IESCO_LEVELS, type IescoLevel } from "@/lib/darkNow";
 import { hourWindows } from "@/lib/windows";
 import { num } from "@/lib/format";
-import { usePin } from "@/lib/pin";
+import { setPin, usePin } from "@/lib/pin";
+import { feederSlug } from "@/lib/slug";
+import { SHARE_PARAM } from "@/lib/share";
 import { karachiDate, karachiMinuteOfDay } from "@/lib/time";
 import { feederHref } from "@/lib/urls";
 import { useExport } from "@/lib/useExport";
@@ -29,6 +32,18 @@ export function MyFeederPanel({ locale, t }: { locale: string; t: Strings }) {
   const pin = usePin();
   const [now, setNow] = useState<Date | null>(null);
   const [level, setLevel] = useState<IescoLevel | null>(null);
+  // The slug from a shared link, read once after mount (static export: no server-side params).
+  const [sharedSlug, setSharedSlug] = useState<string | null>(null);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of the URL after hydration
+    setSharedSlug(new URLSearchParams(window.location.search).get(SHARE_PARAM));
+  }, []);
+  /** Leave the shared view: the link's parameter goes, so a reload shows this browser's own pin. */
+  const dropShared = () => {
+    setSharedSlug(null);
+    window.history.replaceState(null, "", window.location.pathname);
+  };
 
   useEffect(() => {
     // The clock only starts in the browser, so the static HTML never shows a build-time "now".
@@ -40,7 +55,10 @@ export function MyFeederPanel({ locale, t }: { locale: string; t: Strings }) {
 
   const ready = state.status === "ready" ? state.data : null;
   const scheduled = useMemo(() => ready?.feeders.data.filter((f) => f.has_schedule) ?? [], [ready]);
-  const feeder = pin ? scheduled.find((f) => f.feeder_id === pin) : undefined;
+  const shared = sharedSlug ? scheduled.find((f) => feederSlug(f.feeder_id) === sharedSlug) : undefined;
+  // A shared feeder that is already this browser's pin is simply the pin.
+  const showShared = shared !== undefined && shared.feeder_id !== pin;
+  const feeder = showShared ? shared : pin ? scheduled.find((f) => f.feeder_id === pin) : undefined;
   const profile = feeder ? ready?.dark_profiles.data.find((p) => p.feeder_id === feeder.feeder_id) : undefined;
   const today = now ? karachiDate(now) : null;
   const minute = now ? karachiMinuteOfDay(now) : 0;
@@ -148,6 +166,27 @@ export function MyFeederPanel({ locale, t }: { locale: string; t: Strings }) {
 
   return (
     <div className="space-y-10">
+      {showShared && (
+        <aside className="shared-note rule pt-3 space-y-2" aria-label={t.lead.sharedKicker}>
+          <p className="kicker">{t.lead.sharedKicker}</p>
+          <p className="max-w-prose">{t.lead.sharedNote}</p>
+          <p className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <button
+              type="button"
+              className="chip px-3 py-1 bg-wire text-[#14213d] border-[#14213d] font-semibold"
+              onClick={() => {
+                setPin(feeder.feeder_id);
+                dropShared();
+              }}
+            >
+              {t.lead.pinThis}
+            </button>
+            <button type="button" className="link" onClick={dropShared}>
+              {pin ? t.lead.sharedKeep : t.lead.sharedNotNow}
+            </button>
+          </p>
+        </aside>
+      )}
       <PinnedFeeder
         feeders={scheduled}
         feeder={feeder}
@@ -159,6 +198,7 @@ export function MyFeederPanel({ locale, t }: { locale: string; t: Strings }) {
         maintenance={maintenance}
         locale={locale}
         t={t}
+        pinned={!showShared}
       />
 
       <section className="rule pt-4 space-y-3">

@@ -2,6 +2,12 @@
 
 Newest first. Format: date — decision — why.
 
+## 2026-12-17 (pins stay per visitor; Share a feeder by QR code or link)
+
+- **A pin is one browser's own** (owner): opening a feeder page or a shared link never pins; only a tap does. Fixed in PR #107 (feeder pages used to pin themselves when nothing was pinned).
+- **Share instead of sync** (owner chose the simplest way for users): My feeder's Share shows a QR code, WhatsApp, the phone's share menu and a copyable link to `/<lang>/my-feeder/?pin=<feeder slug>`. Opening the link shows that feeder with "Shared with you" and a one-tap Pin, or "Keep my own feeder". No server, no account, nothing stored.
+- **QR drawn in the browser** with `uqr` (unjs, MIT, no dependencies, pinned 0.1.3), so the link never goes to a QR service.
+
 ## 2026-12-09 (scheduler gaps: once-a-day snapshot, robots.txt failures)
 - **One snapshot and publish a day.** GitHub ran the 00:30 schedule at 08:40, 11:02 and 11:44
   on 7–9 Dec, after the watchdog's catch-up had already run that day's snapshot and publish, so

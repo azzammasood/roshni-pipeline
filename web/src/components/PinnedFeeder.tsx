@@ -20,6 +20,7 @@ import type { DarkProfile, Feeder, MaintenanceSlot } from "@/types/v1";
 import { useClock } from "@/components/Clock";
 import { PowerLine } from "@/components/PowerLine";
 import { BulbArt } from "@/components/Bulb";
+import { SharePanel } from "@/components/SharePanel";
 
 export type LeadStrings = Pick<Dictionary, "lead" | "common" | "sources">;
 
@@ -70,6 +71,7 @@ export function PinnedFeeder({
   const [H, hid, big] = headingOf(heading);
   const clock = useClock();
   const [finding, setFinding] = useState(false);
+  const [sharing, setSharing] = useState(false);
   const [lit, setLit] = useState<number | null>(null);
   const { lead } = t;
   const iesco = feeder.source === "iesco";
@@ -235,6 +237,9 @@ export function PinnedFeeder({
         </Link>
         {pinned ? (
           <>
+            <button type="button" className="link" aria-expanded={sharing} onClick={() => setSharing((v) => !v)}>
+              {lead.share}
+            </button>
             <button type="button" className="link" onClick={() => setFinding(true)}>
               {lead.change}
             </button>
@@ -248,6 +253,7 @@ export function PinnedFeeder({
           </button>
         )}
       </p>
+      {pinned && sharing && <SharePanel feeder={feeder} locale={locale} t={lead} onClose={() => setSharing(false)} />}
     </section>
   );
 }
