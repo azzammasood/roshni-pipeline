@@ -1,13 +1,12 @@
 "use client";
-import { useEffect } from "react";
-import { readPin, setPin, usePin } from "@/lib/pin";
+import { setPin, usePin } from "@/lib/pin";
 
-/** Pin this feeder for the My feeder tab. Opening a feeder pins it when nothing is pinned yet. */
+/**
+ * Pin this feeder for the My feeder tab. Only a click pins: opening a feeder page (often a link
+ * someone else shared) never changes the visitor's pin.
+ */
 export function PinButton({ feederId, pin, pinned }: { feederId: string; pin: string; pinned: string }) {
   const current = usePin();
-  useEffect(() => {
-    if (!readPin()) setPin(feederId);
-  }, [feederId]);
   const on = current === feederId;
   return (
     <button
