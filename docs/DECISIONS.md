@@ -2,6 +2,11 @@
 
 Newest first. Format: date — decision — why.
 
+## 2026-12-20 (search ignores periods; search aliases)
+
+- **Search ignores case, periods and extra spaces** (owner): "S.E.C.H.S" finds feeder 090001 SECHS (`web/src/lib/search.ts`; My feeder, Dark now, Shutdowns). PR #112.
+- **Owner-entered search aliases** (owner): `web/src/lib/searchAliases.ts`. 090001 is "SECHS" on IESCO's feeder list but "F.E.C.H.S" (sub-division KORANG) on an IESCO bill the owner showed. Added F.E.C.H.S, FECHS, FECS and Korang as search words only: not a name, not an area, not data in the export. Only IESCO's printed labels are taken from a bill; no consumer details (reference number, name, address, transformer number). Korang Town is not mapped as an area: one bill shows one house, and no allowed source places the feeder.
+
 ## 2026-12-17 (pins stay per visitor; Share a feeder by QR code or link)
 
 - **A pin is one browser's own** (owner): opening a feeder page or a shared link never pins; only a tap does. Fixed in PR #107 (feeder pages used to pin themselves when nothing was pinned).
