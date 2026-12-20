@@ -1,5 +1,6 @@
 "use client";
 import { matchesSearch, searchText } from "@/lib/search";
+import { searchAliases } from "@/lib/searchAliases";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -163,6 +164,7 @@ export function DarkNowPanel({
           r.area ?? "",
           areaText(r, t),
           grids.get(r.feederId ?? "") ?? "",
+          searchAliases(r.feederId ?? ""),
         ].join(" "),
         q,
       ),

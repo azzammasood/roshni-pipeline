@@ -4,6 +4,7 @@
 // IESCO is a scenario playbook: the lead never says which level is in force; the visitor picks one.
 // Until they do, an IESCO feeder's lead is its announced maintenance (IESCO's dated schedule).
 import { matchesSearch, searchText } from "@/lib/search";
+import { searchAliases } from "@/lib/searchAliases";
 import { DateText } from "@/components/DateText";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -401,6 +402,7 @@ export function FeederFinder({
                 f.ibc ?? "",
                 f.circle ?? "",
                 circleName(f.circle) ?? "",
+                searchAliases(f.feeder_id),
               ].join(" "),
               term,
             ),
