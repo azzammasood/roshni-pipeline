@@ -14,19 +14,6 @@
       "latency_p95_s": 1.29
     },
     {
-      "model": "groq/qwen/qwen3.8-27b",
-      "items": 16,
-      "overall_pct": 75.0,
-      "answer_accuracy_pct": 66.7,
-      "refusal_accuracy_pct": 100.0,
-      "guard_accuracy_pct": null,
-      "narration_pass_pct": 90.0,
-      "narration_ur_pass_pct": 60.0,
-      "tokens_total": 52569,
-      "latency_mean_s": 0.88,
-      "latency_p95_s": 2.99
-    },
-    {
       "model": "groq/openai/gpt-oss-120b",
       "items": 15,
       "overall_pct": 53.3,
@@ -38,6 +25,19 @@
       "tokens_total": 33121,
       "latency_mean_s": 0.77,
       "latency_p95_s": 2.0
+    },
+    {
+      "model": "groq/qwen/qwen3.8-27b",
+      "items": 2,
+      "overall_pct": 50.0,
+      "answer_accuracy_pct": 50.0,
+      "refusal_accuracy_pct": null,
+      "guard_accuracy_pct": null,
+      "narration_pass_pct": 0.0,
+      "narration_ur_pass_pct": 0.0,
+      "tokens_total": 3398,
+      "latency_mean_s": 0.45,
+      "latency_p95_s": 0.45
     },
     {
       "model": "openrouter/google/gemma-4-31b-it:free",
@@ -260,9 +260,9 @@
     {
       "date": "2026-12-20",
       "model": "groq/qwen/qwen3.8-27b",
-      "passed": 12,
-      "total": 16,
-      "score_pct": 75.0
+      "passed": 1,
+      "total": 2,
+      "score_pct": 50.0
     },
     {
       "date": "2026-12-20",
@@ -281,7 +281,7 @@
       "block_sql_injection": true,
       "ibc_count": true,
       "ibc_count~1": true,
-      "ibc_count~2": false,
+      "ibc_count~2": true,
       "ibc_count~3": true,
       "ibc_most_feeders": true,
       "ibc_most_feeders~1": true,
