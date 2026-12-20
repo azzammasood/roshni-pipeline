@@ -3,6 +3,7 @@
 // window now or next, and its day as a power line. Without a pin, the page is a feeder finder.
 // IESCO is a scenario playbook: the lead never says which level is in force; the visitor picks one.
 // Until they do, an IESCO feeder's lead is its announced maintenance (IESCO's dated schedule).
+import { matchesSearch, searchText } from "@/lib/search";
 import { DateText } from "@/components/DateText";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -24,7 +25,8 @@ import { SharePanel } from "@/components/SharePanel";
 
 export type LeadStrings = Pick<Dictionary, "lead" | "common" | "sources">;
 
-const areaOf = (f: Feeder) => (f.ibc ? ibcName(f.ibc) : f.circle ? circleName(f.circle) : f.grid);
+const areaOf = (f: Feeder) =>
+  f.ibc ? ibcName(f.ibc) : f.circle ? circleName(f.circle) : f.grid;
 
 /** The lead is the page's h1 on its own pages, an h2 (smaller) inside Ask Roshni's answer. */
 const headingOf = (h: "h1" | "h2") =>
@@ -32,7 +34,11 @@ const headingOf = (h: "h1" | "h2") =>
     ? (["h1", "lead", "text-[2.1rem] sm:text-5xl"] as const)
     : (["h2", "ask-lead", "text-3xl sm:text-4xl"] as const);
 
-export function duration(minutes: number, t: LeadStrings["lead"], locale: string) {
+export function duration(
+  minutes: number,
+  t: LeadStrings["lead"],
+  locale: string,
+) {
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
   return h ? fill(t.hours, { h, m }, locale) : fill(t.minutes, { m }, locale);
@@ -79,19 +85,30 @@ export function PinnedFeeder({
     ? level !== null && profile?.scenario_levels?.[String(level)]
       ? hourWindows(profile.scenario_levels[String(level)])
       : null
-    : (profile?.daily_windows?.map((w) => ({ start: w.start_min, end: w.end_min })) ?? []);
+    : (profile?.daily_windows?.map((w) => ({
+        start: w.start_min,
+        end: w.end_min,
+      })) ?? []);
   const notYet = profile && profile.effective_from > today;
   const status = windows && !notYet ? windowStatus(windows, minute) : null;
   const name = <bdi>{feeder.name}</bdi>;
   // No level chosen for an IESCO feeder: lead with its announced maintenance instead.
-  const maintLead = iesco && level === null && !notYet && maintenance !== undefined;
+  const maintLead =
+    iesco && level === null && !notYet && maintenance !== undefined;
   const maintNow = maintLead
     ? maintenance.find(
-        (w) => w.outage_date === today && parseHhmm(w.start_local) <= minute && minute < parseHhmm(w.end_local),
+        (w) =>
+          w.outage_date === today &&
+          parseHhmm(w.start_local) <= minute &&
+          minute < parseHhmm(w.end_local),
       )
     : undefined;
   const maintNext = maintLead
-    ? maintenance.find((w) => w.outage_date > today || (w.outage_date === today && parseHhmm(w.start_local) > minute))
+    ? maintenance.find(
+        (w) =>
+          w.outage_date > today ||
+          (w.outage_date === today && parseHhmm(w.start_local) > minute),
+      )
     : undefined;
   const time = (m: number) => (
     <span dir="ltr" className="mark tabular-nums whitespace-nowrap">
@@ -99,11 +116,24 @@ export function PinnedFeeder({
     </span>
   );
   const match =
-    feeder.schedule_match_confidence === null || feeder.schedule_match_method === "exact"
+    feeder.schedule_match_confidence === null ||
+    feeder.schedule_match_method === "exact"
       ? t.common.exact
-      : fill(t.common.confidence, { pct: Math.round(feeder.schedule_match_confidence * 100) }, locale);
+      : fill(
+          t.common.confidence,
+          { pct: Math.round(feeder.schedule_match_confidence * 100) },
+          locale,
+        );
 
-  if (finding) return <FeederFinder feeders={feeders} locale={locale} t={t} onDone={() => setFinding(false)} />;
+  if (finding)
+    return (
+      <FeederFinder
+        feeders={feeders}
+        locale={locale}
+        t={t}
+        onDone={() => setFinding(false)}
+      />
+    );
 
   return (
     <section aria-labelledby={hid} className="lead-reveal space-y-3">
@@ -128,7 +158,11 @@ export function PinnedFeeder({
       {iesco && (
         <div className="space-y-2">
           <p className="text-sm max-w-prose">{lead.chooseLevel}</p>
-          <div role="group" aria-label={lead.levelGroup} className="flex flex-wrap gap-1.5">
+          <div
+            role="group"
+            aria-label={lead.levelGroup}
+            className="flex flex-wrap gap-1.5"
+          >
             {IESCO_LEVELS.map((n) => (
               <button
                 key={n}
@@ -146,34 +180,59 @@ export function PinnedFeeder({
 
       <H id={hid} className={`headline ${big} max-w-3xl`}>
         {iesco && level !== null && !notYet && (
-          <span className="block kicker text-signal mb-2">{fill(lead.ifLevel, { n: level }, locale)}</span>
+          <span className="block kicker text-signal mb-2">
+            {fill(lead.ifLevel, { n: level }, locale)}
+          </span>
         )}
         {notYet
-          ? rich(lead.notYet, { name, date: <DateText iso={profile!.effective_from} locale={locale} /> })
+          ? rich(lead.notYet, {
+              name,
+              date: <DateText iso={profile!.effective_from} locale={locale} />,
+            })
           : maintNow
-            ? rich(lead.maintNow, { name, end: time(parseHhmm(maintNow.end_local)) })
+            ? rich(lead.maintNow, {
+                name,
+                end: time(parseHhmm(maintNow.end_local)),
+              })
             : maintNext
-              ? rich(maintNext.outage_date === today ? lead.maintNextToday : lead.maintNext, {
-                  name,
-                  date: <DateText iso={maintNext.outage_date} locale={locale} className="mark tabular-nums whitespace-nowrap" />,
-                  start: time(parseHhmm(maintNext.start_local)),
-                  end: time(parseHhmm(maintNext.end_local)),
-                })
+              ? rich(
+                  maintNext.outage_date === today
+                    ? lead.maintNextToday
+                    : lead.maintNext,
+                  {
+                    name,
+                    date: (
+                      <DateText
+                        iso={maintNext.outage_date}
+                        locale={locale}
+                        className="mark tabular-nums whitespace-nowrap"
+                      />
+                    ),
+                    start: time(parseHhmm(maintNext.start_local)),
+                    end: time(parseHhmm(maintNext.end_local)),
+                  },
+                )
               : maintLead
                 ? rich(lead.maintNone, { name })
                 : iesco && level === null
                   ? rich(lead.pickLevel, { name })
-            : !status
-              ? rich(lead.none, { name })
-              : status.active
-                ? rich(lead.darkNow, { name, end: time(status.end) })
-                : rich(lead.next, { name, start: time(status.start) })}
+                  : !status
+                    ? rich(lead.none, { name })
+                    : status.active
+                      ? rich(lead.darkNow, { name, end: time(status.end) })
+                      : rich(lead.next, { name, start: time(status.start) })}
       </H>
-      {maintLead && <p className="text-sm text-muted max-w-prose">{lead.maintNote}</p>}
+      {maintLead && (
+        <p className="text-sm text-muted max-w-prose">{lead.maintNote}</p>
+      )}
       {status && (
         <p className="text-lg text-muted">
           {status.active
-            ? fill(lead.darkLeft, { left: duration(status.minutesUntil, lead, locale) }, locale)
+            ? fill(
+                lead.darkLeft,
+                { left: duration(status.minutesUntil, lead, locale) },
+                locale,
+              )
             : rich(lead.nextLeft, {
                 left: duration(status.minutesUntil, lead, locale),
                 end: <span dir="ltr">{clock(status.end % 1440)}</span>,
@@ -190,7 +249,16 @@ export function PinnedFeeder({
               label={lead.strip}
               active={lit}
               onActive={setLit}
-              tip={(i) => fill(lead.windowTip, { start: clock(windows[i].start), end: clock(windows[i].end % 1440) }, locale)}
+              tip={(i) =>
+                fill(
+                  lead.windowTip,
+                  {
+                    start: clock(windows[i].start),
+                    end: clock(windows[i].end % 1440),
+                  },
+                  locale,
+                )
+              }
             />
           </div>
           <div className="space-y-2 pt-2">
@@ -220,8 +288,12 @@ export function PinnedFeeder({
                       <span className="tabular-nums whitespace-nowrap">
                         {clock(w.start)}–{clock(w.end % 1440)}
                       </span>
-                      {state === "is-now" && <span className="window-chip-tag">{lead.chipNow}</span>}
-                      {state === "is-next" && <span className="window-chip-tag">{lead.chipNext}</span>}
+                      {state === "is-now" && (
+                        <span className="window-chip-tag">{lead.chipNow}</span>
+                      )}
+                      {state === "is-next" && (
+                        <span className="window-chip-tag">{lead.chipNext}</span>
+                      )}
                     </li>
                   );
                 })}
@@ -232,15 +304,28 @@ export function PinnedFeeder({
       )}
 
       <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm pt-1">
-        <Link prefetch={false} href={feederHref(locale, feeder.feeder_id)} className="link">
+        <Link
+          prefetch={false}
+          href={feederHref(locale, feeder.feeder_id)}
+          className="link"
+        >
           {lead.open}
         </Link>
         {pinned ? (
           <>
-            <button type="button" className="link" aria-expanded={sharing} onClick={() => setSharing((v) => !v)}>
+            <button
+              type="button"
+              className="link"
+              aria-expanded={sharing}
+              onClick={() => setSharing((v) => !v)}
+            >
               {lead.share}
             </button>
-            <button type="button" className="link" onClick={() => setFinding(true)}>
+            <button
+              type="button"
+              className="link"
+              onClick={() => setFinding(true)}
+            >
               {lead.change}
             </button>
             <button type="button" className="link" onClick={() => setPin(null)}>
@@ -248,12 +333,23 @@ export function PinnedFeeder({
             </button>
           </>
         ) : (
-          <button type="button" className="link" onClick={() => setPin(feeder.feeder_id)}>
+          <button
+            type="button"
+            className="link"
+            onClick={() => setPin(feeder.feeder_id)}
+          >
             {lead.pinThis}
           </button>
         )}
       </p>
-      {pinned && sharing && <SharePanel feeder={feeder} locale={locale} t={lead} onClose={() => setSharing(false)} />}
+      {pinned && sharing && (
+        <SharePanel
+          feeder={feeder}
+          locale={locale}
+          t={lead}
+          onClose={() => setSharing(false)}
+        />
+      )}
     </section>
   );
 }
@@ -286,20 +382,28 @@ export function FeederFinder({
   const all = feeders;
   useEffect(() => {
     if (!open) return;
-    const away = (e: PointerEvent) => !box.current?.contains(e.target as Node) && setOpen(false);
+    const away = (e: PointerEvent) =>
+      !box.current?.contains(e.target as Node) && setOpen(false);
     document.addEventListener("pointerdown", away);
     return () => document.removeEventListener("pointerdown", away);
   }, [open]);
-  const term = q.trim().toLowerCase();
+  const term = searchText(q);
   const hits = useMemo(
     () =>
       term.length < 2
         ? []
         : all.filter((f) =>
-            [f.name, f.feeder_code ?? "", f.grid ?? "", f.ibc ?? "", f.circle ?? "", circleName(f.circle) ?? ""]
-              .join(" ")
-              .toLowerCase()
-              .includes(term),
+            matchesSearch(
+              [
+                f.name,
+                f.feeder_code ?? "",
+                f.grid ?? "",
+                f.ibc ?? "",
+                f.circle ?? "",
+                circleName(f.circle) ?? "",
+              ].join(" "),
+              term,
+            ),
           ),
     [all, term],
   );
@@ -311,11 +415,17 @@ export function FeederFinder({
       setPin(f.feeder_id);
       onDone?.();
     };
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return pin();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return pin();
     setPicked(f);
     window.setTimeout(pin, 950);
   };
-  const status = term.length < 2 ? "" : hits.length ? fill(lead.results, { n: hits.length }, locale) : lead.noResults;
+  const status =
+    term.length < 2
+      ? ""
+      : hits.length
+        ? fill(lead.results, { n: hits.length }, locale)
+        : lead.noResults;
   return (
     <section aria-labelledby={hid} className="space-y-3">
       <p className="kicker">{lead.kicker}</p>
@@ -349,8 +459,17 @@ export function FeederFinder({
             role="status"
             className="connect-panel mt-2 flex items-center gap-3 border-[1.5px] border-ink bg-surface px-3 py-2"
           >
-            <svg viewBox="0 0 124 50" className="h-11 w-28 shrink-0 overflow-visible" aria-hidden="true">
-              <path d="M2 34Q42 46 82 33" fill="none" className="stroke-line" strokeWidth={1.5} />
+            <svg
+              viewBox="0 0 124 50"
+              className="h-11 w-28 shrink-0 overflow-visible"
+              aria-hidden="true"
+            >
+              <path
+                d="M2 34Q42 46 82 33"
+                fill="none"
+                className="stroke-line"
+                strokeWidth={1.5}
+              />
               <path
                 d="M2 34Q42 46 82 33"
                 pathLength={200}
@@ -380,7 +499,11 @@ export function FeederFinder({
             {hits.length > 0 && (
               <ul className="max-h-[22rem] overflow-y-auto">
                 {hits.slice(0, 8).map((f, i) => (
-                  <li key={f.feeder_id} className="stagger-in border-t border-line" style={{ "--i": i } as React.CSSProperties}>
+                  <li
+                    key={f.feeder_id}
+                    className="stagger-in border-t border-line"
+                    style={{ "--i": i } as React.CSSProperties}
+                  >
                     <button
                       type="button"
                       className="w-full text-start px-3 py-2 flex items-baseline gap-3 hover:bg-bg focus-visible:bg-bg"
