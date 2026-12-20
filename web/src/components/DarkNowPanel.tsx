@@ -1,9 +1,16 @@
 "use client";
+import { matchesSearch, searchText } from "@/lib/search";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { fill } from "@/i18n/fill";
-import { darkNow, IESCO_LEVELS, type DarkNote, type DarkRow, type IescoLevel } from "@/lib/darkNow";
+import {
+  darkNow,
+  IESCO_LEVELS,
+  type DarkNote,
+  type DarkRow,
+  type IescoLevel,
+} from "@/lib/darkNow";
 import { num } from "@/lib/format";
 import { circleName, ibcName } from "@/lib/names";
 import { dateLabel, KARACHI_OFFSET_MIN, parseHhmm } from "@/lib/time";
@@ -14,7 +21,10 @@ import { ScrollRegion } from "@/components/ScrollRegion";
 import { useClock, useClockMode } from "@/components/Clock";
 import { usePin } from "@/lib/pin";
 
-type Strings = Pick<Dictionary, "home" | "common" | "matchState" | "sources" | "lead" | "maintenance"> & {
+type Strings = Pick<
+  Dictionary,
+  "home" | "common" | "matchState" | "sources" | "lead" | "maintenance"
+> & {
   halves: { am: string; pm: string };
 };
 const PREVIEW_ROWS = 25;
@@ -31,7 +41,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
  *  the schedule file's listing row (a circle, grid stations or construction). */
 const areaText = (r: DarkRow, t: Strings) =>
   r.kind === "maintenance"
-    ? ((t.maintenance.items as Record<string, string>)[r.area ?? ""] ?? r.area ?? "")
+    ? ((t.maintenance.items as Record<string, string>)[r.area ?? ""] ??
+      r.area ??
+      "")
     : r.area
       ? (circleName(ibcName(r.area)) ?? r.area)
       : "";
@@ -44,7 +56,9 @@ function readUrl() {
   const level = Number(p.get("level"));
   return {
     at: at && VALUE.test(at) ? at : null,
-    level: (IESCO_LEVELS as readonly number[]).includes(level) ? (level as IescoLevel) : null,
+    level: (IESCO_LEVELS as readonly number[]).includes(level)
+      ? (level as IescoLevel)
+      : null,
     q: p.get("q") ?? "",
   };
 }
@@ -55,11 +69,27 @@ function writeUrl(at: string | null, level: IescoLevel | null, q: string) {
   if (level !== null) p.set("level", String(level));
   if (q.trim()) p.set("q", q.trim());
   const search = p.toString();
-  window.history.replaceState(null, "", `${window.location.pathname}${search ? `?${search}` : ""}`);
+  window.history.replaceState(
+    null,
+    "",
+    `${window.location.pathname}${search ? `?${search}` : ""}`,
+  );
 }
 
-export function DarkNowPanel({ locale, t, counts }: { locale: string; t: Strings; counts: string }) {
-  const state = useExport(["feeders", "dark_profiles", "planned_shutdowns"] as const);
+export function DarkNowPanel({
+  locale,
+  t,
+  counts,
+}: {
+  locale: string;
+  t: Strings;
+  counts: string;
+}) {
+  const state = useExport([
+    "feeders",
+    "dark_profiles",
+    "planned_shutdowns",
+  ] as const);
   // Large; loaded on its own so the schedules above never wait for it.
   const maint = useExport(["maintenance_upcoming"] as const);
   const [chosen, setChosen] = useState<string | null>(null); // null = follow the clock
@@ -93,14 +123,18 @@ export function DarkNowPanel({ locale, t, counts }: { locale: string; t: Strings
 
   const instant = chosen ? fromInput(chosen) : now;
   const result = useMemo(() => {
-    if (state.status !== "ready" || !instant || Number.isNaN(instant.getTime())) return null;
+    if (state.status !== "ready" || !instant || Number.isNaN(instant.getTime()))
+      return null;
     const { feeders, dark_profiles, planned_shutdowns } = state.data;
     return darkNow(
       {
         feeders: feeders.data,
         profiles: dark_profiles.data,
         shutdowns: planned_shutdowns.data,
-        maintenance: maint.status === "ready" ? maint.data.maintenance_upcoming.data : undefined,
+        maintenance:
+          maint.status === "ready"
+            ? maint.data.maintenance_upcoming.data
+            : undefined,
       },
       instant,
       level,
@@ -112,18 +146,26 @@ export function DarkNowPanel({ locale, t, counts }: { locale: string; t: Strings
   const grids = useMemo(
     () =>
       state.status === "ready"
-        ? new Map(state.data.feeders.data.map((f) => [f.feeder_id, f.grid ?? ""]))
+        ? new Map(
+            state.data.feeders.data.map((f) => [f.feeder_id, f.grid ?? ""]),
+          )
         : new Map<string, string>(),
     [state],
   );
-  const q = query.trim().toLowerCase();
+  const q = searchText(query);
   const rows = (result?.rows ?? []).filter(
     (r) =>
       !q ||
-      [r.feederName, r.feederId ?? "", r.area ?? "", areaText(r, t), grids.get(r.feederId ?? "") ?? ""]
-        .join(" ")
-        .toLowerCase()
-        .includes(q),
+      matchesSearch(
+        [
+          r.feederName,
+          r.feederId ?? "",
+          r.area ?? "",
+          areaText(r, t),
+          grids.get(r.feederId ?? "") ?? "",
+        ].join(" "),
+        q,
+      ),
   );
   const daily = rows.filter((r) => r.kind === "daily_cycle");
   const scenario = rows.filter((r) => r.kind.startsWith("scenario_level_"));
@@ -131,17 +173,28 @@ export function DarkNowPanel({ locale, t, counts }: { locale: string; t: Strings
   const maintenance = rows.filter((r) => r.kind === "maintenance");
 
   const ready = state.status === "ready" ? state.data : null;
-  const scheduled = useMemo(() => ready?.feeders.data.filter((f) => f.has_schedule) ?? [], [ready]);
+  const scheduled = useMemo(
+    () => ready?.feeders.data.filter((f) => f.has_schedule) ?? [],
+    [ready],
+  );
   const profiles = useMemo(
-    () => new Map((ready?.dark_profiles.data ?? []).map((p) => [p.feeder_id, p])),
+    () =>
+      new Map((ready?.dark_profiles.data ?? []).map((p) => [p.feeder_id, p])),
     [ready],
   );
   const stats = useMemo(() => {
     if (!result) return null;
     const unique = (kind: (k: string) => boolean, source?: string) =>
-      new Set(result.rows.filter((r) => kind(r.kind) && (!source || r.source === source)).map((r) => r.feederId)).size;
+      new Set(
+        result.rows
+          .filter((r) => kind(r.kind) && (!source || r.source === source))
+          .map((r) => r.feederId),
+      ).size;
     const keTotal = [...profiles.values()].filter(
-      (p) => p.source === "kelectric" && (p.daily_windows?.length ?? 0) > 0 && p.effective_from <= result.localDate,
+      (p) =>
+        p.source === "kelectric" &&
+        (p.daily_windows?.length ?? 0) > 0 &&
+        p.effective_from <= result.localDate,
     ).length;
     return {
       ke: unique((k) => k === "daily_cycle", "kelectric"),
@@ -161,9 +214,16 @@ export function DarkNowPanel({ locale, t, counts }: { locale: string; t: Strings
         <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <span className="kicker">{t.lead.kicker}</span>
           <span className="headline text-xl sm:text-2xl">
-            {pinned ? fill(t.home.yourFeederPinned, { name: pinned.name }, locale) : t.home.yourFeederNone}
+            {pinned
+              ? fill(t.home.yourFeederPinned, { name: pinned.name }, locale)
+              : t.home.yourFeederNone}
           </span>
-          <Link prefetch={false} href={`/${locale}/my-feeder/`} transitionTypes={["nav-forward"]} className="link">
+          <Link
+            prefetch={false}
+            href={`/${locale}/my-feeder/`}
+            transitionTypes={["nav-forward"]}
+            className="link"
+          >
             {t.home.yourFeederOpen}
           </Link>
         </p>
@@ -171,10 +231,24 @@ export function DarkNowPanel({ locale, t, counts }: { locale: string; t: Strings
           aria-label={t.lead.statsLabel}
           className="rule grid grid-cols-2 sm:grid-cols-4 gap-x-6"
         >
-          <Stat value={stats ? num(stats.ke, locale) : "–"} text={fill(t.lead.statKe, { total: stats ? stats.keTotal : "–", time }, locale)} />
-          <Stat value={stats ? num(stats.planned, locale) : "–"} text={fill(t.lead.statPlanned, { time }, locale)} />
           <Stat
-            value={stats && maint.status === "ready" ? num(stats.maintenance, locale) : "–"}
+            value={stats ? num(stats.ke, locale) : "–"}
+            text={fill(
+              t.lead.statKe,
+              { total: stats ? stats.keTotal : "–", time },
+              locale,
+            )}
+          />
+          <Stat
+            value={stats ? num(stats.planned, locale) : "–"}
+            text={fill(t.lead.statPlanned, { time }, locale)}
+          />
+          <Stat
+            value={
+              stats && maint.status === "ready"
+                ? num(stats.maintenance, locale)
+                : "–"
+            }
             text={fill(t.lead.statMaintenance, { time }, locale)}
           />
           {level !== null ? (
@@ -183,7 +257,9 @@ export function DarkNowPanel({ locale, t, counts }: { locale: string; t: Strings
               text={fill(t.lead.statLevel, { n: level, time }, locale)}
             />
           ) : (
-            <p className="col-span-2 sm:col-span-1 py-3 text-sm text-muted rule-thin">{t.lead.statLevelNone}</p>
+            <p className="col-span-2 sm:col-span-1 py-3 text-sm text-muted rule-thin">
+              {t.lead.statLevelNone}
+            </p>
           )}
         </aside>
       </div>
@@ -197,83 +273,122 @@ export function DarkNowPanel({ locale, t, counts }: { locale: string; t: Strings
           <p className="max-w-prose">{t.home.intro}</p>
           <p className="text-sm text-muted">{counts}</p>
         </div>
-      <form className="grid gap-3 sm:grid-cols-3 items-end" onSubmit={(e) => e.preventDefault()}>
-        <WhenField
-          value={chosen ?? (now ? toInput(now) : "")}
-          following={!chosen}
-          onChange={setChosen}
-          locale={locale}
-          t={t}
-        />
-        <label className="grid gap-1 text-sm">
-          <span className="kicker">{t.home.level}</span>
-          <select
-            className="field"
-            value={level ?? ""}
-            onChange={(e) => setLevel(e.target.value ? (Number(e.target.value) as IescoLevel) : null)}
-          >
-            <option value="">{t.home.levelNone}</option>
-            {IESCO_LEVELS.map((n) => (
-              <option key={n} value={n}>
-                {fill(t.home.levelOption, { n }, locale)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="grid gap-1 text-sm">
-          <span className="kicker">{t.common.search}</span>
-          <input
-            type="search"
-            className="field"
-            placeholder={t.common.searchPlaceholder}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </label>
-      </form>
-
-      {state.status === "error" && <p role="alert">{t.common.loadError}</p>}
-      {(state.status === "loading" || !result) && state.status !== "error" && (
-        <div className="space-y-3">
-          <p className="text-muted">{t.common.loading}</p>
-          <Skeleton lines={5} />
-        </div>
-      )}
-
-      {result && (
-        <>
-          <p aria-live="polite" className="headline text-xl stagger-in" key={`${result.localDate}${result.minuteOfDay}${level}`}>
-            {/* No grand total: IESCO rows are "if level N", not the published daily schedule. */}
-            {fill(t.home.summary, { time: clock(result.minuteOfDay), date: result.localDate }, locale)}
-          </p>
-          {result.notes.length > 0 && (
-            <ul className="space-y-1 text-sm text-muted">
-              {result.notes.map((n, i) => (
-                <li key={i}>{noteText(n, t, locale)}</li>
-              ))}
-            </ul>
-          )}
-          <Group title={t.home.groupDaily} rows={daily} locale={locale} t={t} />
-          {level !== null && (
-            <Group title={fill(t.home.groupScenario, { n: level }, locale)} rows={scenario} locale={locale} t={t} />
-          )}
-          <Group title={t.home.groupPlanned} rows={planned} folded locale={locale} t={t} />
-          <Group
-            title={t.home.groupMaintenance}
-            note={t.home.groupMaintenanceNote}
-            rows={maintenance}
-            status={maint.status}
-            folded
+        <form
+          className="grid gap-3 sm:grid-cols-3 items-end"
+          onSubmit={(e) => e.preventDefault()}
+        >
+          <WhenField
+            value={chosen ?? (now ? toInput(now) : "")}
+            following={!chosen}
+            onChange={setChosen}
             locale={locale}
             t={t}
           />
-          <p>
-            <Link prefetch={false} href={`/${locale}/shutdowns/`} transitionTypes={["nav-forward"]} className="link">
-              {t.home.allPlanned}
-            </Link>
-          </p>
-        </>
-      )}
+          <label className="grid gap-1 text-sm">
+            <span className="kicker">{t.home.level}</span>
+            <select
+              className="field"
+              value={level ?? ""}
+              onChange={(e) =>
+                setLevel(
+                  e.target.value
+                    ? (Number(e.target.value) as IescoLevel)
+                    : null,
+                )
+              }
+            >
+              <option value="">{t.home.levelNone}</option>
+              {IESCO_LEVELS.map((n) => (
+                <option key={n} value={n}>
+                  {fill(t.home.levelOption, { n }, locale)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="grid gap-1 text-sm">
+            <span className="kicker">{t.common.search}</span>
+            <input
+              type="search"
+              className="field"
+              placeholder={t.common.searchPlaceholder}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </label>
+        </form>
+
+        {state.status === "error" && <p role="alert">{t.common.loadError}</p>}
+        {(state.status === "loading" || !result) &&
+          state.status !== "error" && (
+            <div className="space-y-3">
+              <p className="text-muted">{t.common.loading}</p>
+              <Skeleton lines={5} />
+            </div>
+          )}
+
+        {result && (
+          <>
+            <p
+              aria-live="polite"
+              className="headline text-xl stagger-in"
+              key={`${result.localDate}${result.minuteOfDay}${level}`}
+            >
+              {/* No grand total: IESCO rows are "if level N", not the published daily schedule. */}
+              {fill(
+                t.home.summary,
+                { time: clock(result.minuteOfDay), date: result.localDate },
+                locale,
+              )}
+            </p>
+            {result.notes.length > 0 && (
+              <ul className="space-y-1 text-sm text-muted">
+                {result.notes.map((n, i) => (
+                  <li key={i}>{noteText(n, t, locale)}</li>
+                ))}
+              </ul>
+            )}
+            <Group
+              title={t.home.groupDaily}
+              rows={daily}
+              locale={locale}
+              t={t}
+            />
+            {level !== null && (
+              <Group
+                title={fill(t.home.groupScenario, { n: level }, locale)}
+                rows={scenario}
+                locale={locale}
+                t={t}
+              />
+            )}
+            <Group
+              title={t.home.groupPlanned}
+              rows={planned}
+              folded
+              locale={locale}
+              t={t}
+            />
+            <Group
+              title={t.home.groupMaintenance}
+              note={t.home.groupMaintenanceNote}
+              rows={maintenance}
+              status={maint.status}
+              folded
+              locale={locale}
+              t={t}
+            />
+            <p>
+              <Link
+                prefetch={false}
+                href={`/${locale}/shutdowns/`}
+                transitionTypes={["nav-forward"]}
+                className="link"
+              >
+                {t.home.allPlanned}
+              </Link>
+            </p>
+          </>
+        )}
       </section>
     </div>
   );
@@ -284,7 +399,11 @@ function Skeleton({ lines }: { lines: number }) {
   return (
     <div aria-hidden="true" className="space-y-2 max-w-xl">
       {Array.from({ length: lines }, (_, i) => (
-        <div key={i} className="skeleton h-4" style={{ width: `${90 - ((i * 23) % 40)}%` }} />
+        <div
+          key={i}
+          className="skeleton h-4"
+          style={{ width: `${90 - ((i * 23) % 40)}%` }}
+        />
       ))}
     </div>
   );
@@ -302,7 +421,14 @@ function Stat({ value, text }: { value: string; text: string }) {
 function noteText(n: DarkNote, t: Strings, locale: string): string {
   switch (n.kind) {
     case "not_yet_effective":
-      return fill(t.home.noteNotYet, { source: t.sources[n.source as "iesco" | "kelectric"] ?? n.source, date: n.effectiveFrom }, locale);
+      return fill(
+        t.home.noteNotYet,
+        {
+          source: t.sources[n.source as "iesco" | "kelectric"] ?? n.source,
+          date: n.effectiveFrom,
+        },
+        locale,
+      );
     case "iesco_level_not_chosen":
       return t.home.noteLevel;
     case "unmatched_shutdowns":
@@ -341,17 +467,26 @@ function WhenField({
   const date = value.slice(0, 10);
   const hour = Number(value.slice(11, 13)) || 0;
   const minute = Number(value.slice(14, 16)) || 0;
-  const set = (d: string, h: number, m: number) => d && onChange(`${d}T${pad(h)}:${pad(m)}`);
+  const set = (d: string, h: number, m: number) =>
+    d && onChange(`${d}T${pad(h)}:${pad(m)}`);
   const hourText = (h: number) =>
-    mode === "24" ? pad(h) : `${h % 12 || 12} ${h < 12 ? t.halves.am : t.halves.pm}`;
+    mode === "24"
+      ? pad(h)
+      : `${h % 12 || 12} ${h < 12 ? t.halves.am : t.halves.pm}`;
   return (
     <fieldset className="grid gap-1 text-sm min-w-0">
       <legend className="kicker mb-1">{t.home.time}</legend>
       <div className="flex flex-wrap gap-2" dir="ltr">
         <label className="field relative flex items-center gap-2 cursor-pointer focus-within:outline-2 focus-within:outline-accent tabular-nums">
           <span className="sr-only">{t.home.date}</span>
-          <span aria-hidden="true" dir={locale === "en" ? undefined : "rtl"}>{date ? dateLabel(date, locale) : "––––-––-––"}</span>
-          <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4 fill-none stroke-current text-muted">
+          <span aria-hidden="true" dir={locale === "en" ? undefined : "rtl"}>
+            {date ? dateLabel(date, locale) : "––––-––-––"}
+          </span>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            className="h-4 w-4 fill-none stroke-current text-muted"
+          >
             <rect x="2" y="3" width="12" height="11" rx="1.5" />
             <path d="M2 6.5h12M5 1.5v3M11 1.5v3" />
           </svg>
@@ -371,7 +506,11 @@ function WhenField({
         </label>
         <label>
           <span className="sr-only">{t.home.hour}</span>
-          <select className="field tabular-nums" value={hour} onChange={(e) => set(date, Number(e.target.value), minute)}>
+          <select
+            className="field tabular-nums"
+            value={hour}
+            onChange={(e) => set(date, Number(e.target.value), minute)}
+          >
             {Array.from({ length: 24 }, (_, h) => (
               <option key={h} value={h}>
                 {hourText(h)}
@@ -381,7 +520,11 @@ function WhenField({
         </label>
         <label>
           <span className="sr-only">{t.home.minute}</span>
-          <select className="field tabular-nums" value={minute} onChange={(e) => set(date, hour, Number(e.target.value))}>
+          <select
+            className="field tabular-nums"
+            value={minute}
+            onChange={(e) => set(date, hour, Number(e.target.value))}
+          >
             {Array.from({ length: 60 }, (_, m) => (
               <option key={m} value={m}>
                 {`:${pad(m)}`}
@@ -391,7 +534,11 @@ function WhenField({
         </label>
       </div>
       {!following && (
-        <button type="button" className="link text-start w-fit" onClick={() => onChange(null)}>
+        <button
+          type="button"
+          className="link text-start w-fit"
+          onClick={() => onChange(null)}
+        >
           {t.home.useNow}
         </button>
       )}
@@ -423,7 +570,11 @@ function Group({
   const heading = (
     <>
       {title}{" "}
-      {status === "ready" && <span className="font-mono text-base text-muted">({num(rows.length, locale)})</span>}
+      {status === "ready" && (
+        <span className="font-mono text-base text-muted">
+          ({num(rows.length, locale)})
+        </span>
+      )}
     </>
   );
   const content = (
@@ -453,14 +604,20 @@ function Group({
                 <tr key={`${r.feederId}-${r.windowLocal}-${i}`}>
                   <td>
                     {r.feederId && (r.matchState ?? "matched") === "matched" ? (
-                      <Link prefetch={false} href={feederHref(locale, r.feederId)} className="link">
+                      <Link
+                        prefetch={false}
+                        href={feederHref(locale, r.feederId)}
+                        className="link"
+                      >
                         <bdi>{r.feederName}</bdi>
                       </Link>
                     ) : (
                       <>
                         <bdi>{r.feederName}</bdi>
                         {r.matchState && (
-                          <span className="block text-xs text-muted">{t.matchState[r.matchState]}</span>
+                          <span className="block text-xs text-muted">
+                            {t.matchState[r.matchState]}
+                          </span>
                         )}
                       </>
                     )}
@@ -471,7 +628,8 @@ function Group({
                   <td className="tabular-nums whitespace-nowrap">
                     <WindowText value={r.windowLocal} />
                     <span className="block text-xs text-muted sm:hidden">
-                      {t.common.effectiveFrom} <DateText iso={r.effectiveFrom} locale={locale} />
+                      {t.common.effectiveFrom}{" "}
+                      <DateText iso={r.effectiveFrom} locale={locale} />
                     </span>
                   </td>
                   <td className="hidden sm:table-cell tabular-nums whitespace-nowrap">
@@ -485,7 +643,9 @@ function Group({
       )}
       {rows.length > PREVIEW_ROWS && (
         <button type="button" className="link" onClick={() => setAll(!all)}>
-          {all ? t.common.showFewer : fill(t.common.showAll, { n: rows.length }, locale)}
+          {all
+            ? t.common.showFewer
+            : fill(t.common.showAll, { n: rows.length }, locale)}
         </button>
       )}
     </>
