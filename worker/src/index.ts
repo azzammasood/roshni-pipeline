@@ -3,6 +3,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { type Context, type QuotaApi, handle, loadContext } from "./app";
 import { type Limits, Quota, type Store, type Ticket, visitorId } from "./quota";
+import { type Rejection, SearchWords, type WordsApi, siteFeederCheck } from "./searchwords";
 import { type SharedQuestion, Shared } from "./shared";
 import { type Event, Stats } from "./stats";
 
@@ -12,6 +13,8 @@ export interface Env {
   OPENROUTER_API_KEY?: string;
   VISITOR_SALT: string;
   CONTEXT_URL: string;
+  /** The site's root, for checking that a feeder has a page (search words). */
+  SITE_URL: string;
   ALLOWED_ORIGINS: string;
   VISITOR_PER_MINUTE: string;
   VISITOR_PER_DAY: string;
@@ -65,11 +68,13 @@ export class QuotaDO extends DurableObject<Env> implements QuotaApi {
   private q: Quota;
   private s: Stats;
   private sh: Shared;
+  private w: SearchWords;
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     const store = storeOf(ctx.storage);
     this.s = new Stats(store);
     this.sh = new Shared(store);
+    this.w = new SearchWords(store);
     this.q = new Quota(store, limits(env), this.s);
   }
   private async tidy() {
@@ -103,13 +108,27 @@ export class QuotaDO extends DurableObject<Env> implements QuotaApi {
   shared() {
     return this.sh.list(Date.now());
   }
+  async rejectWord(reason: Rejection) {
+    await this.tidy();
+    return this.w.reject(reason, Date.now());
+  }
+  async submitWord(visitor: string, feeder: string, word: string) {
+    await this.tidy();
+    return this.w.submit(visitor, feeder, word, Date.now());
+  }
+  searchWords() {
+    return this.w.list(Date.now());
+  }
   async alarm() {
     await this.q.sweep(Date.now());
     await this.s.sweep(Date.now());
     await this.sh.sweep(Date.now());
+    await this.w.sweep(Date.now());
     await this.ctx.storage.setAlarm(Date.now() + 3_600_000);
   }
 }
+
+let feederCheck: ((id: string) => Promise<boolean>) | undefined;
 
 function cors(origin: string | null, env: Env): Record<string, string> | null {
   const allowed = env.ALLOWED_ORIGINS.split(",").map((s) => s.trim()).filter(Boolean);
@@ -142,6 +161,8 @@ export default {
         adminToken: env.ASK_ADMIN_TOKEN,
         authorization: req.headers.get("Authorization"),
         verifyHuman: turnstile(env, ip),
+        words: stub as unknown as WordsApi,
+        feederExists: (feederCheck ??= siteFeederCheck(env.SITE_URL)),
       });
     } catch (e) {
       console.error("ask error", (e as Error).message);

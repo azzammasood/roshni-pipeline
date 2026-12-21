@@ -9,6 +9,7 @@ compatibility_date = "2026-11-01"
 
 [vars]
 CONTEXT_URL = "https://azzammasood.github.io/roshni-site/data/v1/ask/context.json"
+SITE_URL = "https://azzammasood.github.io/roshni-site"
 ALLOWED_ORIGINS = "https://azzammasood.github.io"
 # Caps. One question costs about 3,300 tokens (ask-eval: 81,248 tokens for 25 items). Groq's
 # free plan allows 200K tokens/day and 8K tokens/min per model, three models in the chain.

@@ -14,6 +14,7 @@
 //                     (lang "ur": written in Urdu, checked by checkProseUr)
 //   GET  /v1/quota                                    -> questions left today
 //   GET  /v1/stats                                    -> daily usage counts (no text, no ids)
+//   POST /v1/search-word, GET /v1/search-words        -> user-sent search words (searchwords.ts)
 //
 // The browser runs the SQL (DuckDB-WASM over the published Parquet) and its own SQL guard; this
 // Worker holds the key, the prompts (fetched from the site's ask/context.json, never taken from
@@ -22,6 +23,7 @@
 import { type Attempt, type ChainDeps, CONFIG, complete, guardScore, parseJson, tokens } from "./chain";
 import { checkProse, checkProseUr, pyColumns } from "./prose";
 import { type Admission, type Limits, MAX_REPLANS, type Msg, type Remaining, type Ticket } from "./quota";
+import { type WordsApi, submitSearchWord } from "./searchwords";
 import type { SharedQuestion } from "./shared";
 import { BUCKETS_S, type Day, type Event, FEEDBACK_REASONS, STATS_DAYS } from "./stats";
 
@@ -63,6 +65,10 @@ export type Deps = {
   authorization?: string | null;
   /** Cloudflare Turnstile check of a widget token; absent when Turnstile is off. */
   verifyHuman?: (token: string) => Promise<boolean>;
+  /** User-sent search words; the endpoints are absent without them. */
+  words?: WordsApi;
+  /** Whether a feeder id is on the site (search words). */
+  feederExists?: (id: string) => Promise<boolean>;
 };
 
 /** Constant-time comparison of two strings. */
@@ -169,9 +175,17 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
     };
     return json(200, { status: "ok", window_days: STATS_DAYS, buckets_s: BUCKETS_S, caps, days: s.days });
   }
+  if (req.method === "GET" && path === "/v1/search-words" && deps.words) {
+    const token = deps.adminToken ?? "";
+    if (!token || !same(deps.authorization ?? "", `Bearer ${token}`)) return json(404, { status: "not_found" });
+    return json(200, { status: "ok", ...(await deps.words.searchWords()) });
+  }
   if (req.method !== "POST") return json(404, { status: "not_found" });
   const body = await readBody(req);
   if (!body) return json(400, { status: "bad_request", reason: "Send a JSON object under 16 KB." });
+  if (path === "/v1/search-word" && deps.words && deps.feederExists) {
+    return submitSearchWord(body, { words: deps.words, visitor: deps.visitor, verifyHuman: deps.verifyHuman, feederExists: deps.feederExists });
+  }
   const ctx = await deps.context();
 
   if (path === "/v1/ask") {
