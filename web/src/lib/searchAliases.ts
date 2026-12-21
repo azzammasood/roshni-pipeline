@@ -6,5 +6,7 @@ export const SEARCH_ALIASES: Readonly<Record<string, readonly string[]>> = {
   "iesco:rawalpindi:090001": ["F.E.C.H.S", "FECHS", "FECS", "Korang"],
 };
 
-export const searchAliases = (feederId: string): string =>
-  (SEARCH_ALIASES[feederId] ?? []).join(" ");
+/** Search words for one feeder: the owner's above plus the words visitors sent that the daily
+ *  publish kept (export 1.16.0 `Feeder.search_aliases`, DECISIONS.md 2026-12-21). Search only. */
+export const searchAliases = (feederId: string, sent: readonly string[] = []): string =>
+  [...(SEARCH_ALIASES[feederId] ?? []), ...sent].join(" ");

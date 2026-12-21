@@ -12,6 +12,7 @@ import { dateLabel, hhmm, karachiStamp } from "@/lib/time";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { AskUsage } from "@/components/AskUsage";
+import { SearchWordsHealth } from "@/components/SearchWordsHealth";
 import { ASK_URL } from "@/lib/ask/api";
 import type { AskEval, EvalPoint, Healing as HealingDoc } from "@/types/v1";
 
@@ -261,6 +262,7 @@ export default async function Health({ params }: PageProps<"/[lang]/health">) {
 
       {heal && <Healing heal={heal} t={t} n={n} locale={locale} />}
       {(askEval || ASK_URL) && <AskSection ev={askEval} t={t} n={n} locale={locale} />}
+      <SearchWordsHealth sw={h.search_words ?? null} t={dict.searchWords} n={n} locale={locale} />
     </article>
   );
 }

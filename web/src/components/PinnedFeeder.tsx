@@ -402,7 +402,7 @@ export function FeederFinder({
                 f.ibc ?? "",
                 f.circle ?? "",
                 circleName(f.circle) ?? "",
-                searchAliases(f.feeder_id),
+                searchAliases(f.feeder_id, f.search_aliases),
               ].join(" "),
               term,
             ),

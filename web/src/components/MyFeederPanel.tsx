@@ -21,8 +21,9 @@ import { useExport } from "@/lib/useExport";
 import { ClockRange } from "@/components/Clock";
 import { FeederFinder, PinnedFeeder, type LeadStrings } from "@/components/PinnedFeeder";
 import { ScrollRegion } from "@/components/ScrollRegion";
+import { SearchWordPrompt } from "@/components/SearchWordPrompt";
 
-type Strings = LeadStrings & Pick<Dictionary, "myFeeder" | "maintenance">;
+type Strings = LeadStrings & Pick<Dictionary, "myFeeder" | "maintenance" | "searchWords">;
 const UPCOMING = 12;
 
 export function MyFeederPanel({ locale, t }: { locale: string; t: Strings }) {
@@ -200,6 +201,7 @@ export function MyFeederPanel({ locale, t }: { locale: string; t: Strings }) {
         t={t}
         pinned={!showShared}
       />
+      {!showShared && <SearchWordPrompt key={feeder.feeder_id} feederId={feeder.feeder_id} locale={locale} t={t.searchWords} />}
 
       <section className="rule pt-4 space-y-3">
         <h2 id="upcoming" className="headline text-3xl">
