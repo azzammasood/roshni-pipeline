@@ -1188,7 +1188,7 @@
     "karachi": "Karachi",
     "unknownArea": "Area not known",
     "healthTitle": "Outage reports from people",
-    "healthNote": "Live counts from the Worker for the last {d} days. Reports are what people said, not measurements.",
+    "healthNote": "Live counts from the Worker, one row per Pakistan day ({d} so far, at most 30). Reports are what people said, not measurements.",
     "healthLoading": "Loading report counts…",
     "healthOff": "Report counts could not be loaded.",
     "refusedTitle": "Refused reports, by reason",
