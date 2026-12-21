@@ -156,14 +156,23 @@ jobs:
           if git diff --quiet -- dbt/seeds config/parser_aliases.yml evals && [ -z "$(git ls-files --others --exclude-standard evals)" ]; then echo "no new review decisions"; exit 0; fi
           git add dbt/seeds/review_*.csv dbt/seeds/source_documents.csv config/parser_aliases.yml evals
           git commit -q -m "chore(review): automatic review decisions, effective dates, parser aliases and eval records [skip ci]"
+          pushed=false
           for attempt in 1 2 3; do
-            if git pull -q --rebase origin main && git push -q origin HEAD:main; then exit 0; fi
+            if git pull -q --rebase origin main && git push -q origin HEAD:main; then pushed=true; break; fi
             # A conflicting rebase (another run pushed the same seeds/evals) must not leave
             # conflict markers for the export step: go back to this run's own commit.
             git rebase --abort 2>/dev/null || true
             sleep 5
           done
-          echo "::warning::could not push review decisions; they will be re-made next run"
+          $pushed || echo "::warning::could not push review decisions; they will be re-made next run"
+          # The rebase brought in whatever merged to main during this run. The later steps
+          # (export, site, dbt docs) must run this run's own code against the warehouse it built
+          # (2026-12-21, run 50735908572: export ran code for tables this run never built). Put
+          # every tracked file back as checked out, apart from the decisions just committed;
+          # files main added since are removed. Nothing is committed after this step.
+          git restore --source="$GITHUB_SHA" --staged --worktree -- . \
+            ':(exclude)dbt/seeds' ':(exclude)config/parser_aliases.yml' ':(exclude)evals'
+          echo "later steps run the code of ${GITHUB_SHA::7}; main is at $(git rev-parse --short HEAD)"
       # Accepted drafts are cached by (model, prompt): unchanged facts cost nothing on later runs.
       - name: Restore narrator cache
         uses: actions/cache@v6
