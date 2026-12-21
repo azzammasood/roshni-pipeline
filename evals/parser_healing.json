@@ -20,12 +20,12 @@
     },
     {
       "model": "groq/qwen/qwen3.8-27b",
-      "cases": 22,
-      "recovered": 22,
+      "cases": 1,
+      "recovered": 1,
       "healed_but_different": 0,
       "failed": 0,
-      "tokens_total": 43571,
-      "latency_mean_s": 0.67
+      "tokens_total": 1862,
+      "latency_mean_s": 0.62
     }
   ],
   "run_on": "2026-12-21",
@@ -88,8 +88,8 @@
     {
       "date": "2026-12-21",
       "model": "groq/qwen/qwen3.8-27b",
-      "passed": 22,
-      "total": 22,
+      "passed": 1,
+      "total": 1,
       "score_pct": 100.0
     }
   ]
