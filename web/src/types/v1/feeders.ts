@@ -37,6 +37,10 @@ export interface Feeder {
   name: string;
   schedule_match_confidence: number | null;
   schedule_match_method: string | null;
+  /**
+   * Words visitors sent for this feeder, kept by fixed rules (1.16.0). For search only: never the feeder's name or area
+   */
+  search_aliases?: string[];
   source: "iesco" | "kelectric";
 }
 export interface LocalityMatch {

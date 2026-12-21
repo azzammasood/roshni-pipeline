@@ -23,4 +23,12 @@ describe("search aliases", () => {
       expect(matchesSearch(text, q)).toBe(true);
     expect(searchAliases("ke:none")).toBe("");
   });
+
+  it("adds the words visitors sent that the publish kept", async () => {
+    const { searchAliases } = await import("./searchAliases");
+    const text = `Gulshan ${searchAliases("ke:a", ["Old Town", "Bahria"])}`;
+    expect(matchesSearch(text, "old town")).toBe(true);
+    expect(matchesSearch(text, "bahria")).toBe(true);
+    expect(searchAliases("iesco:rawalpindi:090001", ["Kurri"])).toContain("Korang Kurri");
+  });
 });

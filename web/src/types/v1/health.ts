@@ -51,6 +51,10 @@ export interface Health {
    */
   publish_runs: PublishRun[];
   /**
+   * User-sent search words (1.16.0)
+   */
+  search_words?: SearchWords | null;
+  /**
    * One point per publish date, oldest first
    */
   sizes: SizePoint[];
@@ -286,6 +290,50 @@ export interface PublishRun {
    */
   trigger: string;
   url: string;
+}
+/**
+ * User-sent search words (since 1.16.0): what the Worker received in the last window_days
+ * days, and what the publish rules (roshni/searchwords.py) did with every word it keeps.
+ */
+export interface SearchWords {
+  /**
+   * Passed the Worker's checks and kept
+   */
+  accepted: number;
+  /**
+   * Search aliases made from them
+   */
+  aliases: number;
+  checked_at: string;
+  /**
+   * Kept words the publish rules dropped
+   */
+  dropped: WordReason[];
+  /**
+   * Same visitor, feeder and word again on one day
+   */
+  duplicate: number;
+  /**
+   * Feeders with at least one alias
+   */
+  feeders: number;
+  /**
+   * Words the Worker holds (up to a year)
+   */
+  kept: number;
+  /**
+   * Words sent to the Worker in the window
+   */
+  received: number;
+  /**
+   * Refused by the Worker, by reason
+   */
+  rejected: WordReason[];
+  window_days: number;
+}
+export interface WordReason {
+  reason: string;
+  words: number;
 }
 /**
  * Warehouse table sizes on one publish date.

@@ -1,0 +1,88 @@
+# Block list for user-sent search words (src/roshni/searchwords.py; DECISIONS.md 2026-12-21).
+# A sent word is dropped when the whole word, or any one of its words, is listed here. Compared
+# with case, periods and spaces ignored. The Worker already refuses digits and words that mark a
+# person or an address (worker/src/searchwords.ts); this list catches the rest automatically.
+# Owner or Claude may add entries; nobody reviews words one by one.
+words:
+  # Not a place or feeder name
+  - test
+  - testing
+  - hello
+  - hi
+  - asdf
+  - qwerty
+  - "none"
+  - nothing
+  - unknown
+  - dont know
+  - na
+  - nil
+  - "null"
+  - undefined
+  - feeder
+  - bill
+  - wapda
+  - iesco
+  - kelectric
+  - k electric
+  - load shedding
+  - loadshedding
+  - bijli
+  - light
+  - roshni
+  # Person or address markers (the Worker refuses these too)
+  - mr
+  - mrs
+  - house
+  - street
+  - plot
+  - flat
+  - phone
+  - mobile
+  - email
+  - account
+  - consumer
+  - reference
+  - meter
+  # Abuse (English, Roman Urdu, Urdu)
+  - fuck
+  - fucking
+  - shit
+  - bitch
+  - bastard
+  - asshole
+  - dick
+  - cunt
+  - whore
+  - slut
+  - rape
+  - kill
+  - porn
+  - sex
+  - nigger
+  - chutiya
+  - chutia
+  - harami
+  - haramzada
+  - haramzadi
+  - kutta
+  - kutti
+  - kamina
+  - kamine
+  - kanjar
+  - kanjri
+  - gandu
+  - bhenchod
+  - behenchod
+  - madarchod
+  - lanat
+  - ullu
+  - suar
+  - حرامی
+  - حرامزادہ
+  - کتا
+  - کتی
+  - کمینہ
+  - کنجر
+  - لعنت
+  - سور

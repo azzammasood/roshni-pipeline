@@ -126,6 +126,15 @@
           ],
           "title": "Schedule Match Method"
         },
+        "search_aliases": {
+          "default": [],
+          "description": "Words visitors sent for this feeder, kept by fixed rules (1.16.0). For search only: never the feeder's name or area",
+          "items": {
+            "type": "string"
+          },
+          "title": "Search Aliases",
+          "type": "array"
+        },
         "source": {
           "enum": [
             "iesco",

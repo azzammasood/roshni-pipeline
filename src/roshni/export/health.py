@@ -201,6 +201,19 @@ def ask_eval(path: Path = ASK_EVAL) -> m.AskEval | None:
     )
 
 
+def search_words(path: Path | None = None) -> m.SearchWords | None:
+    """Counts from this run's `roshni search-words`, or None when it did not run."""
+    from roshni import searchwords
+
+    data = searchwords.load(path or searchwords.STATUS)
+    if data is None:
+        return None
+    reasons = lambda d: [m.WordReason(reason=r, words=n) for r, n in d.items()]  # noqa: E731
+    keep = {k: v for k, v in data.items() if k in m.SearchWords.model_fields}
+    return m.SearchWords(**keep | {"rejected": reasons(data["rejected"]),
+                                   "dropped": reasons(data["dropped"])})  # fmt: skip
+
+
 def build_health(
     con: duckdb.DuckDBPyConnection,
     parsed: Path,
@@ -225,4 +238,5 @@ def build_health(
         fetch_days=fetch_days(store),
         healing=healing(),
         ask_eval=ask_eval(),
+        search_words=search_words(),
     )

@@ -153,6 +153,13 @@ export function DarkNowPanel({
         : new Map<string, string>(),
     [state],
   );
+  const sent = useMemo(
+    () =>
+      state.status === "ready"
+        ? new Map(state.data.feeders.data.map((f) => [f.feeder_id, f.search_aliases ?? []]))
+        : new Map<string, string[]>(),
+    [state],
+  );
   const q = searchText(query);
   const rows = (result?.rows ?? []).filter(
     (r) =>
@@ -164,7 +171,7 @@ export function DarkNowPanel({
           r.area ?? "",
           areaText(r, t),
           grids.get(r.feederId ?? "") ?? "",
-          searchAliases(r.feederId ?? ""),
+          searchAliases(r.feederId ?? "", sent.get(r.feederId ?? "")),
         ].join(" "),
         q,
       ),
