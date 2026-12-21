@@ -16,7 +16,7 @@ Long facts: `docs/data-audit.md` (oracles, file inventory). Decisions: `docs/DEC
 - IESCO XLSX = scenario playbook, never inequity analysis. IESCO feeder **code** (6-digit zero-padded) is the join key.
 - No gas-connection wealth proxy; no district-level income claims.
 - Do not label any feeder or file as "the author's own".
-- Only the sources in `docs/data-audit.md` are allowed. Adding a source (including boundaries) needs owner approval.
+- Only the sources in `docs/data-audit.md` are allowed. Adding a source (including boundaries) needs owner approval. User-sent search words are approved (owner, 2026-12-21; §13): kept by the fixed rules in `src/roshni/searchwords.py`, no manual review, search only.
 - Section-7 numbers are regression tests: if one changes, surface it; don't edit the test.
 
 ## Repo and git safety
@@ -47,6 +47,7 @@ uv run roshni export [--write-schemas]                     # static JSON -> data
 uv run roshni ask "question" [--json] [--model groq/<id>]  # Ask Roshni (GROQ_API_KEY; docs/ask-roshni.md)
 uv run roshni ask-eval [--model P/M] [--only ID] [--main] [--record]   # golden set; --record -> evals/ (weekly in publish)
 uv run roshni ask-prepared                     # prepared answers + today's digest -> export ask/
+uv run roshni search-words                     # Worker's user-sent words -> aliases (ASK_ADMIN_TOKEN)
 uv run --group mcp roshni mcp [--bundle DIR]   # MCP server over stdio (docs/mcp.md)
 uv run roshni probe-models [--model P/M]       # every chain model through 3 golden items (CI: probe-models.yml)
 uv run roshni heal --snapshots STORE [--apply]          # parser header drift -> gated aliases (docs/parser-healing.md)
@@ -153,4 +154,5 @@ data-sources/          hand-downloaded, git-ignored, not managed by code
 - Turnstile + model probe (2026-11-30, owner): Worker needs a Turnstile token before a question (TURNSTILE_SECRET secret, TURNSTILE_SITE_KEY variable; checked live in the owner's browser); `roshni probe-models` / probe-models.yml (Saturdays) checks every chain model; worker-deploy copies OPENROUTER_API_KEY.
 - K-Electric feeder list (2026-12-01, owner): switched to the 27 Nov 2026 republish (611 feeders, IBCs redrawn; data-audit.md §3); new IBCs mapped in review_ibc_subdivision.csv.
 - Site review round (2026-12-03, owner): shorter home (heatmap first, folded notes and lists, Month by month on /shutdowns/), one disclaimer, Karachi IBC page off the nav, Urdu dates (Western digits), digest for anyone, health chart tooltips, theme flash fix; dbt fully documented (sources, seeds, macros, tests, exposures; tests/test_dbt_docs.py).
+- Search words from users (2026-12-21, owner): My feeder asks what the bill or area calls the pinned feeder; Worker `POST /v1/search-word` (Turnstile, caps, no digits or personal markers); publish keeps words as search aliases by fixed rules (export 1.16.0, /health/ counts).
 - Backend complete. Frontend kickoff (2026-10-11): Next.js static export, English first with Urdu-ready i18n/RTL, no map in v1; hosted from the public repo roshni-site (2026-10-12).

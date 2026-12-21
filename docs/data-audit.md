@@ -161,3 +161,13 @@ Planned-shutdown windows: 1,006 matched to a feeder, 512 unmatched, 335 out of s
 Removed 2026-10-19 so the pipeline has no manual inputs (DECISIONS 2026-10-19); the seed never had a row. Kept for the record:
 
 `facebook.com/robots.txt`: `User-agent: * / Disallow: /`, and it states that automated collection is prohibited without written permission. So nothing is fetched. Notices are read by a person and recorded in `dbt/seeds/iesco_social_notices.csv` (link, date, kind, circle, areas, window, a summary in our words); `src/roshni/export/test_notices.py` enforces the rules. The seed starts empty.
+
+## 13. User-sent search words (owner approval 2026-12-21)
+
+**Approved by the owner in chat on 2026-12-21**, fully automatic: no owner or manual review.
+
+**What it is:** after pinning a feeder on My feeder, a visitor may answer one optional line, "What does your bill or your area call this feeder?", with one word or short phrase. The feeder comes from the pin. Nothing else is asked: no photo, no bill, no contact details. Words only help search find the feeder; they are never shown as a feeder's name or area and are never data about load shedding.
+
+**Collection** (Ask Roshni Worker, `worker/src/searchwords.ts`, `POST /v1/search-word`): Turnstile, a cap of 5 words per visitor and 200 for the site per Pakistan day, the feeder's page must exist on the site, and the word must be 2–40 characters of letters, spaces and periods. Digits are refused, so reference, phone and house numbers cannot be sent; words that mark a person or an address (Mr, Mrs, Muhammad, son of, house, street, phone, and their Urdu forms) are refused. Kept in the Worker's Durable Object as `{date, feeder, word}` for a year; nothing about the sender is stored (the daily cap counts the day's HMAC visitor id under a key deleted the next day). Daily counts (received, accepted, duplicate, refused by reason) are kept 30 days.
+
+**Use** (daily publish, `roshni search-words`, `src/roshni/searchwords.py`): reads the words with the admin token and keeps each as a search alias for its feeder (one sender is enough) unless it is on `config/search_words_blocklist.yml`, is another feeder's official name, was sent for more than 3 feeders, or is the feeder's own name; at most 10 per feeder, the most-sent first. Compared with case, periods and spaces ignored, as site search does. Export 1.16.0 `Feeder.search_aliases` (search only) and `health.search_words` (counts on /health/).

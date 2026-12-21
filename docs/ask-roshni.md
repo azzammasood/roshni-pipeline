@@ -250,6 +250,14 @@ narrations and template fallbacks, tokens, and planning and narration time as hi
 stored or returned. `/health/` fetches the counts in the browser, so they are current even
 though the page is built once a day; the deploy workflow's smoke test checks the route.
 
+### Search words (`POST /v1/search-word`, `GET /v1/search-words`)
+
+Not part of answering questions: the same Worker and Durable Object collect the names visitors
+send for their pinned feeder (data-audit.md §13, `worker/src/searchwords.ts`). Turnstile, 5 a
+visitor and 200 a site per day, the feeder's page must exist (a HEAD request to `SITE_URL`), and
+2–40 letters, spaces and periods with no person or address markers. Words are kept a year as
+date, feeder and word; daily counts 30 days. The publish job reads them with the admin token.
+
 ### Deploy
 
 The Worker runs at `https://roshni-ask.ahmaduzzammasood.workers.dev` on the owner's free

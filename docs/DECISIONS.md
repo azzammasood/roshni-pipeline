@@ -2,6 +2,13 @@
 
 Newest first. Format: date — decision — why.
 
+## 2026-12-21 (user-sent search words)
+
+- **New source: user-sent search words** (owner, approved in chat 2026-12-21; data-audit.md §13). After pinning a feeder, a visitor may send the name their bill or area uses for it. It must run with no owner or manual review, so every decision is a written rule with tests.
+- **Collected by the existing Worker** (`POST /v1/search-word`): Turnstile, 5 a visitor and 200 for the site a day, the feeder's page must exist, 2–40 letters, spaces and periods. No digits (reference, phone and house numbers) and no person or address markers. Stored in the Worker's Durable Object (free plan, already in use) as date, feeder and word only, for a year; no IP or visitor id. The publish job reads them with the existing `ASK_ADMIN_TOKEN` (`GET /v1/search-words`).
+- **Kept by fixed rules in publish** (`roshni search-words`): one sender is enough; dropped when on the block list, another feeder's official name, sent for more than 3 feeders, or the feeder's own name; at most 10 a feeder, most-sent first. Words compare with case, periods and spaces ignored. Nothing waits for a person; owner or Claude may edit the block list.
+- **Search only**, like the owner's hand-added aliases (2026-12-20): export 1.16.0 `Feeder.search_aliases` is merged into search on My feeder and Dark now and never shown as a name or area. `/health/` shows received, accepted, refused and dropped counts by reason.
+
 ## 2026-12-20 (search ignores periods; search aliases)
 
 - **Search ignores case, periods and extra spaces** (owner): "S.E.C.H.S" finds feeder 090001 SECHS (`web/src/lib/search.ts`; My feeder, Dark now, Shutdowns). PR #112.
