@@ -5,6 +5,7 @@ import path from "node:path";
 import { slugIndex } from "./slug";
 import type {
   AreasDocument,
+  CrowdDocument,
   DarkProfile,
   Feeder,
   PlannedShutdown,
@@ -31,6 +32,7 @@ type Documents = {
   news: NewsDocument;
   maintenance: MaintenanceDocument;
   health: HealthDocument;
+  crowd: CrowdDocument;
 };
 
 const DATA_DIR = path.join(process.cwd(), "public", "data", "v1");

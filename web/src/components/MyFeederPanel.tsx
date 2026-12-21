@@ -22,8 +22,10 @@ import { ClockRange } from "@/components/Clock";
 import { FeederFinder, PinnedFeeder, type LeadStrings } from "@/components/PinnedFeeder";
 import { ScrollRegion } from "@/components/ScrollRegion";
 import { SearchWordPrompt } from "@/components/SearchWordPrompt";
+import { ReportPanel } from "@/components/ReportPanel";
+import { plansFor } from "@/lib/crowd";
 
-type Strings = LeadStrings & Pick<Dictionary, "myFeeder" | "maintenance" | "searchWords">;
+type Strings = LeadStrings & Pick<Dictionary, "myFeeder" | "maintenance" | "searchWords" | "crowd">;
 const UPCOMING = 12;
 
 export function MyFeederPanel({ locale, t }: { locale: string; t: Strings }) {
@@ -202,6 +204,13 @@ export function MyFeederPanel({ locale, t }: { locale: string; t: Strings }) {
         pinned={!showShared}
       />
       {!showShared && <SearchWordPrompt key={feeder.feeder_id} feederId={feeder.feeder_id} locale={locale} t={t.searchWords} />}
+
+      <ReportPanel
+        feederId={feeder.feeder_id}
+        plans={plansFor(profile, [...shutdowns, ...(maintenance ?? [])], now ? now.getTime() - 86_400_000 : 0)}
+        locale={locale}
+        t={t.crowd}
+      />
 
       <section className="rule pt-4 space-y-3">
         <h2 id="upcoming" className="headline text-3xl">

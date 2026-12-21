@@ -42,5 +42,6 @@
   "unparseable line": "سطر پڑھی نہیں جا سکی",
   "bad number": "غلط عدد",
   "name fragment of a wrapped name": "دو سطروں میں بٹے نام کا ٹکڑا",
-  "unparseable line (wrapped name or split numbers)": "سطر پڑھی نہیں جا سکی (دو سطروں میں بٹا نام یا ٹوٹے اعداد)"
+  "unparseable line (wrapped name or split numbers)": "سطر پڑھی نہیں جا سکی (دو سطروں میں بٹا نام یا ٹوٹے اعداد)",
+  "Reports from people on this site: what they said, not measurements and not confirmed outages": "اس سائٹ پر لوگوں کی اطلاعات: جو انہوں نے بتایا، نہ پیمائش اور نہ تصدیق شدہ بندشیں"
 }
