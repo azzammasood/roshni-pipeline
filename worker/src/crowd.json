@@ -1,0 +1,31 @@
+{
+  "unscheduled_threshold": 3,
+  "unscheduled_window_min": 30,
+  "per_person_feeder_min": 15,
+  "site_per_minute": 120,
+  "big_outage": {
+    "window_min": 10,
+    "min_feeders": 10,
+    "min_cities": 2,
+    "min_feeders_per_city": 3,
+    "gap_min": 20,
+    "timeline_after_min": 180
+  },
+  "news": {
+    "hours_before": 6,
+    "hours_after": 24,
+    "words": [
+      "blackout",
+      "breakdown",
+      "grid failure",
+      "power failure",
+      "power outage",
+      "tripping",
+      "tripped",
+      "بریک ڈاؤن",
+      "بلیک آؤٹ"
+    ]
+  },
+  "keep_reports_days": 8,
+  "keep_daily_days": 400
+}
