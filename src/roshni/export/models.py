@@ -17,7 +17,8 @@ from pydantic import BaseModel, ConfigDict, Field
 # 1.14.0: RollingScore.by_question (interval over golden questions, paraphrases grouped)
 # 1.15.0: AskEvalModel.narration_ur_pass_pct (Urdu narration under check_prose_ur)
 # 1.16.0: Feeder.search_aliases and health.search_words (user-sent search words, searchwords.py)
-SCHEMA_VERSION = "1.16.0"
+# 1.17.0: crowd, outage reports from people (rules, feeder list for the Worker, daily counts)
+SCHEMA_VERSION = "1.17.0"
 LABEL = "Scheduled (published schedule data), not measured outages"
 NATIONAL_LABEL = (
     "Load-shedding hours as reported to NEPRA by each distribution company, not measured outages"
@@ -628,6 +629,74 @@ class NewsHeadline(Strict):
     places: list[NewsPlace] = Field(default=[], description="Places named in the title (1.13.0)")
 
 
+CROWD_LABEL = (
+    "Reports from people on this site: what they said, not measurements and not confirmed outages"
+)
+
+
+class CrowdBigOutage(Strict):
+    window_min: int
+    min_feeders: int
+    min_cities: int
+    min_feeders_per_city: int
+    gap_min: int
+    timeline_after_min: int
+
+
+class CrowdNews(Strict):
+    hours_before: int
+    hours_after: int
+    words: list[str]
+
+
+class CrowdRules(Strict):
+    """config/crowd.yml, the same rules the Worker applies (since 1.16.0)."""
+
+    unscheduled_threshold: int = Field(
+        description="Power off reports within the window, while the schedule shows power, "
+        "before the site says so"
+    )
+    unscheduled_window_min: int
+    per_person_feeder_min: int = Field(description="One report per person per feeder per window")
+    site_per_minute: int
+    big_outage: CrowdBigOutage
+    news: CrowdNews
+    keep_reports_days: int
+    keep_daily_days: int
+
+
+class CrowdFeeder(Strict):
+    feeder_id: str
+    city: str = Field(description="IESCO circle, or karachi for K-Electric")
+    area: str = Field(description="IESCO grid station or K-Electric IBC; 'unknown' when neither")
+
+
+class CrowdDay(Strict):
+    report_date: date = Field(description="Pakistan day")
+    feeders_reporting: int
+    feeders_not_listed: int
+    off_reports: int
+    back_reports: int
+    low_reports: int
+    rejected: int
+
+
+class CrowdRejected(Strict):
+    report_date: date
+    reason: str
+    rejected: int
+
+
+class Crowd(Strict):
+    """Outage reports from people (since 1.16.0). Live counts come from the Worker; this document
+    carries the rules, the feeder list the Worker checks reports against, and daily counts."""
+
+    rules: CrowdRules
+    feeders: list[CrowdFeeder]
+    daily: list[CrowdDay] = Field(description="Days with reports or refusals, oldest first")
+    rejected: list[CrowdRejected] = Field(description="Refused reports per day and reason")
+
+
 DOCUMENTS: dict[str, type] = {
     "meta": Envelope[Meta],
     "feeders": Envelope[list[Feeder]],
@@ -640,4 +709,5 @@ DOCUMENTS: dict[str, type] = {
     "maintenance": Envelope[list[MaintenanceWindow]],
     "maintenance_upcoming": Envelope[list[MaintenanceSlot]],
     "health": Envelope[Health],
+    "crowd": Envelope[Crowd],
 }

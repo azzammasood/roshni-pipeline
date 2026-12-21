@@ -1,0 +1,25 @@
+version: 2
+models:
+- name: mart_crowd_report_daily
+  description: >
+    Crowd outage reports per Pakistan day, all feeders together, with the reports refused that
+    day. What people pressed on the site; never a measured or confirmed outage. Exported as
+    crowd.json (daily) for /health/ and /reports/.
+  columns:
+  - name: report_date
+    description: Pakistan (Asia/Karachi) day.
+    data_tests:
+    - unique
+    - not_null
+  - name: feeders_reporting
+    description: Feeders with at least one report that day.
+  - name: feeders_not_listed
+    description: Of those, feeders no longer on the site's feeder list (kept, not dropped).
+  - name: off_reports
+    description: Power off reports.
+  - name: back_reports
+    description: Power back reports.
+  - name: low_reports
+    description: Low or unstable voltage reports.
+  - name: rejected
+    description: Reports the Worker refused that day (all reasons).

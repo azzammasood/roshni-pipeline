@@ -118,6 +118,21 @@ def parse(
     typer.echo(f"written to {out}")
 
 
+@app.command("crowd-pull")
+def crowd_pull(
+    out: Path = typer.Option(None, help="Output folder (default: data/parsed)."),
+    worker: str = typer.Option(None, help="Worker base URL (default: the live Worker)."),
+) -> None:
+    """Daily counts of crowd outage reports from the Worker -> parsed tables (counts only)."""
+    from roshni.crowd import pull
+    from roshni.paths import DATA_DIR
+
+    s = pull.pull(out or DATA_DIR / "parsed", worker or pull.WORKER)
+    if not s["answered"]:
+        typer.echo("the Worker did not answer: crowd report tables written empty")
+    typer.echo(f"crowd_report_daily rows={s['daily_rows']} rejected rows={s['rejected_rows']}")
+
+
 @app.command("effective-dates")
 def effective_dates(
     snapshots: Path = typer.Option(..., help="Snapshot store (data-snapshots checkout)."),

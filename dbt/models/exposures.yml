@@ -31,6 +31,8 @@ exposures:
       - ref('mart_nepra_load_shedding')
       - ref('mart_nepra_ke_order')
       - ref('mart_news_headline')
+      - ref('mart_crowd_report_daily')
+      - ref('stg_crowd_report_rejected')
       - ref('rpt_ke_anomalies')
       - ref('rpt_spearman')
     owner:
