@@ -20,15 +20,15 @@
     },
     {
       "model": "groq/qwen/qwen3.8-27b",
-      "cases": 27,
-      "recovered": 25,
-      "healed_but_different": 2,
+      "cases": 22,
+      "recovered": 22,
+      "healed_but_different": 0,
       "failed": 0,
-      "tokens_total": 54353,
-      "latency_mean_s": 1.11
+      "tokens_total": 43571,
+      "latency_mean_s": 0.67
     }
   ],
-  "run_on": "2026-12-14",
+  "run_on": "2026-12-21",
   "workbooks": 9,
   "scenarios": [
     "renamed",
@@ -84,6 +84,13 @@
       "passed": 25,
       "total": 27,
       "score_pct": 92.6
+    },
+    {
+      "date": "2026-12-21",
+      "model": "groq/qwen/qwen3.8-27b",
+      "passed": 22,
+      "total": 22,
+      "score_pct": 100.0
     }
   ]
 }
