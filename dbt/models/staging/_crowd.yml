@@ -1,0 +1,47 @@
+version: 2
+models:
+- name: stg_crowd_report_daily
+  description: Crowd outage reports per feeder and Pakistan day, typed (reports, not measurements).
+  columns:
+  - name: report_date
+    description: Pakistan (Asia/Karachi) day of the reports.
+    data_tests:
+    - not_null
+  - name: feeder_id
+    description: Site feeder id the reports were sent for.
+    data_tests:
+    - not_null
+  - name: off_reports
+    description: Power off reports that day.
+  - name: back_reports
+    description: Power back reports that day.
+  - name: low_reports
+    description: Low or unstable voltage reports that day.
+  - name: source_file
+    description: The Worker endpoint the counts came from.
+  - name: source_sha256
+    description: SHA-256 of the Worker's response body.
+  - name: fetched_at
+    description: When the publish run read the counts (UTC).
+- name: stg_crowd_report_rejected
+  description: Crowd outage reports the Worker refused, per Pakistan day and reason.
+  columns:
+  - name: report_date
+    description: Pakistan (Asia/Karachi) day of the refusals.
+    data_tests:
+    - not_null
+  - name: reason
+    description: Why the Worker refused the report.
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values: [bad_request, bad_kind, unknown_feeder, no_check, failed_check, too_soon, site_busy, unavailable]
+  - name: rejected
+    description: Reports refused for that reason that day.
+  - name: source_file
+    description: The Worker endpoint the counts came from.
+  - name: source_sha256
+    description: SHA-256 of the Worker's response body.
+  - name: fetched_at
+    description: When the publish run read the counts (UTC).

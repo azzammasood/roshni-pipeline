@@ -181,6 +181,34 @@ SUITES: dict[str, list[gxe.Expectation]] = {
             ],
         ),  # fmt: skip
     ],
+    # Crowd outage reports (roshni crowd-pull): counts of what people said, not measurements.
+    "crowd_report_daily": [
+        *PROVENANCE,
+        gxe.ExpectColumnValuesToNotBeNull(column="report_date"),
+        gxe.ExpectColumnValuesToMatchRegex(
+            column="feeder_id", regex=r"^(iesco:[a-z_]+:\d{6}|ke:[A-Za-z0-9_-]+)$"
+        ),
+        gxe.ExpectCompoundColumnsToBeUnique(column_list=["report_date", "feeder_id"]),
+        *_nonneg("off_reports", "back_reports", "low_reports"),
+    ],
+    "crowd_report_rejected": [
+        *PROVENANCE,
+        gxe.ExpectColumnValuesToBeInSet(
+            column="reason",
+            value_set=[
+                "bad_request",
+                "bad_kind",
+                "unknown_feeder",
+                "no_check",
+                "failed_check",
+                "too_soon",
+                "site_busy",
+                "unavailable",
+            ],
+        ),  # fmt: skip
+        gxe.ExpectCompoundColumnsToBeUnique(column_list=["report_date", "reason"]),
+        *_nonneg("rejected"),
+    ],
     "pbs_urban_population": [
         *PROVENANCE,
         gxe.ExpectColumnValuesToBeInSet(column="level", value_set=URBAN_LEVELS),

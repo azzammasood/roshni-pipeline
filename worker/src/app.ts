@@ -15,6 +15,7 @@
 //   GET  /v1/quota                                    -> questions left today
 //   GET  /v1/stats                                    -> daily usage counts (no text, no ids)
 //   POST /v1/search-word, GET /v1/search-words        -> user-sent search words (searchwords.ts)
+//   (crowd outage reports, /v1/report and /v1/reports/*, are handled first by reportsApi.ts)
 //
 // The browser runs the SQL (DuckDB-WASM over the published Parquet) and its own SQL guard; this
 // Worker holds the key, the prompts (fetched from the site's ask/context.json, never taken from
