@@ -13,6 +13,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { AskUsage } from "@/components/AskUsage";
 import { ASK_URL } from "@/lib/ask/api";
+import { CrowdHealth } from "@/components/CrowdHealth";
 import type { AskEval, EvalPoint, Healing as HealingDoc } from "@/types/v1";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/health">): Promise<Metadata> {
@@ -261,6 +262,14 @@ export default async function Health({ params }: PageProps<"/[lang]/health">) {
 
       {heal && <Healing heal={heal} t={t} n={n} locale={locale} />}
       {(askEval || ASK_URL) && <AskSection ev={askEval} t={t} n={n} locale={locale} />}
+      {ASK_URL && (
+        <section className="rule pt-4 space-y-3">
+          <h2 id="reports" className="headline text-3xl">
+            {dict.crowd.healthTitle}
+          </h2>
+          <CrowdHealth locale={locale} t={dict.crowd} />
+        </section>
+      )}
     </article>
   );
 }

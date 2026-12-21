@@ -18,6 +18,8 @@ import { ExportText } from "@/components/ExportText";
 import { ClockRange, Stamp } from "@/components/Clock";
 import { MatchInfo } from "@/components/MatchInfo";
 import { ReleaseLink } from "@/components/ReleaseLink";
+import { ReportPanel } from "@/components/ReportPanel";
+import { plansFor } from "@/lib/crowd";
 
 export const dynamicParams = false;
 
@@ -115,6 +117,14 @@ export default async function FeederPage({ params }: PageProps<"/[lang]/feeder/[
           <Stamp iso={profilesDoc.last_updated} locale={locale} />
         </p>
       </header>
+
+      <ReportPanel
+        feederId={feeder.feeder_id}
+        // Plans from a day before the build on: the page is rebuilt daily.
+        plans={plansFor(profile, [...shutdowns, ...maintenance], Date.parse(profilesDoc.generated_at) - 86_400_000)}
+        locale={locale}
+        t={dict.crowd}
+      />
 
       {!profile && <p className="headline text-2xl">{t.noSchedule}</p>}
 

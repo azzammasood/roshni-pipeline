@@ -21,8 +21,10 @@ import { useExport } from "@/lib/useExport";
 import { ClockRange } from "@/components/Clock";
 import { FeederFinder, PinnedFeeder, type LeadStrings } from "@/components/PinnedFeeder";
 import { ScrollRegion } from "@/components/ScrollRegion";
+import { ReportPanel } from "@/components/ReportPanel";
+import { plansFor } from "@/lib/crowd";
 
-type Strings = LeadStrings & Pick<Dictionary, "myFeeder" | "maintenance">;
+type Strings = LeadStrings & Pick<Dictionary, "myFeeder" | "maintenance" | "crowd">;
 const UPCOMING = 12;
 
 export function MyFeederPanel({ locale, t }: { locale: string; t: Strings }) {
@@ -199,6 +201,13 @@ export function MyFeederPanel({ locale, t }: { locale: string; t: Strings }) {
         locale={locale}
         t={t}
         pinned={!showShared}
+      />
+
+      <ReportPanel
+        feederId={feeder.feeder_id}
+        plans={plansFor(profile, [...shutdowns, ...(maintenance ?? [])], now ? now.getTime() - 86_400_000 : 0)}
+        locale={locale}
+        t={t.crowd}
       />
 
       <section className="rule pt-4 space-y-3">
