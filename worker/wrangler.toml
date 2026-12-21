@@ -11,6 +11,8 @@ compatibility_date = "2026-11-01"
 CONTEXT_URL = "https://azzammasood.github.io/roshni-site/data/v1/ask/context.json"
 SITE_URL = "https://azzammasood.github.io/roshni-site"
 ALLOWED_ORIGINS = "https://azzammasood.github.io"
+# Crowd outage reports (src/reports.ts): the feeder list (crowd.json) and headlines (news.json).
+DATA_URL = "https://azzammasood.github.io/roshni-site/data/v1"
 # Caps. One question costs about 3,300 tokens (ask-eval: 81,248 tokens for 25 items). Groq's
 # free plan allows 200K tokens/day and 8K tokens/min per model, three models in the chain.
 VISITOR_PER_MINUTE = "3"
@@ -26,6 +28,14 @@ class_name = "QuotaDO"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["QuotaDO"]
+
+[[durable_objects.bindings]]
+name = "REPORTS"
+class_name = "ReportsDO"
+
+[[migrations]]
+tag = "reports-v1"
+new_sqlite_classes = ["ReportsDO"]
 
 [observability]
 enabled = true

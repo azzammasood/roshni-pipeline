@@ -4,11 +4,17 @@ import { DurableObject } from "cloudflare:workers";
 import { type Context, type QuotaApi, handle, loadContext } from "./app";
 import { type Limits, Quota, type Store, type Ticket, visitorId } from "./quota";
 import { type Rejection, SearchWords, type WordsApi, siteFeederCheck } from "./searchwords";
+import { type Kind, type RejectReason, Reports } from "./reports";
+import { type ReportsApi, feederIndex, handleReports } from "./reportsApi";
 import { type SharedQuestion, Shared } from "./shared";
 import { type Event, Stats } from "./stats";
 
 export interface Env {
   QUOTA: DurableObjectNamespace<QuotaDO>;
+  /** Crowd outage reports (reports.ts): a second SQLite-backed Durable Object, free plan. */
+  REPORTS: DurableObjectNamespace<ReportsDO>;
+  /** The site's export folder: crowd.json (feeder list) and news.json (headlines). */
+  DATA_URL: string;
   GROQ_API_KEY?: string;
   OPENROUTER_API_KEY?: string;
   VISITOR_SALT: string;
@@ -130,6 +136,51 @@ export class QuotaDO extends DurableObject<Env> implements QuotaApi {
 
 let feederCheck: ((id: string) => Promise<boolean>) | undefined;
 
+/** One instance ("site") holds every crowd report, so the per-person limit and caps are exact. */
+export class ReportsDO extends DurableObject<Env> implements ReportsApi {
+  private r: Reports;
+  constructor(ctx: DurableObjectState, env: Env) {
+    super(ctx, env);
+    this.r = new Reports(storeOf(ctx.storage));
+  }
+  async submit(feeder: string, kind: Kind, personFeeder: string) {
+    if ((await this.ctx.storage.getAlarm()) === null) await this.ctx.storage.setAlarm(Date.now() + 3_600_000);
+    return this.r.submit(feeder, kind, personFeeder, Date.now());
+  }
+  reject(reason: RejectReason) {
+    return this.r.reject(reason, Date.now());
+  }
+  since(ms: number) {
+    return this.r.since(ms, Date.now());
+  }
+  live(feeder: string) {
+    return this.r.live(feeder, Date.now());
+  }
+  daily() {
+    return this.r.daily();
+  }
+  async alarm() {
+    await this.r.sweep(Date.now());
+    await this.ctx.storage.setAlarm(Date.now() + 3_600_000);
+  }
+}
+
+/** The site's JSON, cached in this isolate for ttl ms (the site changes daily, news every 3 h). */
+const cache = new Map<string, { at: number; value: unknown }>();
+async function siteJson(url: string, ttl: number): Promise<unknown> {
+  const hit = cache.get(url);
+  if (hit && Date.now() - hit.at < ttl) return hit.value;
+  try {
+    const r = await fetch(url, { cf: { cacheTtl: 300 } });
+    if (!r.ok) return hit?.value ?? null;
+    const value = await r.json();
+    cache.set(url, { at: Date.now(), value });
+    return value;
+  } catch {
+    return hit?.value ?? null;
+  }
+}
+
 function cors(origin: string | null, env: Env): Record<string, string> | null {
   const allowed = env.ALLOWED_ORIGINS.split(",").map((s) => s.trim()).filter(Boolean);
   if (!origin || !allowed.includes(origin)) return null;
@@ -151,11 +202,21 @@ export default {
     try {
       const stub = env.QUOTA.get(env.QUOTA.idFromName("site"));
       const ip = req.headers.get("CF-Connecting-IP") ?? "unknown";
-      res = await handle(req, {
+      const visitor = await visitorId(ip, env.VISITOR_SALT, Date.now());
+      const data = env.DATA_URL.replace(/\/+$/, "");
+      const reported = await handleReports(req, {
+        reports: env.REPORTS.get(env.REPORTS.idFromName("site")) as unknown as ReportsApi,
+        feeders: async () => feederIndex(await siteJson(`${data}/crowd.json`, 3_600_000)),
+        news: async () => ((await siteJson(`${data}/news.json`, 900_000)) as { data?: [] } | null)?.data ?? [],
+        visitor,
+        now: () => Date.now(),
+        verifyHuman: turnstile(env, ip),
+      });
+      res = reported ?? await handle(req, {
         quota: stub as unknown as QuotaApi,
         chain: { keys: { GROQ_API_KEY: env.GROQ_API_KEY, OPENROUTER_API_KEY: env.OPENROUTER_API_KEY } },
         context: (): Promise<Context> => loadContext(env.CONTEXT_URL),
-        visitor: await visitorId(ip, env.VISITOR_SALT, Date.now()),
+        visitor,
         newId: () => crypto.randomUUID(),
         now: () => Date.now(),
         adminToken: env.ASK_ADMIN_TOKEN,
