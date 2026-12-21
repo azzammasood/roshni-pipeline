@@ -2,6 +2,10 @@
 
 Newest first. Format: date — decision — why.
 
+## 2026-12-21 (publish runs its own code after pushing decisions)
+
+- **A publish run exports with the code it checked out.** The commit step rebases this run's seed, alias and eval decisions onto main before pushing, which also brought in anything merged during the run. On 2026-12-21 (run 50735908572) PR #116 merged mid-run and export ran its new code against a warehouse built without its models (`mart_crowd_report_daily` missing). After pushing, the step now restores every tracked file to `$GITHUB_SHA` except `dbt/seeds`, `config/parser_aliases.yml` and `evals`; the merged code runs in the next publish.
+
 ## 2026-12-21 (user-sent search words)
 
 - **New source: user-sent search words** (owner, approved in chat 2026-12-21; data-audit.md §13). After pinning a feeder, a visitor may send the name their bill or area uses for it. It must run with no owner or manual review, so every decision is a written rule with tests.
