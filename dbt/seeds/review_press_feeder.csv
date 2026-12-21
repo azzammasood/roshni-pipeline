@@ -327,6 +327,7 @@ Attock:N block,N block,Attock,iesco:attock:112009,A BLOCK,2,85.7,fuzzy,suggested
 Attock:N block,N block,Attock,iesco:attock:112019,G BLOCK,3,85.7,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Attock:NARTOPA,NARTOPA,Attock,iesco:attock:012002,NARTOPA,1,100.0,exact,auto_exact,,
 Attock:NASTP,NASTP,Attock,,,0,0,,no_candidate,,
+Attock:NESCOM,NESCOM,Attock,,,0,0,,no_candidate,,
 Attock:Naka Kalan,Naka Kalan,Attock,iesco:attock:043206,NAKA KALAN,1,100.0,exact,auto_exact,,
 Attock:Narra,Narra,Attock,iesco:attock:029404,NARRA,1,100.0,exact,auto_exact,,
 Attock:Nartopa,Nartopa,Attock,iesco:attock:012002,NARTOPA,1,100.0,exact,auto_exact,,
@@ -416,6 +417,7 @@ Attock:Sirka (D/C),Sirka (D/C),Attock,iesco:attock:089902,SIRKA,1,100.0,exact,au
 Attock:Sirka (D/C),Sirka (D/C),Attock,iesco:attock:012024,SHINKA,2,72.7,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Attock:Small Industrial Estate,Small Industrial Estate,Attock,,,0,0,,no_candidate,,
 Attock:Soni,Soni,Attock,iesco:attock:043207,SONY,1,75.0,fuzzy,suggested,accepted,llm-review 2026-11-26 google/gemma-4-26b-a4b-it:free: Spelling variant
+Attock:TANAZA DAM,TANAZA DAM,Attock,,,0,0,,no_candidate,,
 Attock:Taxila,Taxila,Attock,iesco:attock:021212,TAXILA,1,100.0,exact,auto_exact,,
 Attock:Teen Meela,Teen Meela,Attock,iesco:attock:075113,TEEN MILA,1,84.2,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Attock:Teen Mela,Teen Mela,Attock,iesco:attock:075113,TEEN MILA,1,88.9,fuzzy,suggested,accepted,claude-review 2026-10-10: same consonant skeleton: spelling variant
@@ -2158,6 +2160,7 @@ Islamabad:Tumair,Tumair,Islamabad,iesco:islamabad:014715,TUMIAR,1,83.3,fuzzy,sug
 Islamabad:UC ROAD,UC ROAD,Islamabad,iesco:islamabad:110908,UC ROAD,1,100.0,exact,auto_exact,,
 Islamabad:UC Road,UC Road,Islamabad,iesco:islamabad:110908,UC ROAD,1,100.0,exact,auto_exact,,
 Islamabad:UC-2,UC-2,Islamabad,,,0,0,,no_candidate,,claude-review 2026-10-10: no candidate; left unmatched
+Islamabad:UFONE,UFONE,Islamabad,iesco:islamabad:072733,U FONE,1,90.9,fuzzy,suggested,,
 Islamabad:USA-A,USA-A,Islamabad,,,0,0,,no_candidate,,
 Islamabad:USA-B,USA-B,Islamabad,,,0,0,,no_candidate,,
 Islamabad:USA-C,USA-C,Islamabad,,,0,0,,no_candidate,,
@@ -2408,6 +2411,7 @@ Jhelum:Thakra,Thakra,Jhelum,iesco:jhelum:047003,SHAKRILA,2,71.4,fuzzy,suggested,
 Jhelum:Ward No 08,Ward No 08,Jhelum,iesco:jhelum:004911,WARD-NO-8,1,92.3,fuzzy,suggested,accepted,claude-review 2026-10-10: same ward number
 Jhelum:Ward No-8,Ward No-8,Jhelum,iesco:jhelum:004911,WARD-NO-8,1,100.0,exact,auto_exact,,
 Jhelum:Ward No. 8,Ward No. 8,Jhelum,iesco:jhelum:004911,WARD-NO-8,1,100.0,exact,auto_exact,,
+Jhelum:Ward no 8,Ward no 8,Jhelum,iesco:jhelum:004911,WARD-NO-8,1,100.0,exact,auto_exact,,
 Jhelum:Zubair Shaheed,Zubair Shaheed,Jhelum,iesco:jhelum:007717,ZUBAIR SHAHEED,1,100.0,exact,auto_exact,,
 Jhelum:Zubair Shaheed,Zubair Shaheed,Jhelum,iesco:jhelum:098101,BABA SHAHEED,2,76.9,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Jhelum:Zubair Shaheed,Zubair Shaheed,Jhelum,iesco:jhelum:007719,AKRAM SHAHEED,3,74.1,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match

@@ -2,16 +2,16 @@
   "models": [
     {
       "model": "groq/qwen/qwen3.8-27b",
-      "items": 2,
+      "items": 3,
       "overall_pct": 100.0,
-      "answer_accuracy_pct": null,
+      "answer_accuracy_pct": 100.0,
       "refusal_accuracy_pct": null,
       "guard_accuracy_pct": 100.0,
-      "narration_pass_pct": null,
-      "narration_ur_pass_pct": null,
-      "tokens_total": 0,
-      "latency_mean_s": 0.04,
-      "latency_p95_s": 0.04
+      "narration_pass_pct": 0.0,
+      "narration_ur_pass_pct": 0.0,
+      "tokens_total": 3442,
+      "latency_mean_s": 0.43,
+      "latency_p95_s": 0.81
     },
     {
       "model": "groq/openai/gpt-oss-20b",
@@ -274,8 +274,8 @@
     {
       "date": "2026-12-21",
       "model": "groq/qwen/qwen3.8-27b",
-      "passed": 2,
-      "total": 2,
+      "passed": 3,
+      "total": 3,
       "score_pct": 100.0
     }
   ],
