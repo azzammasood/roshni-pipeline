@@ -1,0 +1,52 @@
+# Crowd outage reports (owner, 2026-12-21; docs/data-audit.md §13, docs/crowd-reports.md).
+# People press Power off / Power back / Low or unstable voltage on a feeder page. Reports are
+# what people said, never a measurement and never a confirmation. Code rules only, no model.
+#
+# The Worker bundles a copy of these rules (worker/src/crowd.json; a test keeps the two equal),
+# and the export carries them in crowd.json so the site can say what they are.
+
+# "Unscheduled outage reported": at least this many Power off reports on one feeder within the
+# window, while the published schedule shows that feeder with power. Owner: start at 3.
+unscheduled_threshold: 3
+unscheduled_window_min: 30
+
+# One report per person per feeder in this many minutes. A person is a salted one-way hash of the
+# IP address and the Pakistan day; only hash(person, feeder) is kept, and only for these minutes.
+per_person_feeder_min: 15
+
+# Safety cap on all reports together, so a flood cannot fill the store.
+site_per_minute: 120
+
+# Possible large-scale outage: within window_min minutes, at least min_feeders different feeders
+# report Power off, in at least min_cities cities with at least min_feeders_per_city each.
+# Reports more than gap_min minutes apart start a new event. A city is the IESCO circle, or
+# Karachi for K-Electric; an area is the IESCO grid station or the K-Electric IBC.
+big_outage:
+  window_min: 10
+  min_feeders: 10
+  min_cities: 2
+  min_feeders_per_city: 3
+  gap_min: 20
+  # The timeline runs from the event's first report to this many minutes after its last one.
+  timeline_after_min: 180
+
+# Second signal for a flagged event: collected headlines (news.json) that contain one of these
+# words, published from hours_before before the event's first report to hours_after after it.
+news:
+  hours_before: 6
+  hours_after: 24
+  words:
+    - blackout
+    - breakdown
+    - grid failure
+    - power failure
+    - power outage
+    - tripping
+    - tripped
+    - بریک ڈاؤن
+    - بلیک آؤٹ
+
+# Raw reports (feeder, kind, minute) are kept this many days for the live view and timelines;
+# daily counts are kept longer and reach the warehouse through the daily publish run.
+keep_reports_days: 8
+keep_daily_days: 400

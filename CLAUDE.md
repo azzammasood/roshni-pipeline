@@ -9,6 +9,7 @@ Long facts: `docs/data-audit.md` (oracles, file inventory). Decisions: `docs/DEC
 - **Never fetch `lesco.gov.pk` or `pitc.com.pk`** (robots disallow). Check `robots.txt` for every host.
 - Polite client: UA `roshni-pipeline/0.1 (+https://github.com/azzammasood/roshni-pipeline)`, ≤1 req/s, daily (news feeds every 3 h, `news.yml`, owner 2026-10-14), `If-Modified-Since`/`ETag`.
 - **Schedules are not measurements.** Never call a scheduled outage an actual outage.
+- **Crowd reports are not confirmations** (owner, 2026-12-21; `docs/crowd-reports.md`): count what people said, always with n; never say an outage happened or why. Store only feeder, kind, minute.
 - Fairness stats are descriptive: no causal language, always show n. K-Electric shares are **among listed feeders only**.
 - Never invent data. Unparseable rows → quarantine with a reason. Known anomalies are flagged, never silently fixed.
 - Display Asia/Karachi (UTC+5, no DST); store UTC.
@@ -38,6 +39,7 @@ uv run roshni snapshot [--store DIR] [--only SOURCE]   # polite fetch; default s
 uv run roshni parse [--snapshots data/snapshots-branch] [--census-from census]  # -> data/parsed/*.parquet + quarantine/
 uv run roshni effective-dates --snapshots STORE   # seed rows for new schedule versions (automatic)
 uv run roshni census-freeze                             # parsed census -> census/ (committed; after census-parser changes only)
+uv run roshni crowd-pull                                 # crowd report daily counts from the Worker -> data/parsed
 uv run roshni validate                                   # Great Expectations on data/parsed
 uv run roshni build [--command build|parse|test] [--select X]  # dbt -> data/roshni.duckdb
 uv run roshni resolve                                           # candidates -> dbt/seeds/review_*.csv (keeps decisions)
@@ -153,4 +155,5 @@ data-sources/          hand-downloaded, git-ignored, not managed by code
 - Turnstile + model probe (2026-11-30, owner): Worker needs a Turnstile token before a question (TURNSTILE_SECRET secret, TURNSTILE_SITE_KEY variable; checked live in the owner's browser); `roshni probe-models` / probe-models.yml (Saturdays) checks every chain model; worker-deploy copies OPENROUTER_API_KEY.
 - K-Electric feeder list (2026-12-01, owner): switched to the 27 Nov 2026 republish (611 feeders, IBCs redrawn; data-audit.md §3); new IBCs mapped in review_ibc_subdivision.csv.
 - Site review round (2026-12-03, owner): shorter home (heatmap first, folded notes and lists, Month by month on /shutdowns/), one disclaimer, Karachi IBC page off the nav, Urdu dates (Western digits), digest for anyone, health chart tooltips, theme flash fix; dbt fully documented (sources, seeds, macros, tests, exposures; tests/test_dbt_docs.py).
+- Crowd outage reports (2026-12-21, owner): Power off / Power back / Low voltage buttons on feeder pages and My feeder via the Worker (`ReportsDO`, Turnstile, 1 per person per feeder per 15 min); "unscheduled outage reported" at 3 off reports in 30 min while no plan shows the feeder dark; possible large-scale outage flag + news signal + timeline on /reports/; /health/ counts and refusals; export 1.16.0 `crowd`.
 - Backend complete. Frontend kickoff (2026-10-11): Next.js static export, English first with Urdu-ready i18n/RTL, no map in v1; hosted from the public repo roshni-site (2026-10-12).
