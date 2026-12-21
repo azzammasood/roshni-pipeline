@@ -78,7 +78,11 @@ def match_review(method: str | None, note: str | None, status: str) -> m.MatchRe
     return m.MatchReview(method=method, reviewed_by="owner", reviewed_on=None, reason=note or None)
 
 
-def _feeders(con) -> list[m.Feeder]:
+def _feeders(con, aliases: dict[str, list[str]] | None = None) -> list[m.Feeder]:
+    if aliases is None:
+        from roshni import searchwords
+
+        aliases = (searchwords.load() or {}).get("by_feeder") or {}
     loc = defaultdict(list)
     for r in _rows(con, "select feeder_id, area_id, area_name, match_status, match_confidence, "
                         "method, match_note from feeder_locality_match "
@@ -95,6 +99,7 @@ def _feeders(con) -> list[m.Feeder]:
             schedule_match_method=r["schedule_match_method"],
             schedule_match_confidence=r["schedule_match_confidence"],
             localities=loc.get(r["feeder_id"], []),
+            search_aliases=aliases.get(r["feeder_id"], []),
         ))  # fmt: skip
     return out
 

@@ -16,7 +16,8 @@ from pydantic import BaseModel, ConfigDict, Field
 # 1.13.0: NewsHeadline.places (names found in the headline, resolve/news_places.py)
 # 1.14.0: RollingScore.by_question (interval over golden questions, paraphrases grouped)
 # 1.15.0: AskEvalModel.narration_ur_pass_pct (Urdu narration under check_prose_ur)
-SCHEMA_VERSION = "1.15.0"
+# 1.16.0: Feeder.search_aliases and health.search_words (user-sent search words, searchwords.py)
+SCHEMA_VERSION = "1.16.0"
 LABEL = "Scheduled (published schedule data), not measured outages"
 NATIONAL_LABEL = (
     "Load-shedding hours as reported to NEPRA by each distribution company, not measured outages"
@@ -95,6 +96,11 @@ class Feeder(Strict):
     schedule_match_method: str | None
     schedule_match_confidence: float | None
     localities: list[LocalityMatch]
+    search_aliases: list[str] = Field(
+        default=[],
+        description="Words visitors sent for this feeder, kept by fixed rules (1.16.0). For "
+        "search only: never the feeder's name or area",
+    )
 
 
 class Window(Strict):
@@ -537,6 +543,27 @@ class Healing(Strict):
     eval: HealEval | None
 
 
+class WordReason(Strict):
+    reason: str
+    words: int
+
+
+class SearchWords(Strict):
+    """User-sent search words (since 1.16.0): what the Worker received in the last window_days
+    days, and what the publish rules (roshni/searchwords.py) did with every word it keeps."""
+
+    checked_at: datetime
+    window_days: int
+    received: int = Field(description="Words sent to the Worker in the window")
+    accepted: int = Field(description="Passed the Worker's checks and kept")
+    duplicate: int = Field(description="Same visitor, feeder and word again on one day")
+    rejected: list[WordReason] = Field(description="Refused by the Worker, by reason")
+    kept: int = Field(description="Words the Worker holds (up to a year)")
+    aliases: int = Field(description="Search aliases made from them")
+    feeders: int = Field(description="Feeders with at least one alias")
+    dropped: list[WordReason] = Field(description="Kept words the publish rules dropped")
+
+
 class Health(Strict):
     """What the pipeline did (since 1.9.0): publish runs, fetch activity, table sizes, dbt
     results and quarantine counts. About the pipeline, not about load shedding."""
@@ -550,6 +577,9 @@ class Health(Strict):
     healing: Healing | None = Field(default=None, description="Self-healing parsers (1.10.0)")
     ask_eval: AskEval | None = Field(
         default=None, description="Ask Roshni golden-set eval record (1.11.0)"
+    )
+    search_words: SearchWords | None = Field(
+        default=None, description="User-sent search words (1.16.0)"
     )
 
 

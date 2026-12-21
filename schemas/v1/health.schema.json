@@ -557,6 +557,18 @@
           "title": "Publish Runs",
           "type": "array"
         },
+        "search_words": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SearchWords"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "User-sent search words (1.16.0)"
+        },
         "sizes": {
           "description": "One point per publish date, oldest first",
           "items": {
@@ -786,6 +798,81 @@
       "title": "RollingScore",
       "type": "object"
     },
+    "SearchWords": {
+      "additionalProperties": false,
+      "description": "User-sent search words (since 1.16.0): what the Worker received in the last window_days\ndays, and what the publish rules (roshni/searchwords.py) did with every word it keeps.",
+      "properties": {
+        "accepted": {
+          "description": "Passed the Worker's checks and kept",
+          "title": "Accepted",
+          "type": "integer"
+        },
+        "aliases": {
+          "description": "Search aliases made from them",
+          "title": "Aliases",
+          "type": "integer"
+        },
+        "checked_at": {
+          "format": "date-time",
+          "title": "Checked At",
+          "type": "string"
+        },
+        "dropped": {
+          "description": "Kept words the publish rules dropped",
+          "items": {
+            "$ref": "#/$defs/WordReason"
+          },
+          "title": "Dropped",
+          "type": "array"
+        },
+        "duplicate": {
+          "description": "Same visitor, feeder and word again on one day",
+          "title": "Duplicate",
+          "type": "integer"
+        },
+        "feeders": {
+          "description": "Feeders with at least one alias",
+          "title": "Feeders",
+          "type": "integer"
+        },
+        "kept": {
+          "description": "Words the Worker holds (up to a year)",
+          "title": "Kept",
+          "type": "integer"
+        },
+        "received": {
+          "description": "Words sent to the Worker in the window",
+          "title": "Received",
+          "type": "integer"
+        },
+        "rejected": {
+          "description": "Refused by the Worker, by reason",
+          "items": {
+            "$ref": "#/$defs/WordReason"
+          },
+          "title": "Rejected",
+          "type": "array"
+        },
+        "window_days": {
+          "title": "Window Days",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "checked_at",
+        "window_days",
+        "received",
+        "accepted",
+        "duplicate",
+        "rejected",
+        "kept",
+        "aliases",
+        "feeders",
+        "dropped"
+      ],
+      "title": "SearchWords",
+      "type": "object"
+    },
     "SizePoint": {
       "additionalProperties": false,
       "description": "Warehouse table sizes on one publish date.",
@@ -842,6 +929,25 @@
         "top_reasons"
       ],
       "title": "TableQuality",
+      "type": "object"
+    },
+    "WordReason": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "words": {
+          "title": "Words",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "reason",
+        "words"
+      ],
+      "title": "WordReason",
       "type": "object"
     }
   },

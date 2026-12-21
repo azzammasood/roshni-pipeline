@@ -637,6 +637,35 @@ def ask_shared() -> None:
     typer.echo(f"candidates: {added} added, {dropped} dropped (personal details)")
 
 
+@app.command("search-words")
+def search_words(
+    db: Path = typer.Option(None, help="Warehouse DuckDB (default: data/roshni.duckdb)."),
+) -> None:
+    """Visitors' search words (Worker GET /v1/search-words) -> aliases by fixed rules."""
+    import os
+    from datetime import UTC, datetime
+
+    import duckdb
+
+    from roshni import searchwords as sw
+    from roshni.paths import DATA_DIR
+
+    token = os.environ.get("ASK_ADMIN_TOKEN", "")
+    if not token:
+        typer.echo("no ASK_ADMIN_TOKEN: search words are off, nothing to read")
+        return
+    con = duckdb.connect(str(db or DATA_DIR / "roshni.duckdb"), read_only=True)
+    try:
+        feeders = dict(con.sql("select feeder_id, feeder_name from dim_feeder").fetchall())
+    finally:
+        con.close()
+    data = sw.status(sw.fetch(token), feeders, sw.blocklist(), datetime.now(UTC))
+    sw.write(data)
+    typer.echo(f"search words: {data['received']} received in {data['window_days']} days, "
+               f"{data['kept']} kept, {data['aliases']} aliases on {data['feeders']} feeders, "
+               f"dropped {data['dropped'] or 'none'}")  # fmt: skip
+
+
 @app.command("mcp")
 def mcp(
     bundle: Path = typer.Option(None, help="Local export ask/ folder (default: the live site's)."),
