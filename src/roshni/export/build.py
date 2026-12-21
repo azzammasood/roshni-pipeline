@@ -301,6 +301,26 @@ def _national(con) -> m.National:
     )  # fmt: skip
 
 
+def _crowd(con) -> m.Crowd:
+    from roshni.crowd.pull import rules
+
+    feeders = _rows(
+        con,
+        "select feeder_id, case when source = 'kelectric' then 'karachi' else circle end as city, "
+        "coalesce(case when source = 'kelectric' then ibc end, grid_name, 'unknown') as area "
+        "from dim_feeder order by feeder_id",
+    )
+    return m.Crowd(
+        rules=m.CrowdRules(**rules()),
+        feeders=[m.CrowdFeeder(**f) for f in feeders],
+        daily=[m.CrowdDay(**r) for r in _rows(
+            con, "select * from mart_crowd_report_daily order by report_date")],
+        rejected=[m.CrowdRejected(**r) for r in _rows(
+            con, "select report_date, reason, rejected from stg_crowd_report_rejected "
+                 "order by report_date, reason")],
+    )  # fmt: skip
+
+
 def _meta(con, docs: list[str]) -> m.Meta:
     srcs = _rows(
         con,
@@ -379,6 +399,7 @@ def build_export(
             for r in _rows(con, "select * from mart_news_headline order by recency")
         ],
     }
+    docs["crowd"] = _crowd(con)
     # Without inputs from the CLI: local tables only (no store, run history or live sizes).
     docs["health"] = health or build_health(
         con, DATA_DIR / "parsed", REPO_ROOT / "dbt" / "target" / "run_results.json"
@@ -391,7 +412,7 @@ def build_export(
             schema_id=f"roshni/{name}/v1", schema_version=m.SCHEMA_VERSION, generated_at=now,
             last_updated=last,
             label={"national": m.NATIONAL_LABEL, "news": m.NEWS_LABEL,
-                   "health": m.HEALTH_LABEL}.get(name, m.LABEL),
+                   "health": m.HEALTH_LABEL, "crowd": m.CROWD_LABEL}.get(name, m.LABEL),
             data=data,
         )  # fmt: skip
         (out / f"{name}.json").write_text(env.model_dump_json(), encoding="utf-8")
