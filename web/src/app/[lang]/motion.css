@@ -2166,8 +2166,10 @@ html[dir="rtl"] .ai-node:hover .ai-card {
   border: 1px solid var(--line);
   font-size: 0.95rem;
 }
+/* Past windows read as muted text (not opacity, which fails WCAG contrast on the lead). */
 .window-chip.is-past {
-  opacity: 0.5;
+  color: var(--muted);
+  border-style: dashed;
 }
 .window-chip.is-now,
 .window-chip.is-next {
