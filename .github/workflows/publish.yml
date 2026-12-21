@@ -91,6 +91,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash .github/scripts/notice-issue.sh "publish" data/notices/effective-dates.md
+      # Crowd outage reports: daily counts from the Worker (counts only; empty tables if it is down).
+      - run: uv run roshni crowd-pull
       - run: uv run roshni validate
       - run: uv run roshni build
       # New press-release names get candidates; exact matches and the written rules

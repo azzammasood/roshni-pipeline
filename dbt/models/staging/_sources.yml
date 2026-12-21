@@ -570,3 +570,44 @@ sources:
             description: "Housing units with a latrine, as printed."
           - name: avg_household_size
             description: "Average household size."
+      - name: crowd_report_daily
+        description: >
+          Crowd outage reports (owner, 2026-12-21): daily counts per feeder of what people pressed
+          on the site (Power off, Power back, Low or unstable voltage), read from the Worker by
+          `roshni crowd-pull`. Reports, not measurements and not confirmations; no person, IP or
+          time finer than the day.
+        columns:
+          - name: source_file
+            description: "Always worker:/v1/reports/daily (the Worker endpoint the counts came from)."
+          - name: source_sha256
+            description: "SHA-256 of the Worker's response body."
+          - name: fetched_at
+            description: "When the publish run read the counts (UTC)."
+          - name: report_date
+            description: "Pakistan (Asia/Karachi) day of the reports."
+          - name: feeder_id
+            description: "Site feeder id the reports were sent for (iesco:<circle>:<code> or ke:<name>)."
+          - name: off_reports
+            description: "Power off reports that day."
+          - name: back_reports
+            description: "Power back reports that day."
+          - name: low_reports
+            description: "Low or unstable voltage reports that day."
+      - name: crowd_report_rejected
+        description: >
+          Crowd outage reports the Worker refused, per day and reason (bad request, unknown feeder,
+          Turnstile check missing or failed, too soon for the same person and feeder, site cap,
+          feeder list unavailable). Counts only.
+        columns:
+          - name: source_file
+            description: "Always worker:/v1/reports/daily."
+          - name: source_sha256
+            description: "SHA-256 of the Worker's response body."
+          - name: fetched_at
+            description: "When the publish run read the counts (UTC)."
+          - name: report_date
+            description: "Pakistan (Asia/Karachi) day of the refusals."
+          - name: reason
+            description: "Why the Worker refused the report (worker/src/reports.ts REJECT_REASONS)."
+          - name: rejected
+            description: "Reports refused for that reason that day."
