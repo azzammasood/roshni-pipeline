@@ -573,6 +573,7 @@ Chakwal:Budhial,Budhial,Chakwal,iesco:chakwal:072210,BHUDIAL,1,85.7,fuzzy,sugges
 Chakwal:C.S. Shah,C.S. Shah,Chakwal,iesco:chakwal:024601,CS SHAH,1,93.3,fuzzy,suggested,accepted,llm-review 2026-11-26 google/gemma-4-26b-a4b-it:free: Abbreviation match
 Chakwal:C.S.SHAH,C.S.SHAH,Chakwal,iesco:chakwal:024601,CS SHAH,1,93.3,fuzzy,suggested,,
 Chakwal:C.T.M,C.T.M,Chakwal,,,0,0,,no_candidate,,
+Chakwal:C.W.O,C.W.O,Chakwal,,,0,0,,no_candidate,,
 Chakwal:CHAKRAL,CHAKRAL,Chakwal,iesco:chakwal:002221,CHAKRAL,1,100.0,exact,auto_exact,,
 Chakwal:CHAKRAL,CHAKRAL,Chakwal,iesco:chakwal:024606,THARPAL,2,71.4,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Chakwal:CWO,CWO,Chakwal,,,0,0,,no_candidate,,claude-review 2026-10-10: no candidate; left unmatched
@@ -733,6 +734,8 @@ Chakwal:MADINA TOWN,MADINA TOWN,Chakwal,iesco:chakwal:102415,MADINA TOWN,1,100.0
 Chakwal:MAIN BAZAR,MAIN BAZAR,Chakwal,iesco:chakwal:102406,MAIN BAZAR,1,100.0,exact,auto_exact,,
 Chakwal:MAIN BAZAR,MAIN BAZAR,Chakwal,iesco:chakwal:002218,ARA BAZAR,2,73.7,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Chakwal:MAIN BAZAR,MAIN BAZAR,Chakwal,iesco:chakwal:002214,MAIN BAZAR (CHAKWAL),3,71.4,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
+Chakwal:MAINGAN,MAINGAN,Chakwal,iesco:chakwal:002211,MANGAN,1,92.3,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
+Chakwal:MAINGAN,MAINGAN,Chakwal,iesco:chakwal:102415,MADINA TOWN,2,76.9,fuzzy,suggested,rejected,auto-review: another candidate matched
 Chakwal:MENGAN,MENGAN,Chakwal,iesco:chakwal:002211,MANGAN,1,83.3,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Chakwal:MIAL,MIAL,Chakwal,iesco:chakwal:072208,MIAL,1,100.0,exact,auto_exact,,
 Chakwal:MILLAT CHOWK,MILLAT CHOWK,Chakwal,iesco:chakwal:002220,MILLAT CHOWK,1,100.0,exact,auto_exact,,
@@ -914,6 +917,7 @@ GSO:C-2,C-2,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 win
 GSO:C. Factory,C. Factory,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
 GSO:CBR,CBR,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
 GSO:CDL Colony,CDL Colony,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
+GSO:CMH Flats,CMH Flats,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
 GSO:CMH-1,CMH-1,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (4 windows)
 GSO:CMH-2,CMH-2,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (2 windows)
 GSO:CMH_2,CMH_2,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (2 windows)
@@ -997,6 +1001,8 @@ GSO:Faisal Hill-2,Faisal Hill-2,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLS
 GSO:Faizabad,Faizabad,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
 GSO:Farooq Azam,Farooq Azam,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
 GSO:Fauji Colony,Fauji Colony,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
+GSO:Fauji Fertilizer co,Fauji Fertilizer co,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
+GSO:Fawara Chowk,Fawara Chowk,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
 GSO:Fazal Ghee,Fazal Ghee,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
 GSO:Fazal Shaheed,Fazal Shaheed,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
 GSO:Fazal Steel,Fazal Steel,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
@@ -1170,6 +1176,7 @@ GSO:PNS Hafeez,PNS Hafeez,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feed
 GSO:PTCL,PTCL,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
 GSO:PTV-2,PTV-2,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
 GSO:Pak Land,Pak Land,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
+GSO:Pakistan Railway,Pakistan Railway,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
 GSO:Parliament Lodge,Parliament Lodge,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
 GSO:Peera,Peera,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
 GSO:Pims Hospital,Pims Hospital,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
@@ -1231,6 +1238,7 @@ GSO:Talagang City,Talagang City,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLS
 GSO:Tariq Shaheed,Tariq Shaheed,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
 GSO:Tehi,Tehi,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
 GSO:Tench Bhatta,Tench Bhatta,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (4 windows)
+GSO:Tipu Road,Tipu Road,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
 GSO:U-Phone,U-Phone,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
 GSO:USA-A,USA-A,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
 GSO:USA-B,USA-B,GSO,,,0,0,,out_of_scope,,circle 'GSO' has no XLSX feeder list (1 windows)
@@ -2172,6 +2180,7 @@ Islamabad:V.I.P,V.I.P,Islamabad,iesco:islamabad:022320,V I P,1,100.0,exact,auto_
 Islamabad:VIP,VIP,Islamabad,iesco:islamabad:022320,V I P,1,75.0,fuzzy,suggested,,
 Islamabad:VVIP,VVIP,Islamabad,,,0,0,,no_candidate,,
 Islamabad:WAPDA Colony,WAPDA Colony,Islamabad,iesco:islamabad:022304,WAPDA COLONY,1,100.0,exact,auto_exact,,
+Islamabad:WARDA HAMNA,WARDA HAMNA,Islamabad,iesco:islamabad:069231,WARDA HAMNA,1,100.0,exact,auto_exact,,
 Islamabad:WARID TELECOM,WARID TELECOM,Islamabad,iesco:islamabad:006439,WARID TELECOM,1,100.0,exact,auto_exact,,
 Islamabad:WARIS VALLY,WARIS VALLY,Islamabad,,,0,0,,no_candidate,,
 Islamabad:Wahdat Colony (D/C),Wahdat Colony (D/C),Islamabad,iesco:islamabad:022304,WAPDA COLONY,1,88.0,fuzzy,suggested,rejected,llm-review 2026-10-17 anthropic/claude-haiku-5.5: WAPDA COLONY is not the same name as Wahdat Colony.
