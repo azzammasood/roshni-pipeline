@@ -72,6 +72,10 @@ def headlines(content: bytes) -> list[dict[str, str]]:
         items.append((_text(it.find(f"{ATOM}title")), href, when))
     if not items and root.find("channel") is None and root.tag != f"{ATOM}feed":
         raise TrimError(f"no RSS channel or Atom feed (root <{root.tag}>)")
+    if not any(title and link.startswith(("https://", "http://")) for title, link, _ in items):
+        # Every feed always lists its latest stories, load shedding or not. None at all means the
+        # feed is broken or its format changed, which would otherwise look like a quiet day.
+        raise TrimError("feed has no stories")
     keep = {
         link: {"title": title, "link": link, "published": _published(when)}
         for title, link, when in items

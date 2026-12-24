@@ -99,6 +99,14 @@ class ModelScore:
     def scored(self) -> list[ItemScore]:
         return [i for i in self.items if not i.skipped]
 
+    @property
+    def reply_state(self) -> str:
+        """ "answered" (at least one accepted reply), "busy" (every call was rate-limited, so the
+        model itself was not tested) or "silent" (down, retired, key missing, only bad replies)."""
+        if any(i.status not in ("failed", "blocked") for i in self.items):
+            return "answered"
+        return "busy" if self.items and not self.scored else "silent"
+
     def summary(self) -> dict:
         def rate(xs: list[ItemScore]) -> float | None:
             return round(100 * sum(x.correct for x in xs) / len(xs), 1) if xs else None

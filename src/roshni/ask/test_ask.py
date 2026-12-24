@@ -403,3 +403,20 @@ def test_urdu_narration_passes_only_urdu_without_numbers(con):
     assert text and "IBC - A" in text and model == "groq/m1"
     t_en, _ = _transport({}, "{r1_ibc} has the highest share.")
     assert engine.narrate_ur(r.question, r, _cfg(), transport=t_en) == (None, "")
+
+
+@pytest.mark.parametrize(
+    "items,state",
+    [
+        ([("answered", False), ("failed", True)], "answered"),
+        ([("refused", False)], "answered"),
+        ([("failed", True), ("failed", True)], "busy"),  # only rate limits: not tested
+        ([("failed", True), ("failed", False)], "silent"),
+        ([("failed", False), ("blocked", False)], "silent"),
+    ],
+)
+def test_reply_state_tells_a_busy_model_from_a_silent_one(items: list, state: str) -> None:
+    from roshni.ask.evaluate import ItemScore, ModelScore
+
+    scores = [ItemScore("q", "answer", s, False, False, 0, 0.1, skipped=k) for s, k in items]
+    assert ModelScore("p/m", scores).reply_state == state
