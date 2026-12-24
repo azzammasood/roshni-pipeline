@@ -602,7 +602,8 @@ def probe_models(
 
     Three golden items per model (two answers, one refusal), run on the site's published bundle
     (no warehouse needed), each model pinned on its own, with the Urdu sentence too. Exits 1 when
-    a model produced no accepted reply at all (provider down, key missing, model retired)."""
+    a model produced no accepted reply at all (provider down, key missing, model retired), or when
+    no model answered. A model that was only rate-limited (HTTP 429) is a warning."""
     import sys
 
     from roshni import mcp_server
@@ -617,14 +618,13 @@ def probe_models(
     folder = bundle or mcp_server.fetch_bundle(mcp_server.default_cache())
     con, _ctx = mcp_server.open_bundle(folder)
     layer = semantic.load()
-    rows, dead = [], []
+    rows, state = [], {}
     for m in model or cfg.labels():
         typer.echo(f"== {m}")
         sc = evaluate.evaluate(con, cfg, m, items, layer, pause, typer.echo)
         s = sc.summary()
         passed = sum(i.correct for i in sc.items)
-        if all(i.status in ("failed", "blocked") for i in sc.items):
-            dead.append(m)
+        state[m] = sc.reply_state
         rows.append(
             f"| {m} | {passed}/{len(sc.items)} | {s['narration_pass_pct']} | "
             f"{s['narration_ur_pass_pct']} | {s['tokens_total']:,} | {s['latency_mean_s']} |"
@@ -633,8 +633,13 @@ def probe_models(
         "\n| model | passed | narrated % | Urdu % | tokens | mean s |\n|---|---|---|---|---|---|"
     )
     typer.echo("\n".join(rows))
-    if dead:
-        typer.echo(f"no accepted reply from: {', '.join(dead)}")
+    silent, busy = ([m for m, s in state.items() if s == k] for k in ("silent", "busy"))
+    if busy:
+        # "::warning::" shows as an annotation on the GitHub Actions run.
+        typer.echo(f"::warning::rate-limited, not tested: {', '.join(busy)}")
+    if silent:
+        typer.echo(f"no accepted reply from: {', '.join(silent)}")
+    if silent or "answered" not in state.values():
         raise typer.Exit(1)
 
 

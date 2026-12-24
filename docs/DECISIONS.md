@@ -8,6 +8,7 @@ Newest first. Format: date — decision — why.
 - **Redirects are checked hop by hop**: denylist and robots.txt before each new address (the client used to follow redirects unchecked, so an allowed site could have sent us to a denied host). At most 5 hops.
 - **A dead host is skipped for the rest of the run**: at once if it cannot be connected to (30 s limit, 3 tries), after two broken URLs otherwise. On 23 Dec IESCO's three listings took 13.5 minutes to fail. The snapshot steps have their own time limit under the job's, so a hang is a failure (issue opened, publish runs) and not a cancellation.
 - **An alert needs misses in a row** (`alert_after`: 2 runs, news 3): every non-APP news failure since October recovered within two runs. Misses are still logged, shown in the run summary and counted on /health/; listing-page failures are now logged too. A run where nothing works fails at once.
+- **Smaller ones** (owner, same day). Model probe: a rate-limited model is a warning, not a failure (4 of 8 weekly runs were red only because the free Gemma endpoint was busy); a silent model, or no answering model, still fails. News: a feed with no stories at all is an error (broken or new format), while stories without load shedding stay a normal quiet day. Snapshot: a manual run of chosen sources is titled "snapshot (only ...)" and no longer counts as the day's snapshot, nor closes the failure issue.
 
 ## 2026-12-24 (APP switched its feeds off)
 

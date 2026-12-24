@@ -61,6 +61,12 @@ def test_trimmed_json_never_contains_article_text() -> None:
         pytest.param(b"<html><body>Not a feed</body></html>", "no RSS channel", id="html"),
         pytest.param(b"{]", "not XML", id="not-xml"),
         pytest.param(None, "over", id="too-big"),
+        pytest.param(b"<rss><channel/></rss>", "no stories", id="empty-feed"),
+        pytest.param(
+            b"<rss><channel><item><headline>New format</headline></item></channel></rss>",
+            "no stories",
+            id="changed-format",
+        ),
     ],
 )
 def test_unreadable_feed_raises(body: bytes | None, reason: str) -> None:
@@ -94,6 +100,12 @@ def test_snapshot_stores_trimmed_json_and_dedupes(tmp_path: Path) -> None:
     # A feed whose other stories changed but whose load-shedding headlines did not: same content.
     busier = RSS.replace(b"Pakistan win toss", b"Pakistan lose toss")
     assert run(busier, tmp_path).count("unchanged") == 1
+
+
+def test_quiet_feed_is_fine() -> None:
+    """Stories, but none about load shedding: a normal day, not an error."""
+    body = b"<rss><channel><item><title>Cricket</title><link>https://e.pk/1</link></item></channel></rss>"
+    assert headlines(body) == []
 
 
 def test_unreadable_feed_is_logged_not_stored(tmp_path: Path) -> None:

@@ -31,7 +31,9 @@ now=$(date -u +%s)
 today=$(date -u +%F)
 hour=$(date -u +%-H)
 
-started_today=$(runs snapshot.yml "&created=%3E%3D${today}" --jq .total_count)
+# Runs of chosen sources (titled "snapshot (only ...)", snapshot.yml run-name) do not count.
+started_today=$(gh api "repos/${repo}/actions/workflows/snapshot.yml/runs?per_page=100&created=%3E%3D${today}" \
+  --jq '[.workflow_runs[] | select(.display_title | startswith("snapshot (only") | not)] | length')
 if [ "$started_today" -gt 0 ]; then
   echo "snapshot: ${started_today} run(s) started today; nothing to do"
 elif [ "$hour" -lt "$grace_h" ]; then

@@ -324,4 +324,6 @@ warehouse still held the August schedule.
 - `roshni probe-models` (workflow probe-models.yml, Saturdays and on demand) runs three golden
   items through every model in the chain on the published bundle, so a retired model or a
   missing key shows before visitors need the fallback. The first run found the Worker had no
-  OpenRouter key; worker-deploy now copies it.
+  OpenRouter key; worker-deploy now copies it. A model that is only rate-limited (HTTP 429) is a
+  warning on the run; the run fails when a model gives no accepted reply for another reason, or
+  when no model answers.

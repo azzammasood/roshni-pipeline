@@ -2,6 +2,9 @@
 # repo azzammasood/roshni-snapshots (owner, 2026-10-18: third-party documents stay out of this
 # public repo). Changed files and the raw_snapshots.csv log live there, never on main.
 name: snapshot
+# A run of chosen sources says so in its title, so it never counts as the day's full snapshot
+# (once-a-day below, catch-up.sh). The `name` above stays: publish is triggered by it.
+run-name: ${{ inputs.only && format('snapshot (only {0})', inputs.only) || 'snapshot' }}
 
 on:
   schedule:
@@ -38,7 +41,7 @@ jobs:
           RUN_ID: ${{ github.run_id }}
         run: |
           n=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/snapshot.yml/runs?status=success&created=%3E%3D$(date -u +%F)" \
-            --jq "[.workflow_runs[] | select(.id != ${RUN_ID})] | length")
+            --jq "[.workflow_runs[] | select(.id != ${RUN_ID}) | select(.display_title | startswith(\"snapshot (only\") | not)] | length")
           if [ "$n" -gt 0 ]; then
             echo "::notice::today's snapshot already succeeded (${n} run(s)); cancelling this late scheduled run"
             gh run cancel "$RUN_ID" --repo "$GITHUB_REPOSITORY"
@@ -108,7 +111,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: bash .github/scripts/failure-issue.sh fail "snapshot"
       - name: Close the failure issue after a good run
-        if: success()
+        if: ${{ success() && !inputs.only }} # a partial run says nothing about the other sources
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash .github/scripts/failure-issue.sh ok "snapshot"
