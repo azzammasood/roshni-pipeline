@@ -2,6 +2,10 @@
 
 Newest first. Format: date — decision — why.
 
+## 2026-12-24 (APP switched its feeds off)
+
+- **Keep asking, stop failing** (owner): the Associated Press of Pakistan's four feeds answer HTTP 403 "Feeds are disabled." since 2026-12-21, which turned every news and snapshot run red. `feed_disabled: true` in `config/sources.yml` logs that 403 as a known gap; any other error on those feeds, and a 403 from any other source, still fails the run. The feeds are still requested on every run with the same polite client, so headlines resume if APP turns them back on; stored APP headlines stay. No workaround for the block.
+
 ## 2026-12-21 (publish runs its own code after pushing decisions)
 
 - **A publish run exports with the code it checked out.** The commit step rebases this run's seed, alias and eval decisions onto main before pushing, which also brought in anything merged during the run. On 2026-12-21 (run 50735908572) PR #116 merged mid-run and export ran its new code against a warehouse built without its models (`mart_crowd_report_daily` missing). After pushing, the step now restores every tracked file to `$GITHUB_SHA` except `dbt/seeds`, `config/parser_aliases.yml` and `evals`; the merged code runs in the next publish.

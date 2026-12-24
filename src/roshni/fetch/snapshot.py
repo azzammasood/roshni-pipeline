@@ -74,7 +74,12 @@ def discover(client: PoliteClient, registry: Registry, only: set[str] | None, re
         for t in found:
             report.warnings.extend(f"{name}/{t.item_key}: {w}" for w in t.warnings)
         targets.extend(
-            dataclasses.replace(t, trim=cfg.trim, known_broken=t.url in cfg.known_broken)
+            dataclasses.replace(
+                t,
+                trim=cfg.trim,
+                known_broken=t.url in cfg.known_broken,
+                feed_disabled=cfg.feed_disabled,
+            )
             for t in found
         )
     return targets
@@ -126,6 +131,9 @@ def snapshot_target(
         return ItemResult(
             t.source, t.item_key, "gap", f"HTTP {resp.status_code}, known broken link"
         )
+    if resp.status_code == 403 and t.feed_disabled:
+        store.append(SnapshotRecord(**base, **meta, note="feed disabled (data-audit.md)"))
+        return ItemResult(t.source, t.item_key, "gap", "HTTP 403, feed disabled by the publisher")
     if resp.status_code != 200:
         store.append(SnapshotRecord(**base, **meta, note="unexpected status"))
         return ItemResult(t.source, t.item_key, "error", f"HTTP {resp.status_code}")

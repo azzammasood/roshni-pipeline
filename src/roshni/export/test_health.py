@@ -19,11 +19,12 @@ def test_fetch_days_counts_by_karachi_day(tmp_path: Path) -> None:
         + "a,x,,u,2026-11-08T20:00:00Z,200,,,s,1,f,true,\n"
         + "a,y,,u,2026-11-09T01:00:00Z,304,,,s,1,f,false,not modified\n"
         + "b,z,,u,2026-11-09T02:00:00Z,404,,,,0,,false,known broken link (data-audit.md)\n"
+        + "n,f,,u,2026-11-09T02:30:00Z,403,,,,0,,false,feed disabled (data-audit.md)\n"
         + "c,w,,u,2026-11-09T03:00:00Z,,,,,0,,false,ConnectTimeout: timed out\n",
         encoding="utf-8",
     )
     assert [(d.date, d.fetches, d.new_files, d.errors) for d in fetch_days(tmp_path)] == [
-        (date(2026, 11, 9), 4, 1, 1)
+        (date(2026, 11, 9), 5, 1, 1)
     ]
     assert fetch_days(None) == [] and fetch_days(tmp_path / "missing") == []
 
