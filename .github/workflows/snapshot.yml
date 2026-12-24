@@ -63,8 +63,12 @@ jobs:
         with:
           deploy-key: ${{ secrets.SNAPSHOTS_DEPLOY_KEY }}
 
+      # Its own limit, under the job's: a step that times out fails the job, so the files fetched so
+      # far are pushed, the failure issue opens and publish still runs. A job that times out counts
+      # as cancelled, which skips all three.
       - name: Snapshot
         id: snap
+        timeout-minutes: 20
         env:
           ONLY: ${{ inputs.only }}
         run: |

@@ -1,5 +1,7 @@
 import csv
+import io
 import json
+import zipfile
 from pathlib import Path
 
 import duckdb
@@ -17,12 +19,22 @@ def _write_log(store: Path, rows: list[dict]) -> None:
         w.writerows(rows)
 
 
+def _file(name: str, text: str) -> bytes:
+    """Bytes that pass for a file of that type (a zip for .xlsx), carrying `text`."""
+    if not name.endswith(".xlsx"):
+        return b"%PDF " + text.encode()
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr(zipfile.ZipInfo("text"), text)
+    return buf.getvalue()
+
+
 def _store_with_all_items(store: Path, version: str) -> None:
     rows = []
     for name, (source, item) in SCHEDULE_FILES.items():
         rel = f"files/{source}/{item}/{version}{Path(name).suffix}"
         (store / rel).parent.mkdir(parents=True, exist_ok=True)
-        (store / rel).write_text(f"{name} {version}", encoding="utf-8")
+        (store / rel).write_bytes(_file(name, f"{name} {version}"))
         rows.append({"source": source, "item_key": item, "fetched_at": version, "sha256": version,
                      "path": rel, "changed": "true"})  # fmt: skip
     _write_log(store, rows)
@@ -43,7 +55,23 @@ def test_missing_schedule_files_come_from_latest_snapshot(tmp_path: Path) -> Non
 
     assert sorted(p.name for p in staged.iterdir()) == sorted(SCHEDULE_FILES)
     assert (staged / "kelectric-feeder-list.pdf").read_text() == "hand copy"  # local file wins
-    assert (staged / "iesco-ajk-sep26.xlsx").read_text() == "iesco-ajk-sep26.xlsx v2"  # newest
+    ajk = "iesco-ajk-sep26.xlsx"
+    assert (staged / ajk).read_bytes() == _file(ajk, f"{ajk} v2")  # newest
+
+
+def test_an_error_page_stored_as_a_workbook_falls_back_to_the_last_good_file(
+    tmp_path: Path,
+) -> None:
+    store = tmp_path / "store"
+    _store_with_all_items(store, "v1")
+    ajk = "iesco-ajk-sep26.xlsx"
+    source, item = SCHEDULE_FILES[ajk]
+    bad = f"files/{source}/{item}/v2.xlsx"
+    (store / bad).write_text("<html>Under maintenance</html>", encoding="utf-8")
+    with (store / "raw_snapshots.csv").open("a", encoding="utf-8", newline="") as f:
+        csv.writer(f).writerow([source, item, "v2", "v2", bad, "true"])
+    staged = stage_schedule_files(tmp_path / "none", store, tmp_path / "staging")
+    assert (staged / ajk).read_bytes() == _file(ajk, f"{ajk} v1")
 
 
 def test_complete_sources_folder_is_used_directly(tmp_path: Path) -> None:

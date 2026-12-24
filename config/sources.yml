@@ -73,18 +73,22 @@ sources:
   # Only headline, outlet, date and link are ever shown; never article text or summaries.
   news_dawn:
     discovery: fixed_url
+    alert_after: 3
     trim: news_headlines
     url: https://www.dawn.com/feeds/home
   news_brecorder:
     discovery: fixed_url
+    alert_after: 3
     trim: news_headlines
     url: https://www.brecorder.com/feeds/latest-news
   news_tribune:
     discovery: fixed_url
+    alert_after: 3
     trim: news_headlines
     url: https://tribune.com.pk/feed/home
   news_app:
     discovery: fixed_url
+    alert_after: 3
     trim: news_headlines
     url: https://www.app.com.pk/feed/
     feed_disabled: true     # APP answers 403 'Feeds are disabled.' since 2026-12-21
@@ -94,44 +98,54 @@ sources:
   # site can show the latest headlines whenever they were published. Same trimming as above.
   news_dawn_business:
     discovery: fixed_url
+    alert_after: 3
     trim: news_headlines
     url: https://www.dawn.com/feeds/business
   news_dawn_pakistan:
     discovery: fixed_url
+    alert_after: 3
     trim: news_headlines
     url: https://www.dawn.com/feeds/pakistan
   news_brecorder_business:
     discovery: fixed_url
+    alert_after: 3
     trim: news_headlines
     url: https://www.brecorder.com/feeds/business-finance
   news_brecorder_pakistan:
     discovery: fixed_url
+    alert_after: 3
     trim: news_headlines
     url: https://www.brecorder.com/feeds/pakistan
   news_tribune_business:
     discovery: fixed_url
+    alert_after: 3
     trim: news_headlines
     url: https://tribune.com.pk/feed/business
   news_tribune_pakistan:
     discovery: fixed_url
+    alert_after: 3
     trim: news_headlines
     url: https://tribune.com.pk/feed/pakistan
   news_tribune_load_shedding:
     discovery: fixed_url
+    alert_after: 3
     trim: news_headlines
     url: https://tribune.com.pk/feed/load-shedding
   news_app_business:
     discovery: fixed_url
+    alert_after: 3
     trim: news_headlines
     url: https://www.app.com.pk/business/feed/
     feed_disabled: true     # APP answers 403 'Feeds are disabled.' since 2026-12-21
   news_app_tag_load_shedding:
     discovery: fixed_url
+    alert_after: 3
     trim: news_headlines
     url: https://www.app.com.pk/tag/load-shedding/feed/
     feed_disabled: true     # APP answers 403 'Feeds are disabled.' since 2026-12-21
   news_app_tag_loadshedding:
     discovery: fixed_url
+    alert_after: 3
     trim: news_headlines
     url: https://www.app.com.pk/tag/loadshedding/feed/
     feed_disabled: true     # APP answers 403 'Feeds are disabled.' since 2026-12-21

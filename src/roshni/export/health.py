@@ -65,6 +65,7 @@ def fetch_days(store: Path | None) -> list[m.FetchDay]:
             d[1] += r["changed"] == "true"
             status = r["http_status"]
             failed = not status or not (status.startswith("2") or status == "304")
+            failed = failed or r["note"].startswith("not stored")  # 200, but not the real file
             d[2] += failed and not r["note"].startswith(QUIET_NOTES)
     return [
         m.FetchDay(date=k, fetches=v[0], new_files=v[1], errors=v[2])

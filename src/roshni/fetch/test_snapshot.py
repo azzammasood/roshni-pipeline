@@ -5,6 +5,7 @@ from pathlib import Path
 import httpx
 
 from roshni.fetch.http import PoliteClient
+from roshni.fetch.snapshot import LISTING as LISTING_KEY
 from roshni.fetch.snapshot import run_snapshot
 from roshni.fetch.store import SnapshotStore
 from roshni.sources.registry import Registry, SourceConfig
@@ -121,7 +122,7 @@ def test_discovery_failure_reported_not_raised(tmp_path: Path) -> None:
     site = FakeSite()
     site.links = []
     r = run(site, tmp_path)
-    assert not r.ok
+    assert r.ok  # one miss; the press releases worked
     assert any("kelectric_schedule" in e for e in r.errors)
     assert r.count("new") == 1  # the press release still succeeds
 
@@ -133,3 +134,50 @@ def test_fetch_error_logged(tmp_path: Path) -> None:
     assert r.count("error") == 1
     rec = SnapshotStore(tmp_path).records
     assert any(x.http_status == 404 and not x.sha256 for x in rec)
+
+
+def test_alert_only_after_misses_in_a_row(tmp_path: Path) -> None:
+    site = FakeSite()
+    run(site, tmp_path)
+    good = site.files.pop(SCHED)
+    r = run(site, tmp_path)
+    assert r.ok and r.count("error") == 1 and "failed 1 in a row; alert at 2" in r.items[0].detail
+    r = run(site, tmp_path)
+    assert not r.ok and r.alerts == ["kelectric_schedule/schedule: failed 2 runs in a row"]
+    site.files[SCHED] = good
+    assert run(site, tmp_path).ok
+    del site.files[SCHED]
+    assert run(site, tmp_path).ok  # a success in between starts the count again
+
+
+def test_listing_page_misses_are_logged_and_counted(tmp_path: Path) -> None:
+    site = FakeSite()
+    site.links = []
+    assert run(site, tmp_path).ok
+    assert not run(site, tmp_path).ok
+    site.links = [SCHED]
+    assert run(site, tmp_path).ok
+    notes = [x.note for x in SnapshotStore(tmp_path).records if x.item_key == LISTING_KEY]
+    assert [n.split(":")[0] for n in notes] == ["DiscoveryError"] * 2 + ["listing read again"]
+    site.links = []
+    assert run(site, tmp_path).ok  # counted from the recovery
+
+
+def test_nothing_working_alerts_at_once(tmp_path: Path) -> None:
+    def down(req: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("no network")
+
+    with PoliteClient("t", 0, transport=httpx.MockTransport(down), sleep=lambda s: None) as c:
+        assert not run_snapshot(c, SnapshotStore(tmp_path), REG).ok
+
+
+def test_error_page_is_not_stored_as_a_file(tmp_path: Path) -> None:
+    site = FakeSite()
+    pdf = PR_LISTING + "/A.pdf"
+    good = site.files[pdf]
+    for body in (b"<html>Under maintenance</html>", b""):
+        site.files[pdf] = (body, "")
+        r = run(site, tmp_path)
+        assert r.count("error") == 1 and not SnapshotStore(tmp_path).has_url(pdf)
+    site.files[pdf] = good
+    assert run(site, tmp_path).count("new") == 1  # fetched once the site is back

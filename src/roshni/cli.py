@@ -73,6 +73,7 @@ def snapshot(
     ]
     lines += [f"- ERROR {e}" for e in report.errors]
     lines += [f"- WARNING {w}" for w in report.warnings]
+    lines += [f"- ALERT {a}" for a in report.alerts]
     lines.append(f"\n**{report.summary_line()}**")
     text = "\n".join(lines)
     typer.echo(text)
