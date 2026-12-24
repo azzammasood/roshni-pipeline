@@ -5,16 +5,20 @@ import hashlib
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
+from pathlib import PurePosixPath
 from typing import Literal
+from urllib.parse import urlsplit
 
 import httpx
 
 from roshni.fetch.discover import DISCOVERERS, DiscoveryError, Target
+from roshni.fetch.filecheck import content_problem
 from roshni.fetch.http import FetchRefused, PoliteClient
 from roshni.fetch.store import SnapshotRecord, SnapshotStore
 from roshni.fetch.trim import TRIMMERS, TrimError
 from roshni.sources.registry import Registry
 
+LISTING = "(listing page)"  # item key of a source's listing page in the log
 Outcome = Literal["new", "changed", "unchanged", "known", "gap", "error"]
 
 
@@ -31,13 +35,25 @@ class RunReport:
     items: list[ItemResult] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)  # discovery or policy failures
     warnings: list[str] = field(default_factory=list)
+    alerts: list[str] = field(default_factory=list)  # failed `alert_after` runs in a row
 
     def count(self, outcome: Outcome) -> int:
         return sum(1 for i in self.items if i.outcome == outcome)
 
     @property
     def ok(self) -> bool:
-        return not self.errors and self.count("error") == 0
+        """False when something has failed too many runs in a row, or nothing worked at all (that
+        is our own fault or a network problem, not one source having a bad hour)."""
+        failed = bool(self.errors) or self.count("error") > 0
+        nothing_worked = failed and self.count("error") == len(self.items)
+        return not self.alerts and not nothing_worked
+
+    def failed(self, store: SnapshotStore, source: str, item_key: str, alert_after: int) -> str:
+        """Count a miss that is already in the log; returns a note for the run summary."""
+        n = store.misses(source, item_key)
+        if n >= alert_after:
+            self.alerts.append(f"{source}/{item_key}: failed {n} runs in a row")
+        return f"(failed {n} in a row; alert at {alert_after})"
 
     def summary_line(self) -> str:
         outcomes = ("new", "changed", "unchanged", "known", "gap", "error")
@@ -53,12 +69,20 @@ def _iso(dt: datetime) -> str:
     return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def discover(client: PoliteClient, registry: Registry, only: set[str] | None, report: RunReport):
+def discover(
+    client: PoliteClient,
+    registry: Registry,
+    only: set[str] | None,
+    report: RunReport,
+    store: SnapshotStore,
+    now: Callable[[], datetime] = _now,
+) -> list[Target]:
     pages: dict[str, str] = {}
     targets: list[Target] = []
     for name, cfg in registry.sources.items():
         if only and name not in only:
             continue
+        listing = dict(source=name, item_key=LISTING, url=cfg.listing_url or cfg.url or "")
         try:
             html = None
             if cfg.listing_url:
@@ -68,9 +92,23 @@ def discover(client: PoliteClient, registry: Registry, only: set[str] | None, re
                     pages[cfg.listing_url] = resp.text
                 html = pages[cfg.listing_url]
             found = DISCOVERERS[cfg.discovery](name, cfg, html)
-        except (DiscoveryError, FetchRefused, httpx.HTTPError) as e:
-            report.errors.append(f"{name}: {type(e).__name__}: {e}")
+        except (DiscoveryError, FetchRefused, httpx.HTTPError, ValueError) as e:
+            why = f"{type(e).__name__}: {e}"
+            status = e.response.status_code if isinstance(e, httpx.HTTPStatusError) else None
+            store.append(
+                SnapshotRecord(
+                    **listing, fetched_at=_iso(now()), http_status=status, note=why[:300]
+                )
+            )
+            note = report.failed(store, name, LISTING, cfg.alert_after)
+            report.errors.append(f"{name}: {why} {note}")
             continue
+        if store.misses(name, LISTING):
+            store.append(
+                SnapshotRecord(
+                    **listing, fetched_at=_iso(now()), http_status=200, note="listing read again"
+                )
+            )
         for t in found:
             report.warnings.extend(f"{name}/{t.item_key}: {w}" for w in t.warnings)
         targets.extend(
@@ -147,6 +185,9 @@ def snapshot_target(
             store.append(SnapshotRecord(**base, **meta, note=f"not stored: {e}"[:300]))
             return ItemResult(t.source, t.item_key, "error", str(e))
         ext = ".json"
+    elif problem := content_problem(content, PurePosixPath(urlsplit(t.url).path).suffix):
+        store.append(SnapshotRecord(**base, **meta, note=f"not stored: {problem}"))
+        return ItemResult(t.source, t.item_key, "error", f"not stored: {problem}")
     sha = hashlib.sha256(content).hexdigest()
     notes = []
     if prev and prev.url != t.url:
@@ -186,6 +227,11 @@ def run_snapshot(
     client: PoliteClient, store: SnapshotStore, registry: Registry, only: set[str] | None = None
 ) -> RunReport:
     report = RunReport()
-    for t in discover(client, registry, only, report):
-        report.items.append(snapshot_target(client, store, t))
+    for t in discover(client, registry, only, report, store):
+        item = snapshot_target(client, store, t)
+        if item.outcome == "error":
+            alert_after = registry.sources[t.source].alert_after
+            note = report.failed(store, t.source, t.item_key, alert_after)
+            item = dataclasses.replace(item, detail=f"{item.detail} {note}")
+        report.items.append(item)
     return report

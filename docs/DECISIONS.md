@@ -2,6 +2,13 @@
 
 Newest first. Format: date — decision — why.
 
+## 2026-12-24 (four ways the pipeline could still break; owner: fix all four)
+
+- **A file must be what its name says** (`fetch/filecheck.py`): an error page or empty body answered with HTTP 200 is an error, not stored. Every stored workbook and press release is re-read each day, so one bad copy would have failed every publish. A bad file already in the store is quarantined ("unreadable file: ..."), and the last good schedule is used.
+- **Redirects are checked hop by hop**: denylist and robots.txt before each new address (the client used to follow redirects unchecked, so an allowed site could have sent us to a denied host). At most 5 hops.
+- **A dead host is skipped for the rest of the run**: at once if it cannot be connected to (30 s limit, 3 tries), after two broken URLs otherwise. On 23 Dec IESCO's three listings took 13.5 minutes to fail. The snapshot steps have their own time limit under the job's, so a hang is a failure (issue opened, publish runs) and not a cancellation.
+- **An alert needs misses in a row** (`alert_after`: 2 runs, news 3): every non-APP news failure since October recovered within two runs. Misses are still logged, shown in the run summary and counted on /health/; listing-page failures are now logged too. A run where nothing works fails at once.
+
 ## 2026-12-24 (APP switched its feeds off)
 
 - **Keep asking, stop failing** (owner): the Associated Press of Pakistan's four feeds answer HTTP 403 "Feeds are disabled." since 2026-12-21, which turned every news and snapshot run red. `feed_disabled: true` in `config/sources.yml` logs that 403 as a known gap; any other error on those feeds, and a 403 from any other source, still fails the run. The feeds are still requested on every run with the same polite client, so headlines resume if APP turns them back on; stored APP headlines stay. No workaround for the block.

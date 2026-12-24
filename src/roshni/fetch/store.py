@@ -14,6 +14,8 @@ from urllib.parse import urlsplit
 from pydantic import BaseModel
 
 LOG_NAME = "raw_snapshots.csv"
+# Records without content that are not failures (their notes start like this).
+NOT_FAILED = ("known broken", "feed disabled", "listing read again")
 
 
 class SnapshotRecord(BaseModel):
@@ -60,6 +62,17 @@ class SnapshotStore:
             if r.source == source and r.item_key == item_key and r.sha256:
                 return r
         return None
+
+    def misses(self, source: str, item_key: str) -> int:
+        """How many times in a row, up to now, fetching this item has failed."""
+        n = 0
+        for r in reversed(self.records):
+            if r.source != source or r.item_key != item_key:
+                continue
+            if r.sha256 or r.note.startswith(NOT_FAILED):
+                break
+            n += 1
+        return n
 
     def has_url(self, url: str) -> bool:
         return any(r.url == url and r.sha256 for r in self.records)

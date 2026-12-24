@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
+from roshni.fetch.filecheck import file_problem
 from roshni.parsers import (
     census,
     iesco_maintenance,
@@ -19,7 +20,7 @@ from roshni.parsers import (
     pbs_rural,
     pbs_urban,
 )
-from roshni.parsers.common import ParseResult, write_result
+from roshni.parsers.common import ParseResult, provenance, write_result
 from roshni.sources.inventory import IESCO_CIRCLES, sha256_of
 
 
@@ -43,6 +44,18 @@ def _snapshot_index(store: Path | None) -> dict[str, tuple[Path, datetime | None
     return out
 
 
+# Where an unreadable stored file is quarantined: the table its rows would have gone to.
+QUARANTINE_TABLE = {
+    "iesco_schedule_xlsx": "iesco_schedule_slot",
+    "iesco_press_release": "iesco_press_release_window",
+    "iesco_maintenance_xlsx": "iesco_maintenance_window",
+    "kelectric_feeder_list": "kelectric_feeder_list",
+    "kelectric_schedule": "kelectric_schedule",
+    "nepra_per_distribution": "nepra_load_shedding",
+    "nepra_ke_order": "nepra_ke_order_category",
+}
+
+
 # Canonical file name -> (snapshot source, item key). The daily job has no data-sources/, so a
 # missing schedule file is staged from the latest snapshot of its item under its canonical name:
 # source_file stays identical to a local run (effective_from is keyed by SHA-256 anyway).
@@ -54,13 +67,13 @@ SCHEDULE_FILES: dict[str, tuple[str, str]] = {
 
 
 def _latest_snapshot_files(store: Path | None) -> dict[tuple[str, str], Path]:
-    """(source, item_key) -> newest stored file (the log is append-only, oldest first)."""
+    """(source, item_key) -> newest readable stored file (append-only log, oldest first)."""
     if store is None or not (store / "raw_snapshots.csv").exists():
         return {}
     out = {}
     with (store / "raw_snapshots.csv").open(encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
-            if r["changed"] == "true" and r["path"]:
+            if r["changed"] == "true" and r["path"] and not file_problem(store / r["path"]):
                 out[(r["source"], r["item_key"])] = store / r["path"]
     return out
 
@@ -104,7 +117,9 @@ def run_all(
 def _run_all(
     sources_dir: Path, files: Path, out_dir: Path, store: Path | None, census_dir: Path | None
 ) -> list[TableSummary]:
-    snaps = _snapshot_index(store)
+    stored = _snapshot_index(store)
+    unreadable = {sha: why for sha, (path, _, _) in stored.items() if (why := file_problem(path))}
+    snaps = {sha: v for sha, v in stored.items() if sha not in unreadable}
     fetched = {sha: at for sha, (_, at, _) in snaps.items()}
     results: list[tuple[ParseResult, type]] = []
 
@@ -183,6 +198,13 @@ def _run_all(
             news.NewsHeadline,
         )
     )  # fmt: skip
+
+    # Stored files that are not what their name says (an error page saved as a workbook).
+    tables = {res.table: res for res, _ in results}
+    for sha, why in unreadable.items():
+        path, at, source = stored[sha]
+        table = QUARANTINE_TABLE.get(source, "news_headline")
+        tables[table].reject(provenance(path, at), "whole file", "", f"unreadable file: {why}")
 
     summaries = []
     if census_dir is not None:

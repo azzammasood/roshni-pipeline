@@ -20,6 +20,7 @@ from datetime import UTC, date, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
+from roshni.fetch.filecheck import file_problem
 from roshni.parsers.pdftext import PdfTextUnavailable, pdf_text
 from roshni.parsers.run import SCHEDULE_FILES
 
@@ -82,7 +83,7 @@ def new_versions(store: Path, known: set[str]) -> list[NewVersion]:
             sha = r["sha256"]
             if r["source"] not in SOURCES or r["changed"] != "true" or not r["path"]:
                 continue
-            if sha in known or sha in out:
+            if sha in known or sha in out or file_problem(store / r["path"]):
                 continue
             out[sha] = NewVersion(
                 r["source"], r["item_key"], sha, store / r["path"], r["url"], r["label"],

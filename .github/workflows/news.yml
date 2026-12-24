@@ -37,6 +37,7 @@ jobs:
 
       - name: Snapshot news feeds
         id: snap
+        timeout-minutes: 9 # under the job's 15, so a hang is reported (see snapshot.yml)
         run: |
           set +e
           uv run roshni snapshot --store store --only 'news_*'

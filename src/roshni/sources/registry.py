@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from roshni.paths import CONFIG_DIR
 
@@ -38,6 +38,9 @@ class SourceConfig(BaseModel):
     # The publisher switched this feed off and answers 403 (recorded in data-audit.md): logged as a
     # known gap, not a run failure. Still requested every run, so a restored feed is picked up.
     feed_disabled: bool = False
+    # Runs in a row an item (or the listing page) must fail before the run is reported as failed.
+    # Every miss is still logged and shown in the run summary.
+    alert_after: int = Field(default=2, ge=1)
 
 
 class Registry(BaseModel):

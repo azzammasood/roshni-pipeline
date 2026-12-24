@@ -22,6 +22,7 @@ from pathlib import Path
 
 import yaml
 
+from roshni.fetch.filecheck import file_problem
 from roshni.llm.chain import ChainConfig, complete, parse_json
 from roshni.parsers import iesco_maintenance as im
 from roshni.parsers.common import ParseResult
@@ -215,9 +216,10 @@ def stored_workbooks(store: Path) -> list[Workbook]:
     with log.open(encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
             ok = r["source"] == "iesco_maintenance_xlsx" and r["changed"] == "true" and r["path"]
-            if ok and r["sha256"] not in seen and (store / r["path"]).exists():
+            path = store / r["path"]
+            if ok and r["sha256"] not in seen and path.exists() and not file_problem(path):
                 seen.add(r["sha256"])
-                out.append(Workbook(store / r["path"], r["item_key"]))
+                out.append(Workbook(path, r["item_key"]))
     return out
 
 
