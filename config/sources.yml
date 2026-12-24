@@ -87,6 +87,7 @@ sources:
     discovery: fixed_url
     trim: news_headlines
     url: https://www.app.com.pk/feed/
+    feed_disabled: true     # APP answers 403 'Feeds are disabled.' since 2026-12-21
 
   # Category and topic feeds of the same approved outlets (owner, 2026-10-14): more chances to
   # catch load-shedding stories between fetches; the topic feeds also carry older stories, so the
@@ -123,14 +124,17 @@ sources:
     discovery: fixed_url
     trim: news_headlines
     url: https://www.app.com.pk/business/feed/
+    feed_disabled: true     # APP answers 403 'Feeds are disabled.' since 2026-12-21
   news_app_tag_load_shedding:
     discovery: fixed_url
     trim: news_headlines
     url: https://www.app.com.pk/tag/load-shedding/feed/
+    feed_disabled: true     # APP answers 403 'Feeds are disabled.' since 2026-12-21
   news_app_tag_loadshedding:
     discovery: fixed_url
     trim: news_headlines
     url: https://www.app.com.pk/tag/loadshedding/feed/
+    feed_disabled: true     # APP answers 403 'Feeds are disabled.' since 2026-12-21
 
   # NEPRA order on K-Electric (section 27C), 2026-08-31: the regulator's review of 620 listed
   # feeders (outage hours vs schedule). Approved 2026-10-13; one document, fetched once.

@@ -43,8 +43,9 @@ SIZE_QUERIES = {
     "planned_shutdowns": "select count(*) from fct_planned_shutdown",
     "maintenance_windows": "select count(*) from fct_maintenance_window",
 }
-# Fetch notes that are not failures: unchanged files and links the audit records as broken.
-QUIET_NOTES = ("same content", "not modified", "known broken")
+# Fetch notes that are not failures: unchanged files, and broken links or switched-off feeds that
+# the audit records.
+QUIET_NOTES = ("same content", "not modified", "known broken", "feed disabled")
 
 
 def karachi_day(iso_utc: str) -> date:

@@ -136,3 +136,33 @@ def test_known_broken_link_is_a_gap_not_an_error(tmp_path: Path) -> None:
     with PoliteClient(reg.user_agent, 0, transport=httpx.MockTransport(handler)) as c:
         r = run_snapshot(c, SnapshotStore(tmp_path), reg)
     assert r.ok and r.count("gap") == 1 and r.count("error") == 0
+
+
+@pytest.mark.parametrize(
+    "disabled,status,outcome",
+    [(True, 403, "gap"), (False, 403, "error"), (True, 404, "error"), (True, 200, "new")],
+)
+def test_only_a_403_from_a_disabled_feed_is_a_gap(
+    tmp_path: Path, disabled: bool, status: int, outcome: str
+) -> None:
+    cfg = SourceConfig(
+        discovery="fixed_url",
+        url="https://example.pk/feed/",
+        trim="news_headlines",
+        feed_disabled=disabled,
+    )
+    reg = Registry(
+        user_agent="roshni-pipeline/0.1 (+test)",
+        min_request_interval_seconds=0,
+        sources={"news_x": cfg},
+    )
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        if req.url.path == "/robots.txt":
+            return httpx.Response(200, text="User-agent: *\nAllow: /\n")
+        return httpx.Response(status, content=RSS)
+
+    with PoliteClient(reg.user_agent, 0, transport=httpx.MockTransport(handler)) as c:
+        r = run_snapshot(c, SnapshotStore(tmp_path), reg)
+    assert [i.outcome for i in r.items] == [outcome]
+    assert r.ok is (outcome != "error")

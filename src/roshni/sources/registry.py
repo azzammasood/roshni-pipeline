@@ -35,6 +35,9 @@ class SourceConfig(BaseModel):
     # Links the publisher lists but that return 404/410 (recorded in data-audit.md): logged as a
     # known gap, not a run failure. Still requested every run, so a fixed link is picked up.
     known_broken: list[str] = []
+    # The publisher switched this feed off and answers 403 (recorded in data-audit.md): logged as a
+    # known gap, not a run failure. Still requested every run, so a restored feed is picked up.
+    feed_disabled: bool = False
 
 
 class Registry(BaseModel):
