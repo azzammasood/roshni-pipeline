@@ -59,7 +59,7 @@ const ICONS: Record<string, SimpleIcon> = {
   "Llama Prompt Guard 2": siMeta,
   "Qwen3.8 27B": siQwen,
   "Gemma 4 31B": siGoogle,
-  "Nemotron 3 Ultra": siNvidia,
+  "Nemotron 3.5 Super VL": siNvidia,
   "Next.js": siNextdotjs,
   OpenRouter: siOpenrouter,
   "pre-commit": siPrecommit,
