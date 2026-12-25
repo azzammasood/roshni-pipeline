@@ -574,7 +574,7 @@ def ask_prepared(
     path = prepared.write(doc, (out or DATA_DIR / "export" / "v1") / "ask")
     tokens = sum(i["tokens"] for i in doc["items"])
     typer.echo(f"wrote {path}: {len(doc['items'])} answers, {tokens:,} tokens")
-    # Today's digest: counts by SQL, one checked sentence or two by the main model.
+    # Today's digest: counts by SQL, one checked sentence by the main model.
     import json
     from datetime import UTC, datetime, timedelta
 
@@ -583,7 +583,7 @@ def ask_prepared(
     now = datetime.now(UTC)
     con = sqlguard.connect(db or engine.default_db())
     try:
-        d = digest.build(con, cfg.pinned(cfg.labels()[0]), (now + timedelta(hours=5)).date(), now,
+        d = digest.build(con, cfg.pinned(cfg.labels()[0]), (now + timedelta(hours=5)).date(),
                          log=typer.echo)  # fmt: skip
     finally:
         con.close()

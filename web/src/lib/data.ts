@@ -14,6 +14,7 @@ import type {
   FeedersDocument,
   HealthDocument,
   MaintenanceDocument,
+  MaintenanceUpcomingDocument,
   MaintenanceWindow,
   MetaDocument,
   NationalDocument,
@@ -31,6 +32,7 @@ type Documents = {
   national: NationalDocument;
   news: NewsDocument;
   maintenance: MaintenanceDocument;
+  maintenance_upcoming: MaintenanceUpcomingDocument;
   health: HealthDocument;
   crowd: CrowdDocument;
 };

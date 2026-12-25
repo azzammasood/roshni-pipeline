@@ -2,6 +2,14 @@
 
 Newest first. Format: date — decision — why.
 
+## 2026-12-25 (home page lead; owner: the summary paragraph was bland)
+
+- **A live headline replaces the digest paragraph** (`HomeLead.tsx`, `lib/homeLead.ts`): how many Karachi feeders K-Electric's schedule has dark at this minute and what comes next, the day as a curve with a "now" line, IESCO's scheduled maintenance per day for a week, and the visitor's pinned feeder (or "Find my feeder"). Counts are computed at build from the export; only "now" is worked out in the browser. The static HTML names the day's peak, never a build-time "now".
+- **"6 to 12 hours" is gone**: every feeder on K-Electric's schedule has exactly 6 or 12 hours, so the split is shown (504 and 147 on 25 Dec).
+- **651 feeders, not 611**: the lead counts every feeder with times on the schedule. 611 was only those also on K-Electric's feeder list, which the fairness pages still use.
+- **The model writes one sentence, code picks the point** (`ask/digest.py` angles: a jump tomorrow, busiest day today, busiest day ahead, today only). Checked for one sentence of at most 24 words, each count next to its own day word, no other company or weekday. Shown in English on its own day; Urdu and the fallback use a fixed sentence.
+- **Days IESCO's workbooks do not cover yet are left out**, never drawn as zero (next month's files may be unpublished), and no "busiest day" is claimed unless the whole week is covered.
+
 ## 2026-12-24 (four ways the pipeline could still break; owner: fix all four)
 
 - **A file must be what its name says** (`fetch/filecheck.py`): an error page or empty body answered with HTTP 200 is an error, not stored. Every stored workbook and press release is re-read each day, so one bad copy would have failed every publish. A bad file already in the store is quarantined ("unreadable file: ..."), and the last good schedule is used.
