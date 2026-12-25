@@ -22,10 +22,10 @@ providers:
       HTTP-Referer: https://github.com/azzammasood/roshni-pipeline
       X-Title: roshni-pipeline
     models:
-      # same free ids as config/narrator.yml (known to exist); unknown ids just fail over
-      - id: google/gemma-4-31b-it:free
-      - id: nvidia/nemotron-3-ultra-550b-a55b:free
+      # chosen by `roshni probe-models` (2026-12-25, docs/DECISIONS.md); unknown ids just fail over
+      - id: nvidia/nemotron-3.5-super-vl:free
         params: {reasoning: {effort: low}}
+      - id: google/gemma-4-31b-it:free   # often rate-limited, but fails fast
 max_tokens: 2000
 temperature: 0
 max_wait_s: 20        # longest Retry-After we honour on HTTP 429 (ask-eval raises it)

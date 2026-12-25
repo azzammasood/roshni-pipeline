@@ -32,15 +32,15 @@
       },
       "models": [
         {
-          "id": "google/gemma-4-31b-it:free"
-        },
-        {
-          "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "id": "nvidia/nemotron-3.5-super-vl:free",
           "params": {
             "reasoning": {
               "effort": "low"
             }
           }
+        },
+        {
+          "id": "google/gemma-4-31b-it:free"
         }
       ]
     }

@@ -120,8 +120,8 @@ export function AiDiagram({ t, locale }: { t: D; locale: string }) {
             <text x={697} y={296} className="aid-sub">
               OpenRouter
             </text>
-            <Node x={695} y={304} w={132} logo="Gemma 4 31B" name="Gemma 4" role={r.last} kind="model" />
-            <Node x={833} y={304} w={132} logo="Nemotron 3 Ultra" name="Nemotron 3" role={r.last} kind="model" />
+            <Node x={695} y={304} w={132} logo="Nemotron 3.5 Super VL" name="Nemotron 3.5" role={r.last} kind="model" />
+            <Node x={833} y={304} w={132} logo="Gemma 4 31B" name="Gemma 4" role={r.last} kind="model" />
 
             {/* GitHub */}
             <Node x={40} y={485} w={210} logo="GitHub Actions" name="GitHub Actions" role={r.actions} kind="data" />
