@@ -686,6 +686,9 @@ Chakwal:KATCHERY,KATCHERY,Chakwal,iesco:chakwal:029009,KATECHERI,1,82.4,fuzzy,su
 Chakwal:KHAIR PUR,KHAIR PUR,Chakwal,iesco:chakwal:130802,KHAIR PUR,1,100.0,exact,auto_exact,,
 Chakwal:KHAIR PUR,KHAIR PUR,Chakwal,iesco:chakwal:002222,BHARPUR,2,75.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Chakwal:KHAIR PUR,KHAIR PUR,Chakwal,iesco:chakwal:079107,KHANPUR,3,75.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
+Chakwal:KHANPUR,KHANPUR,Chakwal,iesco:chakwal:079107,KHANPUR,1,100.0,exact,auto_exact,,
+Chakwal:KHANPUR,KHANPUR,Chakwal,iesco:chakwal:130802,KHAIR PUR,2,75.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
+Chakwal:KHANPUR,KHANPUR,Chakwal,iesco:chakwal:002222,BHARPUR,3,71.4,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Chakwal:KHANPUR CITY,KHANPUR CITY,Chakwal,iesco:chakwal:132901,KHAN PUR CITY,1,96.0,fuzzy,suggested,accepted,llm-review 2026-11-27 anthropic/claude-haiku-5.5: Same name with spacing variant
 Chakwal:KHANPUR CITY,KHANPUR CITY,Chakwal,iesco:chakwal:079107,KHANPUR,2,73.7,fuzzy,suggested,rejected,llm-review 2026-11-27 anthropic/claude-haiku-5.5: another candidate accepted
 Chakwal:KHUIAN,KHUIAN,Chakwal,iesco:chakwal:072209,KHOUIAN,1,92.3,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
@@ -1311,6 +1314,7 @@ Islamabad:: Pindorian,: Pindorian,Islamabad,iesco:islamabad:017434,PINDORIAN,1,1
 Islamabad:: Pindorian,: Pindorian,Islamabad,iesco:islamabad:013707,PINDI POINT,2,70.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Islamabad:A-Block,A-Block,Islamabad,,,0,0,,no_candidate,,
 Islamabad:A.P.H.S,A.P.H.S,Islamabad,,,0,0,,no_candidate,,
+Islamabad:A.Q Khan,A.Q Khan,Islamabad,,,0,0,,no_candidate,,
 Islamabad:ADBP,ADBP,Islamabad,iesco:islamabad:022305,ADBP,1,100.0,exact,auto_exact,,
 Islamabad:AFOHS,AFOHS,Islamabad,iesco:islamabad:061120,FHS,1,75.0,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Islamabad:AIOU,AIOU,Islamabad,iesco:islamabad:022335,AIOU,1,100.0,exact,auto_exact,,
@@ -1326,6 +1330,9 @@ Islamabad:Adiala,Adiala,Islamabad,,,0,0,,no_candidate,,
 Islamabad:Adiala Jail,Adiala Jail,Islamabad,,,0,0,,no_candidate,,
 Islamabad:Affandi Colony,Affandi Colony,Islamabad,,,0,0,,no_candidate,,
 Islamabad:Ahmedal,Ahmedal,Islamabad,,,0,0,,no_candidate,,
+Islamabad:Air University,Air University,Islamabad,iesco:islamabad:072739,AIR UNIVERISTY,1,92.9,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
+Islamabad:Air University,Air University,Islamabad,iesco:islamabad:072736,BAHRIA UNIVERSITY,2,83.9,fuzzy,suggested,rejected,auto-review: another candidate matched
+Islamabad:Air University,Air University,Islamabad,iesco:islamabad:072710,ISLAMIC UNIVERSITY,3,81.2,fuzzy,suggested,rejected,auto-review: another candidate matched
 Islamabad:Airport,Airport,Islamabad,,,0,0,,no_candidate,,
 Islamabad:Airport Society,Airport Society,Islamabad,,,0,0,,no_candidate,,
 Islamabad:Akram Shaheed,Akram Shaheed,Islamabad,iesco:islamabad:105512,AZAD SHAHEED,1,80.0,fuzzy,suggested,rejected,llm-review 2026-10-16 anthropic/claude-haiku-5.5: Different personal name; AZAD differs from AKRAM
@@ -1575,6 +1582,7 @@ Islamabad:G-10 Muave Area,G-10 Muave Area,Islamabad,,,0,0,,no_candidate,,
 Islamabad:G-10 markaz,G-10 markaz,Islamabad,iesco:islamabad:122315,G-10 MARKAZ,1,100.0,exact,auto_exact,,
 Islamabad:G-10 markaz,G-10 markaz,Islamabad,iesco:islamabad:072720,G10 MARKAZ,2,95.2,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Islamabad:G-10 markaz,G-10 markaz,Islamabad,iesco:islamabad:069222,G11 MARKAZ,3,85.7,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
+Islamabad:G-10 muave Area,G-10 muave Area,Islamabad,,,0,0,,no_candidate,,
 Islamabad:G-10 muaveArea,G-10 muaveArea,Islamabad,iesco:islamabad:122315,G-10 MARKAZ,1,72.0,fuzzy,suggested,,
 Islamabad:G-10/1,G-10/1,Islamabad,iesco:islamabad:122308,G-10/1,1,100.0,exact,auto_exact,,
 Islamabad:G-10/1,G-10/1,Islamabad,iesco:islamabad:122309,G-10 /2,2,83.3,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
@@ -1787,6 +1795,7 @@ Islamabad:ISI,ISI,Islamabad,,,0,0,,no_candidate,,claude-review 2026-10-10: no ca
 Islamabad:ISI (Independent),ISI (Independent),Islamabad,,,0,0,,no_candidate,,
 Islamabad:IT Park,IT Park,Islamabad,iesco:islamabad:122302,F9 PARK,1,71.4,fuzzy,suggested,rejected,claude-review 2026-10-10: names differ in substance or are ambiguous
 Islamabad:IT-Park,IT-Park,Islamabad,iesco:islamabad:122302,F9 PARK,1,71.4,fuzzy,suggested,rejected,claude-review 2026-10-10: names differ in substance or are ambiguous
+Islamabad:ITWAR BAZAR,ITWAR BAZAR,Islamabad,,,0,0,,no_candidate,,
 Islamabad:Industrial,Industrial,Islamabad,,,0,0,,no_candidate,,
 Islamabad:Industrial -3,Industrial -3,Islamabad,,,0,0,,no_candidate,,
 Islamabad:Industrial-II,Industrial-II,Islamabad,,,0,0,,no_candidate,,
@@ -2903,6 +2912,7 @@ Rawalpindi Cantt:Nawaz Colony,Nawaz Colony,Rawalpindi Cantt,iesco:rawalpindi:002
 Rawalpindi Cantt:Nawaz Colony,Nawaz Colony,Rawalpindi Cantt,iesco:rawalpindi:043331,RAILWAY COLONY,2,76.9,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Rawalpindi Cantt:Nawaz Colony,Nawaz Colony,Rawalpindi Cantt,iesco:rawalpindi:043334,MADINA COLONY,3,72.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Rawalpindi Cantt:New 502 Work Shop,New 502 Work Shop,Rawalpindi Cantt,,,0,0,,no_candidate,,
+Rawalpindi Cantt:New 502 WorkShop,New 502 WorkShop,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:New 502 Workshop,New 502 Workshop,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:New 502 workshop,New 502 workshop,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:New Choa Khalsa,New Choa Khalsa,Rawalpindi Cantt,,,0,0,,no_candidate,,
