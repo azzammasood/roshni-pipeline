@@ -2,6 +2,17 @@
 
 Newest first. Format: date — decision — why.
 
+## 2026-12-26 (home page lead; owner: one sentence about Pakistan as a whole)
+
+- **One sentence replaces the live Karachi lead** (`HomeLead.tsx`): "On an average day, Pakistan
+  loses 3.2 hours of power to load shedding", hours marked in yellow. The owner chose it over 3D,
+  clock and bar versions: general, one text style, nothing else.
+- **The number is code, not a model** (`lib/nationalAverage.ts`): the simple mean of the companies'
+  hours a day reported to NEPRA, newest year that every company reported. Its year, "each counted
+  equally", "not a measurement" and NEPRA's under-reporting caveat stand under the company grid.
+- **The daily digest is gone** (`ask/digest.py`, `ask/digest.json`): nothing showed it any more, and
+  it cost a model call a day. The pinned feeder's hours stay on /my-feeder/ and in "Dark now".
+
 ## 2026-12-25 (home page lead; owner: the summary paragraph was bland)
 
 - **A live headline replaces the digest paragraph** (`HomeLead.tsx`, `lib/homeLead.ts`): how many Karachi feeders K-Electric's schedule has dark at this minute and what comes next, the day as a curve with a "now" line, IESCO's scheduled maintenance per day for a week, and the visitor's pinned feeder (or "Find my feeder"). Counts are computed at build from the export; only "now" is worked out in the browser. The static HTML names the day's peak, never a build-time "now".

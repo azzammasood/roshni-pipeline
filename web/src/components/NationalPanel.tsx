@@ -12,6 +12,7 @@ import type { National } from "@/types/v1";
 import { NationalGrid } from "@/components/NationalGrid";
 import { BINS, BIN_LABELS } from "@/lib/nepraBins";
 import { joinList } from "@/lib/cities";
+import { nationalAverage } from "@/lib/nationalAverage";
 
 
 /** "2024-25" -> "2025-26". */
@@ -51,6 +52,7 @@ export function NationalPanel({
   const hasZero = data.series.some((s) => s.reported_hours_per_day === 0);
   const region = t.regions as Record<string, string>;
   const n = (v: number) => num(v, locale);
+  const average = nationalAverage(data.series);
 
   return (
     <section aria-labelledby="national" className="space-y-4">
@@ -109,6 +111,12 @@ export function NationalPanel({
               {fill(t.monthlyLink, { year: (data.as_of ?? "").slice(0, 4) }, locale)}
             </a>
           </p>
+          {/* The source of the sentence at the top of the page (HomeLead). */}
+          {average && (
+            <p className="max-w-prose">
+              {fill(t.averageNote, { hours: n(average.hours), year: average.year, companies: average.companies }, locale)}
+            </p>
+          )}
         </figcaption>
       </figure>
 
