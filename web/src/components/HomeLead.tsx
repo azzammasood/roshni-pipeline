@@ -3,8 +3,8 @@
 // how many Karachi feeders K-Electric's schedule has dark at this minute, the day as a curve with
 // a "now" line, IESCO's announced maintenance day by day, and the visitor's own feeder. The counts
 // come from the export at build (lib/homeLead.ts); only "now" is worked out in the browser. The
-// daily model writes one sentence (export ask/digest.json, `roshni ask-prepared`), shown in English
-// on its own day; otherwise the same fact in a fixed sentence. Everything is a published schedule.
+// day's sentence (export ask/digest.json, `roshni ask-prepared`: by the model, or by code when no
+// model passed) is shown in English on its own day; otherwise a fixed one. Everything is a published schedule.
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { HourLabel, useClock } from "@/components/Clock";
@@ -60,7 +60,7 @@ export function HomeLead({
     if (locale !== "en") return;
     fetch(DIGEST_URL)
       .then((r) => (r.ok ? (r.json() as Promise<Digest>) : null))
-      .then((x) => x && x.date === karachiDate(new Date()) && x.narrated_by && setDigest(x))
+      .then((x) => x && x.date === karachiDate(new Date()) && x.text && setDigest(x))
       .catch(() => {});
   }, [locale]);
 
@@ -103,7 +103,7 @@ export function HomeLead({
         <summary>{d.how}</summary>
         <p>
           {ke && fill(d.howKarachi, { total: ke.total, date: ke.effectiveFrom }, locale)} {d.howIesco}{" "}
-          {digest && fill(d.byModel, { m: digest.narrated_by }, locale)}
+          {digest?.narrated_by && fill(d.byModel, { m: digest.narrated_by }, locale)}
         </p>
       </details>
     </section>

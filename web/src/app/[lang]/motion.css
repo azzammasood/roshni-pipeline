@@ -1992,7 +1992,7 @@ html[dir="rtl"] .ai-node:hover .ai-card {
 }
 .home-lead-headline {
   font-size: clamp(1.9rem, 5vw, 3.4rem);
-  max-width: 22ch;
+  max-width: 32ch;
   text-wrap: balance;
 }
 .home-lead-n {
