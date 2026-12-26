@@ -22,6 +22,17 @@ test("counts the feeders scheduled dark now, and moves with the clock", async ({
   await expect(lead(page)).toContainText("A sentence by the model.");
 });
 
+test("a sentence written by code is shown without crediting a model", async ({ page }) => {
+  await page.clock.setFixedTime(NOW);
+  await page.route(DIGEST, (r) =>
+    r.fulfill({ json: { date: "2026-12-25", text: "A sentence by code.", narrated_by: "" } }),
+  );
+  await page.goto("/roshni-site/en/");
+  await expect(lead(page)).toContainText("A sentence by code.");
+  await lead(page).locator("summary").click();
+  await expect(lead(page)).not.toContainText("was written by");
+});
+
 test("an old sentence is never shown as today's", async ({ page }) => {
   await page.clock.setFixedTime(NOW);
   await digest(page, "2026-12-24");
