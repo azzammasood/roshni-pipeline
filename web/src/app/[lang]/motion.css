@@ -1982,8 +1982,17 @@ html[dir="rtl"] .ai-node:hover .ai-card {
   background: linear-gradient(var(--wire), var(--wire)) 0 66% / 100% 68% no-repeat;
   padding-inline: 0.12em;
 }
-/* Nastaliq is taller and wider than the Latin face at the same size. */
-html[lang="ur"] .home-lead { font-size: clamp(2rem, 5.4vw, 4rem); }
+/* Nastaliq is taller and wider than the Latin face at the same size: the marker must reach the
+   top stroke of "گھنٹے", and the lines need room for it. */
+html[lang="ur"] .home-lead {
+  font-size: clamp(2rem, 5.4vw, 4rem);
+  line-height: 2.6;
+}
+html[lang="ur"] .home-lead-mark {
+  padding-block-start: 0.06em;
+  background-position: 0 0;
+  background-size: 100% 90%;
+}
 
 /* Cloudflare Turnstile's widget, shown only when Cloudflare asks for an interaction. */
 .ask-human:empty {
