@@ -131,7 +131,8 @@
     "planNote": "Where Roshni has a company's own published schedule, its row also shows how many hours a day that schedule plans per feeder. These are plans, not measurements. IESCO's depends on the interruption level, which it does not publish, so it is a range.",
     "popZero": "The company reported 0 hours to NEPRA: its own figure, not a measurement, so the grid shows \"nil reported\" off the colour scale.",
     "popPlan": "Its own published schedule plans {hours} hours a day per feeder.",
-    "aboutFigures": "About these figures: caveats, gaps and policy dates"
+    "aboutFigures": "About these figures: caveats, gaps and policy dates",
+    "averageNote": "The {hours} hours at the top of this page is the average for FY {year}: the simple mean of what {companies} companies reported to NEPRA, each counted equally. It is not a measurement, and NEPRA says some companies under-report."
   },
   "monthly": {
     "kicker": "Month by month",
@@ -1071,34 +1072,9 @@
     ],
     "stepsMore": "The numbered steps, in words"
   },
-  "digest": {
-    "title": "Today's published schedules",
-    "karachi": "Karachi · K-Electric's schedule, in effect since {date}",
-    "now": "{n} Karachi feeders are scheduled dark right now.",
-    "noneNow": "No Karachi feeder is scheduled dark right now.",
-    "peakHeadline": "{n} Karachi feeders are scheduled dark at {time}.",
-    "peakNow": "That is the day's peak, out of {total} feeders on the schedule.",
-    "peakAt": "The day's peak is at {time}: {n} of {total} feeders.",
-    "noneBy": "By {time}, none are.",
-    "starts": "The next windows start at {time}.",
-    "quiet": "none",
-    "chart": "Karachi feeders scheduled dark through the day, out of {total}. The peak is {n}, from {start} to {end}.",
-    "hoursIntro": "Scheduled each day:",
-    "hours": "{h} hours for {n} feeders",
-    "iesco": "Islamabad and Rawalpindi · IESCO",
-    "maintTwo": "Feeders with scheduled maintenance: {today} today, {tomorrow} tomorrow.",
-    "maintOne": "Feeders with scheduled maintenance: {today} today.",
-    "maintNone": "IESCO's published maintenance schedule does not cover today yet.",
-    "week": "Feeders with scheduled maintenance, by day",
-    "today": "Today",
-    "shutdowns": "Planned shutdowns listed for today in IESCO's press releases: {n}",
-    "mine": "Which hours are yours?",
-    "find": "Find my feeder",
-    "open": "See its full day",
-    "how": "How this was written",
-    "howKarachi": "The Karachi count is worked out in your browser from K-Electric's published schedule, which lists times for {total} feeders and has been in effect since {date}.",
-    "howIesco": "The maintenance counts come from IESCO's published maintenance schedule; days it does not cover yet are left out.",
-    "byModel": "The sentence about IESCO was written by {m} and checked by code, like Ask Roshni's answers."
+  "homeLead": {
+    "sentence": "On an average day, Pakistan loses {hours} of power to load shedding.",
+    "hours": "{n} hours"
   },
   "searchWords": {
     "prompt": "What does your bill or your area call this feeder?",

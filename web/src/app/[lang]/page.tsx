@@ -6,10 +6,8 @@ import { PageNav } from "@/components/PageNav";
 import { Reveal } from "@/components/Reveal";
 import { fill } from "@/i18n/dictionaries";
 import { loadDocument } from "@/lib/data";
-import { karachiDay, maintenanceDays } from "@/lib/homeLead";
 import { schedulePlans } from "@/lib/plans";
 import { resolveLocale } from "@/lib/locale";
-import { karachiDate } from "@/lib/time";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { locale, dict } = await resolveLocale(params);
@@ -19,9 +17,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const news = await loadDocument("news");
   const profiles = (await loadDocument("dark_profiles")).data;
   const plans = schedulePlans(profiles, national.data, locale);
-  const upcoming = await loadDocument("maintenance_upcoming");
-  const builtOn = karachiDate(new Date(upcoming.generated_at));
-  const days = maintenanceDays(upcoming.data, (await loadDocument("planned_shutdowns")).data, builtOn);
   const { home, common, matchState, sources, lead } = dict;
   const jump: [string, string][] = [
     ["#national", home.jumpNational],
@@ -31,13 +26,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <div className="space-y-12">
       <PageNav label={home.jumpLabel} links={jump} />
-      <HomeLead
-        ke={karachiDay(profiles, builtOn)}
-        days={days}
-        builtOn={builtOn}
-        locale={locale}
-        t={{ digest: dict.digest, lead: dict.lead }}
-      />
+      <HomeLead series={national.data.series} locale={locale} t={dict.homeLead} />
       {/* The national picture first (owner, 2026-10-13), then the visitor's own feeder. */}
       <NationalPanel data={national.data} locale={locale} t={dict.national} plans={plans} />
       <Reveal>

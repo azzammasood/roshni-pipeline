@@ -1971,146 +1971,19 @@ html[dir="rtl"] .ai-node:hover .ai-card {
   from { inline-size: 0; }
 }
 
-/* The home page lead (components/HomeLead.tsx): a night-sky panel in both themes, like the
-   masthead, so the page tokens inside it point at the sky colours. */
+/* The home page lead (components/HomeLead.tsx): one sentence, its hours marked in yellow. */
 .home-lead {
-  --bg: var(--sky);
-  --ink: var(--sky-ink);
-  --muted: var(--sky-muted);
-  --line: var(--sky-line);
-  --accent: var(--wire);
-  background: var(--sky);
-  color: var(--sky-ink);
-  border-block-start: 4px solid var(--wire);
-  padding: 1.25rem;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.6rem;
-}
-@media (min-width: 640px) {
-  .home-lead { padding: 2rem; }
-}
-.home-lead-headline {
-  font-size: clamp(1.9rem, 5vw, 3.4rem);
-  max-width: 22ch;
+  font-size: clamp(2.5rem, 7.4vw, 5.5rem);
   text-wrap: balance;
 }
-.home-lead-n {
-  color: var(--wire);
-  font-weight: 400;
-  font-size: 1.7em;
-  line-height: 0.9;
-}
-.home-lead-sub { font-size: 1.2rem; }
-.home-lead-chart { margin-block: 2.2rem 0; }
-.home-lead-plot {
-  position: relative;
-  block-size: 9rem;
-  border-block-end: 1px solid var(--muted);
-  touch-action: pan-y;
-  cursor: crosshair;
-}
-.home-lead-plot svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
-.home-lead-fill { fill: var(--wire); opacity: 0.22; }
-.home-lead-stroke { fill: none; stroke: var(--wire); stroke-width: 2; }
-.home-lead-quiet {
-  position: absolute;
-  inset-block-end: 0.4rem;
-  transform: translateX(-50%);
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-.home-lead-now {
-  --mark: #ff8a80;
-  position: absolute;
-  inset-block: 0;
-  inline-size: 0;
-  border-inline-start: 2px solid var(--mark);
-  pointer-events: none;
-}
-.home-lead-now.is-probe { --mark: var(--sky-ink); }
-.home-lead-dot {
-  position: absolute;
-  left: -1px;
-  inline-size: 11px;
-  block-size: 11px;
-  border-radius: 50%;
-  background: var(--mark);
-  transform: translate(-50%, -50%);
-}
-.home-lead-tag {
-  position: absolute;
-  left: 0;
-  inset-block-end: calc(100% + 0.3rem);
-  font-family: var(--font-plex), ui-monospace, monospace;
-  font-size: 0.8rem;
+.home-lead-mark {
   white-space: nowrap;
-  padding: 0.05rem 0.4rem;
-  background: var(--mark);
   color: #14213d;
+  background: linear-gradient(var(--wire), var(--wire)) 0 66% / 100% 68% no-repeat;
+  padding-inline: 0.12em;
 }
-.home-lead-axis {
-  position: relative;
-  block-size: 1.5rem;
-  font-family: var(--font-plex), ui-monospace, monospace;
-  font-size: 0.75rem;
-  color: var(--muted);
-}
-.home-lead-axis span { position: absolute; top: 0.25rem; white-space: nowrap; }
-.home-lead-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  gap: 1.75rem 3rem;
-  margin-block-start: 1rem;
-  padding-block-start: 1.5rem;
-  border-block-start: 1px solid var(--line);
-}
-.home-lead-line {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 1.45rem;
-  line-height: 1.25;
-  padding-block: 0.4rem 0.6rem;
-}
-.home-lead-week { display: flex; align-items: flex-end; gap: 0.5rem; list-style: none; }
-.home-lead-week li {
-  flex: 1 1 0;
-  min-inline-size: 0;
-  display: grid;
-  justify-items: center;
-  gap: 0.2rem;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-.home-lead-bar { inline-size: 100%; min-block-size: 2px; background: var(--sky-muted); }
-.home-lead-week .is-today { color: var(--sky-ink); font-weight: 600; }
-.home-lead-week .is-today .home-lead-bar { background: var(--wire); }
-.home-lead-cta {
-  display: inline-block;
-  background: var(--wire);
-  color: #14213d;
-  font-weight: 600;
-  padding: 0.65rem 1.25rem;
-}
-.home-lead-cta:hover { background: var(--sky-ink); }
-.home-lead-how { font-size: 0.85rem; color: var(--muted); }
-.home-lead-how summary { cursor: pointer; inline-size: fit-content; padding-block: 0.25rem; }
-.home-lead-how p { max-width: 65ch; padding-block-start: 0.35rem; }
-@media (prefers-reduced-motion: no-preference) {
-  .home-lead-plot svg { animation: home-lead-draw 1.4s ease-out both; }
-  .home-lead-now:not(.is-probe) .home-lead-dot { animation: home-lead-pulse 2.4s ease-out infinite; }
-  .home-lead-bar { animation: home-lead-rise 0.6s ease-out both; transform-origin: bottom; }
-}
-@keyframes home-lead-draw {
-  from { clip-path: inset(-5% 100% -5% 0); }
-  to { clip-path: inset(-5% 0 -5% 0); }
-}
-@keyframes home-lead-pulse {
-  from { box-shadow: 0 0 0 0 rgb(255 138 128 / 0.6); }
-  to { box-shadow: 0 0 0 12px rgb(255 138 128 / 0); }
-}
-@keyframes home-lead-rise {
-  from { transform: scaleY(0); }
-}
+/* Nastaliq is taller and wider than the Latin face at the same size. */
+html[lang="ur"] .home-lead { font-size: clamp(2rem, 5.4vw, 4rem); }
 
 /* Cloudflare Turnstile's widget, shown only when Cloudflare asks for an interaction. */
 .ask-human:empty {

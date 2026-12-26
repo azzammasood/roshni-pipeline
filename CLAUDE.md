@@ -48,7 +48,7 @@ uv run roshni report [--engine auto|openrouter|template]   # weekly equity repor
 uv run roshni export [--write-schemas]                     # static JSON -> data/export/v1, validated
 uv run roshni ask "question" [--json] [--model groq/<id>]  # Ask Roshni (GROQ_API_KEY; docs/ask-roshni.md)
 uv run roshni ask-eval [--model P/M] [--only ID] [--main] [--record]   # golden set; --record -> evals/ (weekly in publish)
-uv run roshni ask-prepared                     # prepared answers + today's digest -> export ask/
+uv run roshni ask-prepared                     # prepared answers -> export ask/
 uv run roshni search-words                     # Worker's user-sent words -> aliases (ASK_ADMIN_TOKEN)
 uv run --group mcp roshni mcp [--bundle DIR]   # MCP server over stdio (docs/mcp.md)
 uv run roshni probe-models [--model P/M]       # every chain model through 3 golden items (CI: probe-models.yml)
@@ -158,5 +158,5 @@ data-sources/          hand-downloaded, git-ignored, not managed by code
 - Site review round (2026-12-03, owner): shorter home (heatmap first, folded notes and lists, Month by month on /shutdowns/), one disclaimer, Karachi IBC page off the nav, Urdu dates (Western digits), digest for anyone, health chart tooltips, theme flash fix; dbt fully documented (sources, seeds, macros, tests, exposures; tests/test_dbt_docs.py).
 - Search words from users (2026-12-21, owner): My feeder asks what the bill or area calls the pinned feeder; Worker `POST /v1/search-word` (Turnstile, caps, no digits or personal markers); publish keeps words as search aliases by fixed rules (export 1.16.0, /health/ counts).
 - Crowd outage reports (2026-12-21, owner): Power off / Power back / Low voltage buttons on feeder pages and My feeder via the Worker (`ReportsDO`, Turnstile, 1 per person per feeder per 15 min); "unscheduled outage reported" at 3 off reports in 30 min while no plan shows the feeder dark; possible large-scale outage flag + news signal + timeline on /reports/; /health/ counts and refusals; export 1.17.0 `crowd`.
-- Home page lead (2026-12-25, owner): live Karachi count with the day's curve, IESCO maintenance per day, pinned feeder (`HomeLead.tsx`, `lib/homeLead.ts`); the daily digest is one model sentence on an angle picked by code (`ask/digest.py`).
+- Home page lead (2026-12-26, owner): one sentence, Pakistan's average reported load shedding from the NEPRA figures (`HomeLead.tsx`, `lib/nationalAverage.ts`), its basis under the company grid; no model, no picture. The live Karachi lead and the daily digest are removed.
 - Backend complete. Frontend kickoff (2026-10-11): Next.js static export, English first with Urdu-ready i18n/RTL, no map in v1; hosted from the public repo roshni-site (2026-10-12).
