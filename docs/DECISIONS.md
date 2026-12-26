@@ -2,6 +2,14 @@
 
 Newest first. Format: date — decision — why.
 
+## 2026-12-25 (home page lead; owner: the summary paragraph was bland)
+
+- **A live headline replaces the digest paragraph** (`HomeLead.tsx`, `lib/homeLead.ts`): how many Karachi feeders K-Electric's schedule has dark at this minute and what comes next, the day as a curve with a "now" line, IESCO's scheduled maintenance per day for a week, and the visitor's pinned feeder (or "Find my feeder"). Counts are computed at build from the export; only "now" is worked out in the browser. The static HTML names the day's peak, never a build-time "now".
+- **"6 to 12 hours" is gone**: every feeder on K-Electric's schedule has exactly 6 or 12 hours, so the split is shown (504 and 147 on 25 Dec).
+- **651 feeders, not 611**: the lead counts every feeder with times on the schedule. 611 was only those also on K-Electric's feeder list, which the fairness pages still use.
+- **The model writes one sentence, code picks the point** (`ask/digest.py` angles: a jump tomorrow, busiest day today, busiest day ahead, today only). Checked for one sentence of at most 24 words, each count next to its own day word, no other company or weekday. Shown in English on its own day; Urdu and the fallback use a fixed sentence.
+- **Days IESCO's workbooks do not cover yet are left out**, never drawn as zero (next month's files may be unpublished), and no "busiest day" is claimed unless the whole week is covered.
+
 ## 2026-12-25 (Ask Roshni backup models)
 
 - **Nemotron 3.5 Super VL is the first backup after Groq; Nemotron 3 Ultra is dropped** (owner: test and swap). The probe found both OpenRouter backups unusable: Ultra's only free provider was down (HTTP 404, 0% uptime over a day) and Gemma 4 31B was rate-limited. Five free models went through `roshni probe-models`: Nemotron 3.5 Super VL 3/3 with both narrations accepted; Intellect-4 and Particle-1 1/3, GLM 5.3 and Gemma 4 26B 0/3, nearly all of it rate limits (HTTP 429), so their quality is untested. With `reasoning: low` it scored 3/3 again, 11.7 s a question on average against under 1 s on Groq: slow, but only used when all three Groq models fail. Gemma 4 31B stays second (another provider, fails fast). The weekly report's free models change the same way.

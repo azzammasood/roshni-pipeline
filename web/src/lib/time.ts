@@ -79,6 +79,16 @@ export function dateLabel(iso: string, locale: string): string {
   return `${Number(m[3])} ${names[Number(m[2]) - 1]} ${m[1]}`;
 }
 
+const WEEKDAYS: Record<string, readonly string[]> = {
+  en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+  ur: ["اتوار", "پیر", "منگل", "بدھ", "جمعرات", "جمعہ", "ہفتہ"],
+};
+
+/** Short weekday of an ISO date: "2026-12-25" -> "Fri" (Urdu "جمعہ"). */
+export function weekdayLabel(iso: string, locale: string): string {
+  return (WEEKDAYS[locale] ?? WEEKDAYS.en)[new Date(`${iso}T00:00:00Z`).getUTCDay()];
+}
+
 /** "2026-09" -> "Sep 2026" (Urdu "ستمبر 2026"). Data and `dateTime` attributes stay ISO; anything
  *  that is not an ISO month is returned unchanged. */
 export function monthLabel(isoMonth: string, locale: string): string {
