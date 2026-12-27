@@ -10,29 +10,29 @@ const pinned = (page: Page) => page.evaluate(() => localStorage.getItem("roshni:
 
 test("opening a shared feeder link does not pin it", async ({ page }) => {
   await page.goto(FEEDER);
-  const button = page.getByRole("button", { name: "Pin to home page" });
+  const button = page.getByRole("button", { name: "Pin to My feeder" });
   await expect(button).toBeVisible();
   expect(await pinned(page)).toBeNull();
 });
 
 test("a click pins the feeder, and only in this browser", async ({ page, browser }) => {
   await page.goto(FEEDER);
-  await page.getByRole("button", { name: "Pin to home page" }).click();
-  await expect(page.getByRole("button", { name: "Pinned to home page: unpin" })).toBeVisible();
+  await page.getByRole("button", { name: "Pin to My feeder" }).click();
+  await expect(page.getByRole("button", { name: "Pinned to My feeder: unpin" })).toBeVisible();
   expect(await pinned(page)).toBe(ID);
 
   // Another visitor (a fresh browser context) opening the same link sees no pin.
   const other = await browser.newContext();
   const theirs = await other.newPage();
   await theirs.goto(FEEDER);
-  await expect(theirs.getByRole("button", { name: "Pin to home page" })).toBeVisible();
+  await expect(theirs.getByRole("button", { name: "Pin to My feeder" })).toBeVisible();
   expect(await pinned(theirs)).toBeNull();
   await other.close();
 });
 
 test("Share shows a QR code, WhatsApp and the link to this feeder", async ({ page }) => {
   await page.goto(FEEDER);
-  await page.getByRole("button", { name: "Pin to home page" }).click();
+  await page.getByRole("button", { name: "Pin to My feeder" }).click();
   await page.goto("/roshni-site/en/my-feeder/");
   await page.getByRole("button", { name: "Share", exact: true }).click();
   await expect(page.getByRole("img", { name: "QR code with the link to QAZI ABAD" })).toBeVisible();

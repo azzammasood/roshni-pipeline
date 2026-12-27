@@ -6,9 +6,20 @@ import { expect, test } from "@playwright/test";
 test("one national sentence, with its year and source under the grid", async ({ page }) => {
   await page.goto("/roshni-site/en/");
   await expect(page.locator(".home-lead")).toHaveText(
-    "On an average day, Pakistan loses 3.2 hours of power to load shedding.",
+    "Pakistan loses 3.2 hours of power a day.",
   );
   await expect(page.getByText("is the average for FY 2024-25")).toBeVisible();
+});
+
+test("no single city's schedule on the home page; its own tab lists Islamabad before Karachi", async ({ page }) => {
+  await page.goto("/roshni-site/en/");
+  await expect(page.locator("#listings")).toHaveCount(0);
+  await page.getByRole("link", { name: "Scheduled now" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Who is scheduled to be dark now?");
+  const lists = page.locator("details.group-fold > summary");
+  await expect(lists).toHaveCount(3);
+  await expect(lists.first()).toContainText("IESCO");
+  await expect(lists.last()).toContainText("K-Electric");
 });
 
 for (const theme of ["light", "dark"] as const)

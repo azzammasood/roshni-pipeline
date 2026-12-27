@@ -551,7 +551,7 @@ html.intro-seen .intro {
   z-index: 1;
   background: var(--bg);
 }
-/* Folded lists on the home page (DarkNowPanel Group `folded`). */
+/* Folded lists (DarkNowPanel Group `folded`). */
 details.group-fold > summary {
   list-style-position: inside;
 }
