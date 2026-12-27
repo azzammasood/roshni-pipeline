@@ -28,13 +28,46 @@ GAS = re.compile(r"(?<![a-z])(?:gas|sngpl|ssgc)(?![a-z])", re.I)
 ELECTRIC = re.compile(
     r"power|electric|feeder|wapda|(?<![a-z])(?:[a-z]{1,4}esco|discos?)(?![a-z])", re.I
 )
+# Power cuts abroad (owner, 2026-12-27: a Kyiv story was listed): a headline naming one of these
+# places is excluded unless it also names Pakistan, a place in it or one of its power bodies. A
+# list, so a place not on it still passes. China is left out on purpose: headlines about Chinese-run
+# power plants in Pakistan often name no Pakistani place.
+FOREIGN = re.compile(
+    r"(?<![a-z])(?:"
+    r"ukrain\w*|kyiv|kiev|kharkiv|odes+a|zaporizhzhia|crimea\w*|russia\w*|moscow|"
+    r"gaza\w*|israel\w*|palestin\w*|west bank|leban\w*|beirut|syria\w*|damascus|iraq\w*|baghdad|"
+    r"iran\w*|tehran|kuwait\w*|yemen\w*|egypt\w*|cairo|sudan\w*|libya\w*|"
+    r"afghan\w*|kabul|india|indian|indians|delhi|mumbai|bangladesh\w*|dhaka|"
+    r"sri lanka\w*|colombo|nepal\w*|kathmandu|myanmar|"
+    r"south africa\w*|johannesburg|eskom|nigeria\w*|kenya\w*|ghana\w*|zambia\w*|zimbabwe\w*|"
+    r"cuba|cuban|cubans|havana|venezuela\w*|caracas|puerto ric\w*|chile|chilean\w*|ecuador\w*|"
+    r"spain|spanish|portugal|portuguese|france|french|berlin|germany|britain|heathrow|"
+    r"texas|california\w*|florida|san francisco|japan\w*|taiwan\w*|australia\w*"
+    r")(?![a-z])",
+    re.I,
+)
+PAKISTAN = re.compile(
+    r"(?<![a-z])(?:"
+    r"pakistan\w*|punjab|sindh|balochistan|khyber|kp|ajk|azad kashmir|gilgit\w*|baltistan|"
+    r"karachi\w*|lahore\w*|islamabad|rawalpindi|pindi|peshawar\w*|quetta|multan|faisalabad|"
+    r"gujranwala|sialkot|hyderabad|sukkur|gwadar|makran|mekran|turbat|panjgur|taftan|chaman|"
+    r"torkham|waziristan|"
+    r"nepra|wapda|ntdc|discos?|ke|k-electric|"
+    r"(?:l|i|g|f|m|p|h|s|q|t|haz)esco|mepco|gepco|sepco"
+    r")(?![a-z])",
+    re.I,
+)
 ATOM = "{http://www.w3.org/2005/Atom}"
 
 
 def is_load_shedding_headline(title: str) -> bool:
-    """Electricity load shedding by the headline's own words (shared by trimming and parsing, so
-    a rule change also applies to headlines stored earlier)."""
-    return bool(KEYWORDS.search(title)) and not (GAS.search(title) and not ELECTRIC.search(title))
+    """Electricity load shedding in Pakistan by the headline's own words (shared by trimming and
+    parsing, so a rule change also applies to headlines stored earlier)."""
+    if not KEYWORDS.search(title):
+        return False
+    if GAS.search(title) and not ELECTRIC.search(title):
+        return False
+    return not (FOREIGN.search(title) and not PAKISTAN.search(title))
 
 
 class TrimError(ValueError):

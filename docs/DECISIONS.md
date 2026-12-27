@@ -2,6 +2,13 @@
 
 Newest first. Format: date — decision — why.
 
+## 2026-12-27 (news: stories from abroad)
+
+- **A power-cut headline that names a foreign place is dropped** unless it also names Pakistan, a
+  place in it or a power body (`FOREIGN`, `PAKISTAN` in `fetch/trim.py`). Found on a Kyiv story from
+  Business Recorder. Applied at fetch and again at parse, so stored headlines follow it too; those
+  dropped at parse are quarantined with the reason. It is a list: a place not on it still passes.
+
 ## 2026-12-26 (home page lead; owner: one sentence about Pakistan as a whole)
 
 - **One sentence replaces the live Karachi lead** (`HomeLead.tsx`): "On an average day, Pakistan
