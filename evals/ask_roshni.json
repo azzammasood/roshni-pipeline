@@ -2,29 +2,16 @@
   "models": [
     {
       "model": "groq/openai/gpt-oss-120b",
-      "items": 14,
-      "overall_pct": 92.9,
-      "answer_accuracy_pct": 90.9,
+      "items": 10,
+      "overall_pct": 90.0,
+      "answer_accuracy_pct": 88.9,
       "refusal_accuracy_pct": 100.0,
       "guard_accuracy_pct": null,
-      "narration_pass_pct": 90.0,
-      "narration_ur_pass_pct": 90.0,
-      "tokens_total": 52805,
-      "latency_mean_s": 0.77,
-      "latency_p95_s": 1.17
-    },
-    {
-      "model": "groq/qwen/qwen3.8-27b",
-      "items": 9,
-      "overall_pct": 88.9,
-      "answer_accuracy_pct": 88.9,
-      "refusal_accuracy_pct": null,
-      "guard_accuracy_pct": null,
       "narration_pass_pct": 87.5,
-      "narration_ur_pass_pct": 62.5,
-      "tokens_total": 31334,
-      "latency_mean_s": 0.83,
-      "latency_p95_s": 1.01
+      "narration_ur_pass_pct": 75.0,
+      "tokens_total": 34198,
+      "latency_mean_s": 0.67,
+      "latency_p95_s": 0.89
     },
     {
       "model": "groq/openai/gpt-oss-20b",
@@ -38,6 +25,19 @@
       "tokens_total": 40753,
       "latency_mean_s": 0.83,
       "latency_p95_s": 1.29
+    },
+    {
+      "model": "groq/qwen/qwen3.8-27b",
+      "items": 2,
+      "overall_pct": 50.0,
+      "answer_accuracy_pct": 50.0,
+      "refusal_accuracy_pct": null,
+      "guard_accuracy_pct": null,
+      "narration_pass_pct": 0.0,
+      "narration_ur_pass_pct": 0.0,
+      "tokens_total": 3398,
+      "latency_mean_s": 0.5,
+      "latency_p95_s": 0.5
     },
     {
       "model": "openrouter/google/gemma-4-31b-it:free",
@@ -316,16 +316,16 @@
     {
       "date": "2026-12-27",
       "model": "groq/openai/gpt-oss-120b",
-      "passed": 13,
-      "total": 14,
-      "score_pct": 92.9
+      "passed": 9,
+      "total": 10,
+      "score_pct": 90.0
     },
     {
       "date": "2026-12-27",
       "model": "groq/qwen/qwen3.8-27b",
-      "passed": 8,
-      "total": 9,
-      "score_pct": 88.9
+      "passed": 1,
+      "total": 2,
+      "score_pct": 50.0
     }
   ],
   "items_last": {
