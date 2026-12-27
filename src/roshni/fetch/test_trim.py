@@ -119,6 +119,21 @@ def test_unreadable_feed_is_logged_not_stored(tmp_path: Path) -> None:
     "title,keep",
     [
         ("No eight-hour gas loadshedding in Rawalpindi: SNGPL", False),
+        # Abroad (owner, 2026-12-27), unless Pakistan is in the headline too.
+        (
+            "Russian strikes hit two bridges in Kyiv, cause water, power cuts, mayor says",
+            False,
+        ),
+        ("Eskom suspends load-shedding across South Africa", False),
+        ("Delhi swelters through power cuts", False),
+        ("Power outages in Gwadar as supply from Iran is suspended", True),
+        ("Afghan transit trade stalls as power cuts hit Torkham", True),
+        # Live on 2026-12-27: no place named, or one the lists do not know, is kept.
+        ("JI plans protest in Malakand against flour crisis, power cuts", True),
+        ("Dhabeji and NEK stations to face power outages", True),
+        ("Leghari agrees to reduce load shedding in high-loss areas of KP", True),
+        ("Small traders assail KE for power outages", True),
+        ("Frequent, prolonged power cuts irk Pindi residents", True),
         ("SSGC announces load shedding for CNG stations", False),
         ("Governor urges PM to take notice of power, gas loadshedding", True),
         ("70% of K-Electric feeders loadshedding free", True),

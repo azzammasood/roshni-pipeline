@@ -58,7 +58,7 @@ def parse_snapshot(path: Path, source: str, fetched_at: datetime | None) -> Pars
             res.reject(prov, f"item {i}", json.dumps(it)[:500], "missing title or non-https link")
             continue
         if not is_load_shedding_headline(title):
-            res.reject(prov, f"item {i}", title, "not about electricity load shedding (filter)")
+            res.reject(prov, f"item {i}", title, "not about load shedding in Pakistan (filter)")
             continue
         res.rows.append(
             NewsHeadline(
