@@ -2,6 +2,15 @@
 
 Newest first. Format: date — decision — why.
 
+## 2026-12-27 (home page: national only)
+
+- **"Who is scheduled to be dark now?" moved from the home page to its own tab** (`/now/`; owner: no
+  bias towards Karachi, and if any city leads it is Islamabad). Only K-Electric publishes one daily
+  schedule, so its list was the one open by default. On the new tab IESCO comes first and the
+  K-Electric list is folded like the others. The home page is the sentence, the grid and the news.
+- **Shorter, smaller lead:** "Pakistan loses 3.2 hours of power a day." The average and its source
+  stay in the note under the grid.
+
 ## 2026-12-27 (news: stories from abroad)
 
 - **A power-cut headline that names a foreign place is dropped** unless it also names Pakistan, a

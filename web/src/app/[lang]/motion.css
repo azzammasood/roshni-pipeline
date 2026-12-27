@@ -1973,7 +1973,7 @@ html[dir="rtl"] .ai-node:hover .ai-card {
 
 /* The home page lead (components/HomeLead.tsx): one sentence, its hours marked in yellow. */
 .home-lead {
-  font-size: clamp(2.5rem, 7.4vw, 5.5rem);
+  font-size: clamp(2.1rem, 4.6vw, 3.25rem);
   text-wrap: balance;
 }
 .home-lead-mark {
@@ -1985,7 +1985,7 @@ html[dir="rtl"] .ai-node:hover .ai-card {
 /* Nastaliq is taller and wider than the Latin face at the same size: the marker must reach the
    top stroke of "گھنٹے", and the lines need room for it. */
 html[lang="ur"] .home-lead {
-  font-size: clamp(2rem, 5.4vw, 4rem);
+  font-size: clamp(1.7rem, 3.8vw, 2.6rem);
   line-height: 2.6;
 }
 html[lang="ur"] .home-lead-mark {

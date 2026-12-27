@@ -20,7 +20,6 @@ import { useExport } from "@/lib/useExport";
 import { DateText } from "@/components/DateText";
 import { ScrollRegion } from "@/components/ScrollRegion";
 import { useClock, useClockMode } from "@/components/Clock";
-import { usePin } from "@/lib/pin";
 
 type Strings = Pick<
   Dictionary,
@@ -80,11 +79,9 @@ function writeUrl(at: string | null, level: IescoLevel | null, q: string) {
 export function DarkNowPanel({
   locale,
   t,
-  counts,
 }: {
   locale: string;
   t: Strings;
-  counts: string;
 }) {
   const state = useExport([
     "feeders",
@@ -99,7 +96,6 @@ export function DarkNowPanel({
   const [query, setQuery] = useState("");
   const loaded = useRef(false);
   const clock = useClock();
-  const pin = usePin();
 
   useEffect(() => {
     const u = readUrl();
@@ -182,10 +178,6 @@ export function DarkNowPanel({
   const maintenance = rows.filter((r) => r.kind === "maintenance");
 
   const ready = state.status === "ready" ? state.data : null;
-  const scheduled = useMemo(
-    () => ready?.feeders.data.filter((f) => f.has_schedule) ?? [],
-    [ready],
-  );
   const profiles = useMemo(
     () =>
       new Map((ready?.dark_profiles.data ?? []).map((p) => [p.feeder_id, p])),
@@ -213,193 +205,170 @@ export function DarkNowPanel({
       scenario: unique((k) => k.startsWith("scenario_level_")),
     };
   }, [result, profiles]);
-  const pinned = pin ? scheduled.find((f) => f.feeder_id === pin) : undefined;
   const time = result ? clock(result.minuteOfDay) : "";
 
   return (
-    <div className="space-y-10">
-      <div className="space-y-4">
-        {/* The visitor's own feeder lives on its own tab (owner, 2026-10-20); here only a pointer. */}
-        <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <span className="kicker">{t.lead.kicker}</span>
-          <span className="headline text-xl sm:text-2xl">
-            {pinned
-              ? fill(t.home.yourFeederPinned, { name: pinned.name }, locale)
-              : t.home.yourFeederNone}
-          </span>
-          <Link
-            prefetch={false}
-            href={`/${locale}/my-feeder/`}
-            transitionTypes={["nav-forward"]}
-            className="link"
+    <section aria-labelledby="listings" className="space-y-5">
+      <div className="space-y-2">
+        <h1 id="listings" className="headline text-3xl sm:text-5xl">
+          {t.home.title}
+        </h1>
+        <p className="max-w-prose">{t.home.intro}</p>
+      </div>
+      <form
+        className="grid gap-3 sm:grid-cols-3 items-end"
+        onSubmit={(e) => e.preventDefault()}
+      >
+        <WhenField
+          value={chosen ?? (now ? toInput(now) : "")}
+          following={!chosen}
+          onChange={setChosen}
+          locale={locale}
+          t={t}
+        />
+        <label className="grid gap-1 text-sm">
+          <span className="kicker">{t.home.level}</span>
+          <select
+            className="field"
+            value={level ?? ""}
+            onChange={(e) =>
+              setLevel(
+                e.target.value
+                  ? (Number(e.target.value) as IescoLevel)
+                  : null,
+              )
+            }
           >
-            {t.home.yourFeederOpen}
-          </Link>
-        </p>
-        <aside
-          aria-label={t.lead.statsLabel}
-          className="rule grid grid-cols-2 sm:grid-cols-4 gap-x-6"
-        >
+            <option value="">{t.home.levelNone}</option>
+            {IESCO_LEVELS.map((n) => (
+              <option key={n} value={n}>
+                {fill(t.home.levelOption, { n }, locale)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="grid gap-1 text-sm">
+          <span className="kicker">{t.common.search}</span>
+          <input
+            type="search"
+            className="field"
+            placeholder={t.common.searchPlaceholder}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </label>
+      </form>
+      {/* Islamabad before Karachi (owner, 2026-12-27). */}
+      <aside
+        aria-label={t.lead.statsLabel}
+        className="rule grid grid-cols-2 sm:grid-cols-4 gap-x-6"
+      >
+        <Stat
+          value={stats ? num(stats.planned, locale) : "–"}
+          text={fill(t.lead.statPlanned, { time }, locale)}
+        />
+        <Stat
+          value={
+            stats && maint.status === "ready"
+              ? num(stats.maintenance, locale)
+              : "–"
+          }
+          text={fill(t.lead.statMaintenance, { time }, locale)}
+        />
+        {level !== null ? (
           <Stat
-            value={stats ? num(stats.ke, locale) : "–"}
-            text={fill(
-              t.lead.statKe,
-              { total: stats ? stats.keTotal : "–", time },
+            value={stats ? num(stats.scenario, locale) : "–"}
+            text={fill(t.lead.statLevel, { n: level, time }, locale)}
+          />
+        ) : (
+          <p className="col-span-2 sm:col-span-1 py-3 text-sm text-muted rule-thin">
+            {t.lead.statLevelNone}
+          </p>
+        )}
+        <Stat
+          value={stats ? num(stats.ke, locale) : "–"}
+          text={fill(
+            t.lead.statKe,
+            { total: stats ? stats.keTotal : "–", time },
+            locale,
+          )}
+        />
+      </aside>
+
+      {state.status === "error" && <p role="alert">{t.common.loadError}</p>}
+      {(state.status === "loading" || !result) &&
+        state.status !== "error" && (
+          <div className="space-y-3">
+            <p className="text-muted">{t.common.loading}</p>
+            <Skeleton lines={5} />
+          </div>
+        )}
+
+      {result && (
+        <>
+          <p
+            aria-live="polite"
+            className="headline text-xl stagger-in"
+            key={`${result.localDate}${result.minuteOfDay}${level}`}
+          >
+            {/* No grand total: IESCO rows are "if level N", not the published daily schedule. */}
+            {fill(
+              t.home.summary,
+              { time: clock(result.minuteOfDay), date: result.localDate },
               locale,
             )}
-          />
-          <Stat
-            value={stats ? num(stats.planned, locale) : "–"}
-            text={fill(t.lead.statPlanned, { time }, locale)}
-          />
-          <Stat
-            value={
-              stats && maint.status === "ready"
-                ? num(stats.maintenance, locale)
-                : "–"
-            }
-            text={fill(t.lead.statMaintenance, { time }, locale)}
-          />
-          {level !== null ? (
-            <Stat
-              value={stats ? num(stats.scenario, locale) : "–"}
-              text={fill(t.lead.statLevel, { n: level, time }, locale)}
-            />
-          ) : (
-            <p className="col-span-2 sm:col-span-1 py-3 text-sm text-muted rule-thin">
-              {t.lead.statLevelNone}
-            </p>
+          </p>
+          {result.notes.length > 0 && (
+            <ul className="space-y-1 text-sm text-muted">
+              {result.notes.map((n, i) => (
+                <li key={i}>{noteText(n, t, locale)}</li>
+              ))}
+            </ul>
           )}
-        </aside>
-      </div>
-
-      <section aria-labelledby="listings" className="rule pt-4 space-y-5">
-        <div className="space-y-2">
-          <p className="kicker">{t.lead.listingsKicker}</p>
-          <h2 id="listings" className="headline text-3xl sm:text-4xl">
-            {t.home.title}
-          </h2>
-          <p className="max-w-prose">{t.home.intro}</p>
-          <p className="text-sm text-muted">{counts}</p>
-        </div>
-        <form
-          className="grid gap-3 sm:grid-cols-3 items-end"
-          onSubmit={(e) => e.preventDefault()}
-        >
-          <WhenField
-            value={chosen ?? (now ? toInput(now) : "")}
-            following={!chosen}
-            onChange={setChosen}
+          {level !== null && (
+            <Group
+              title={fill(t.home.groupScenario, { n: level }, locale)}
+              rows={scenario}
+              locale={locale}
+              t={t}
+            />
+          )}
+          <Group
+            title={t.home.groupPlanned}
+            rows={planned}
+            folded
             locale={locale}
             t={t}
           />
-          <label className="grid gap-1 text-sm">
-            <span className="kicker">{t.home.level}</span>
-            <select
-              className="field"
-              value={level ?? ""}
-              onChange={(e) =>
-                setLevel(
-                  e.target.value
-                    ? (Number(e.target.value) as IescoLevel)
-                    : null,
-                )
-              }
+          <Group
+            title={t.home.groupMaintenance}
+            note={t.home.groupMaintenanceNote}
+            rows={maintenance}
+            status={maint.status}
+            folded
+            locale={locale}
+            t={t}
+          />
+          <Group
+            title={t.home.groupDaily}
+            rows={daily}
+            folded
+            locale={locale}
+            t={t}
+          />
+          <p>
+            <Link
+              prefetch={false}
+              href={`/${locale}/shutdowns/`}
+              transitionTypes={["nav-forward"]}
+              className="link"
             >
-              <option value="">{t.home.levelNone}</option>
-              {IESCO_LEVELS.map((n) => (
-                <option key={n} value={n}>
-                  {fill(t.home.levelOption, { n }, locale)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="grid gap-1 text-sm">
-            <span className="kicker">{t.common.search}</span>
-            <input
-              type="search"
-              className="field"
-              placeholder={t.common.searchPlaceholder}
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-          </label>
-        </form>
-
-        {state.status === "error" && <p role="alert">{t.common.loadError}</p>}
-        {(state.status === "loading" || !result) &&
-          state.status !== "error" && (
-            <div className="space-y-3">
-              <p className="text-muted">{t.common.loading}</p>
-              <Skeleton lines={5} />
-            </div>
-          )}
-
-        {result && (
-          <>
-            <p
-              aria-live="polite"
-              className="headline text-xl stagger-in"
-              key={`${result.localDate}${result.minuteOfDay}${level}`}
-            >
-              {/* No grand total: IESCO rows are "if level N", not the published daily schedule. */}
-              {fill(
-                t.home.summary,
-                { time: clock(result.minuteOfDay), date: result.localDate },
-                locale,
-              )}
-            </p>
-            {result.notes.length > 0 && (
-              <ul className="space-y-1 text-sm text-muted">
-                {result.notes.map((n, i) => (
-                  <li key={i}>{noteText(n, t, locale)}</li>
-                ))}
-              </ul>
-            )}
-            <Group
-              title={t.home.groupDaily}
-              rows={daily}
-              locale={locale}
-              t={t}
-            />
-            {level !== null && (
-              <Group
-                title={fill(t.home.groupScenario, { n: level }, locale)}
-                rows={scenario}
-                locale={locale}
-                t={t}
-              />
-            )}
-            <Group
-              title={t.home.groupPlanned}
-              rows={planned}
-              folded
-              locale={locale}
-              t={t}
-            />
-            <Group
-              title={t.home.groupMaintenance}
-              note={t.home.groupMaintenanceNote}
-              rows={maintenance}
-              status={maint.status}
-              folded
-              locale={locale}
-              t={t}
-            />
-            <p>
-              <Link
-                prefetch={false}
-                href={`/${locale}/shutdowns/`}
-                transitionTypes={["nav-forward"]}
-                className="link"
-              >
-                {t.home.allPlanned}
-              </Link>
-            </p>
-          </>
-        )}
-      </section>
-    </div>
+              {t.home.allPlanned}
+            </Link>
+          </p>
+        </>
+      )}
+    </section>
   );
 }
 

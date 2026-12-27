@@ -34,7 +34,7 @@
   },
   "nav": {
     "label": "Main",
-    "home": "Scheduled now",
+    "home": "Home",
     "shutdowns": "Planned shutdowns",
     "equity": "Karachi schedule hours",
     "about": "About the data",
@@ -43,7 +43,8 @@
     "maker": "Author",
     "myFeeder": "My feeder",
     "health": "Pipeline health",
-    "ask": "Ask Roshni"
+    "ask": "Ask Roshni",
+    "now": "Scheduled now"
   },
   "footer": {
     "lastUpdated": "Data last updated",
@@ -170,8 +171,7 @@
   },
   "home": {
     "title": "Who is scheduled to be dark now?",
-    "intro": "K-Electric schedules apply daily. IESCO publishes one schedule per interruption level and never says which level is in force, so choose a level to see IESCO.",
-    "counts": "{feeders} feeders with published schedules ({iesco} IESCO, {ke} K-Electric).",
+    "intro": "IESCO (Islamabad) publishes one schedule per interruption level and never says which is in force, so choose a level. K-Electric (Karachi) publishes one daily schedule.",
     "time": "Time (Pakistan)",
     "useNow": "Use current time",
     "level": "IESCO interruption level",
@@ -191,12 +191,6 @@
     "hour": "Hour",
     "minute": "Minute",
     "jumpLabel": "On this page",
-    "jumpNational": "Pakistan",
-    "jumpNews": "In the news",
-    "jumpNow": "Dark now",
-    "yourFeederPinned": "Your feeder: {name}",
-    "yourFeederOpen": "Open My feeder",
-    "yourFeederNone": "Find and pin your feeder on the My feeder tab",
     "allPlanned": "All planned shutdowns and maintenance, by date"
   },
   "lead": {
@@ -247,7 +241,6 @@
     "statMaintenance": "IESCO announced maintenance windows (IESCO schedule) at {time}",
     "statLevel": "IESCO feeders scheduled dark at {time} if level {n} is in force",
     "statLevelNone": "Choose an IESCO level to count IESCO feeders.",
-    "listingsKicker": "Every feeder, any time",
     "connecting": "Reading the schedule for",
     "maintNow": "{name} is in an announced maintenance window until {end}",
     "maintNextToday": "{name}'s next announced maintenance is today, {start} to {end}",
@@ -281,8 +274,8 @@
     "release": "Press release",
     "asPrinted": "Name as printed",
     "minutes": "{n} min",
-    "pin": "Pin to home page",
-    "pinned": "Pinned to home page: unpin",
+    "pin": "Pin to My feeder",
+    "pinned": "Pinned to My feeder: unpin",
     "levelStrip": "Scheduled dark windows if IESCO is at {n} hours a day, Pakistan time. The windows are listed below."
   },
   "shutdowns": {
@@ -1073,7 +1066,7 @@
     "stepsMore": "The numbered steps, in words"
   },
   "homeLead": {
-    "sentence": "On an average day, Pakistan loses {hours} of power to load shedding.",
+    "sentence": "Pakistan loses {hours} of power a day.",
     "hours": "{n} hours"
   },
   "searchWords": {

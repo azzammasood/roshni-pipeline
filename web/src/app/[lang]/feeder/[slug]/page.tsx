@@ -70,14 +70,14 @@ export default async function FeederPage({ params }: PageProps<"/[lang]/feeder/[
       <header className="space-y-4">
         <Link
           prefetch={false}
-          href={`/${locale}/`}
+          href={`/${locale}/now/`}
           transitionTypes={["nav-back"]}
           className="link inline-flex items-center gap-1.5 text-sm"
         >
           <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5 fill-none stroke-current rtl:-scale-x-100" strokeWidth={1.6}>
             <path d="M10 3 5 8l5 5" />
           </svg>
-          {dict.nav.home}
+          {dict.nav.now}
         </Link>
         <p className="kicker flex flex-wrap gap-x-2">
           <span>{dict.sources[feeder.source]}</span>
