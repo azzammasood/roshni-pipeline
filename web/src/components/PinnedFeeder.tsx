@@ -13,7 +13,6 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { fill } from "@/i18n/fill";
 import { rich } from "@/i18n/rich";
 import { IESCO_LEVELS, windowStatus, type IescoLevel } from "@/lib/darkNow";
-import { num } from "@/lib/format";
 import { circleName, ibcName } from "@/lib/names";
 import { setPin } from "@/lib/pin";
 import { feederHref } from "@/lib/urls";
@@ -379,6 +378,7 @@ export function FeederFinder({
   const [open, setOpen] = useState(false);
   const [picked, setPicked] = useState<Feeder | null>(null);
   const box = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLUListElement>(null);
   const listId = useId();
   const { lead } = t;
   const all = feeders;
@@ -412,6 +412,8 @@ export function FeederFinder({
       ? { hits: named, near: null }
       : { hits: searchItems(all, text, area.term, false), near: area };
   }, [all, q, term]);
+  // A new search starts at the top of its list.
+  useEffect(() => list.current?.scrollTo(0, 0), [term]);
   // Choosing a feeder "connects" it for a moment (a spark runs into the bulb) before the lead
   // story replaces the finder; instant with reduced motion.
   const choose = (f: Feeder) => {
@@ -504,11 +506,12 @@ export function FeederFinder({
               {status}
             </p>
             {hits.length > 0 && (
-              <ul className="max-h-[22rem] overflow-y-auto">
-                {hits.slice(0, 8).map((f, i) => (
+              <ul ref={list} className="max-h-[22rem] overflow-y-auto">
+                {hits.map((f, i) => (
                   <li
                     key={f.feeder_id}
-                    className="stagger-in border-t border-line"
+                    // Every match is listed; rows out of view are not laid out until scrolled to.
+                    className={`${i < 8 ? "stagger-in " : ""}border-t border-line [content-visibility:auto] [contain-intrinsic-size:auto_3.75rem]`}
                     style={{ "--i": i } as React.CSSProperties}
                   >
                     <button
@@ -540,11 +543,6 @@ export function FeederFinder({
                   </li>
                 ))}
               </ul>
-            )}
-            {hits.length > 8 && (
-              <p className="border-t border-line px-3 py-2 text-sm text-muted">
-                {fill(lead.more, { n: num(hits.length - 8, locale) }, locale)}
-              </p>
             )}
           </div>
         )}
