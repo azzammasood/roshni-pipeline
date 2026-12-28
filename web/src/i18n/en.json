@@ -193,7 +193,6 @@
     "results": "{n} matching feeders",
     "nearResults": "No feeder has that name. {n} feeders in the wider area, {area}:",
     "noResults": "No feeder matches that search.",
-    "more": "{n} more: type more of the name to narrow the list.",
     "pin": "Pin",
     "cancel": "Keep the current feeder",
     "chooseLevel": "IESCO publishes six versions of this schedule, from 2 to 12 hours of load shedding a day, and does not say which one is in force. Pick one to see when this feeder would be off.",
