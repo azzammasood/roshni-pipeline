@@ -4,6 +4,7 @@
 // IESCO is a scenario playbook: the lead never says which level is in force; the visitor picks one.
 // Until they do, an IESCO feeder's lead is its announced maintenance (IESCO's dated schedule).
 import { searchItems, searchText } from "@/lib/search";
+import { nearArea } from "@/lib/searchAreas";
 import { searchAliases } from "@/lib/searchAliases";
 import { DateText } from "@/components/DateText";
 import Link from "next/link";
@@ -389,26 +390,28 @@ export function FeederFinder({
     return () => document.removeEventListener("pointerdown", away);
   }, [open]);
   const term = searchText(q);
-  const hits = useMemo(
-    () =>
-      term.length < 2
-        ? []
-        : searchItems(
-            all,
-            (f) =>
-              [
-                f.name,
-                f.feeder_code ?? "",
-                f.grid ?? "",
-                f.ibc ?? "",
-                f.circle ?? "",
-                circleName(f.circle) ?? "",
-                searchAliases(f.feeder_id, f.search_aliases),
-              ].join(" "),
-            q,
-          ),
-    [all, q, term],
-  );
+  // A neighbourhood no feeder is named after shows its wider area, and the status line says so.
+  const { hits, near } = useMemo(() => {
+    if (term.length < 2) return { hits: [], near: null };
+    const text = (f: Feeder) =>
+      [
+        f.name,
+        f.feeder_code ?? "",
+        f.grid ?? "",
+        f.ibc ?? "",
+        f.circle ?? "",
+        circleName(f.circle) ?? "",
+        searchAliases(f.feeder_id, f.search_aliases),
+      ].join(" ");
+    const area = nearArea(q);
+    // For such a name only feeders carrying the whole name count, not its separate words.
+    const named = area
+      ? all.filter((f) => ` ${searchText(text(f))} `.includes(` ${term} `))
+      : searchItems(all, text, q);
+    return named.length || !area
+      ? { hits: named, near: null }
+      : { hits: searchItems(all, text, area.term, false), near: area };
+  }, [all, q, term]);
   // Choosing a feeder "connects" it for a moment (a spark runs into the bulb) before the lead
   // story replaces the finder; instant with reduced motion.
   const choose = (f: Feeder) => {
@@ -425,9 +428,11 @@ export function FeederFinder({
   const status =
     term.length < 2
       ? ""
-      : hits.length
-        ? fill(lead.results, { n: hits.length }, locale)
-        : lead.noResults;
+      : near && hits.length
+        ? fill(lead.nearResults, { n: hits.length, area: near.label }, locale)
+        : hits.length
+          ? fill(lead.results, { n: hits.length }, locale)
+          : lead.noResults;
   return (
     <section aria-labelledby={hid} className="space-y-3">
       <p className="kicker">{lead.kicker}</p>

@@ -191,6 +191,7 @@
     "findTitle": "Find your feeder",
     "findIntro": "Search by feeder name, code, grid, IBC or circle, then pin it. The pin is kept in this browser only, and this page then shows that feeder.",
     "results": "{n} matching feeders",
+    "nearResults": "No feeder has that name. {n} feeders in the wider area, {area}:",
     "noResults": "No feeder matches that search.",
     "more": "{n} more: type more of the name to narrow the list.",
     "pin": "Pin",

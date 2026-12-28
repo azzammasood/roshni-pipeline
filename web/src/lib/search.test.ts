@@ -57,8 +57,25 @@ describe("searchItems", () => {
     ["korang town islamabad", [4]],
     ["کورنگ ٹاؤن", [4]],
     ["lyari", [6]],
+    ["orangi town", []],
     ["لیاری", [6]],
     ["nowhere", []],
   ])("%s", (q, want) => expect(find(q)).toEqual(want));
   it("lists everything for an empty query", () => expect(find(" . ")).toHaveLength(names.length));
+});
+
+describe("nearArea", () => {
+  const areaNames = Array.from({ length: 7 }, (_, i) => (i === 6 ? "BASRA SOAP IBC - Layari - II" : `X${i} IBC - Malir`));
+  it("areaNames the wider area of a neighbourhood without a feeder", async () => {
+    const { nearArea } = await import("./searchAreas");
+    expect(nearArea("Agra Taj Colony, Karachi")?.label).toBe("Lyari");
+    expect(nearArea("Lines Area")?.term).toBe("jacobline");
+    expect(nearArea("Korang Town")).toBeNull();
+    expect(searchItems(areaNames, (n) => n, nearArea("singo line")!.term, false)).toEqual([areaNames[6]]);
+  });
+});
+
+it("prefers the whole phrase to its separate words", () => {
+  const items = ["AZEEM PARK IBC - Gulshan", "GARDEN CITY GULSHAN-E-MAYMAR IBC - Gadap"];
+  expect(searchItems(items, (n) => n, "gulshan e iqbal")).toEqual([items[0]]);
 });

@@ -8,15 +8,18 @@
 
 /** Another spelling -> the one compared. Applied to both sides, beside the text as printed. */
 const SPELLINGS: Record<string, string> = {
-  mkz: "markaz", univeristy: "university", universty: "university", dhoke: "dhok",
+  mkz: "markaz", sq: "square", univeristy: "university", universty: "university", dhoke: "dhok",
   layari: "lyari", tramri: "taramri", sowan: "soan", satelite: "satellite", centre: "center", bazaar: "bazar",
   flate: "flat", flates: "flats", rd: "road", mohallha: "mohalla", defense: "defence",
+  keamari: "kemari", kiamari: "kemari", maripur: "mauripur", margala: "margalla",
   jauhar: "johar", muhammed: "muhammad", mohammad: "muhammad", mohammed: "muhammad",
 }; // prettier-ignore
 
 /** Typed only: short forms and names of whole areas -> the words the feeder data uses. */
 const PHRASES: [RegExp, string][] = [
   [/\bgulistan e johar\b/g, "johar"],
+  [/\bjacobs? lines?\b/g, "jacobline"],
+  [/\bgulshan e iqbal\b/g, "ibc gulshan"],
   [/\bfederal b area\b/g, "fb area"],
   [/\b(isb|ibd|isloo)\b/g, "islamabad"],
   [/\b(rwp|pindi)\b/g, "rawalpindi"],
@@ -81,6 +84,10 @@ const sound = (s: string) =>
     .replace(/(?<=.)[aeiouhwvy]/g, "")
     .replace(/([a-z])\1+/g, "$1");
 
+/** The query as one phrase, from the start of a word: "orangi town" is not in "korangi town". */
+const phrase = (h: Hay, q: string) => h.forms.some((f) => ` ${f}`.includes(` ${q}`));
+const inside = (h: Hay, q: string) => h.forms.some((f) => f.includes(q));
+
 type Hay = { forms: string[]; words: Set<string>; starts: string[]; sounds?: Set<string> };
 const cache = new Map<string, Hay>();
 function hay(text: string): Hay {
@@ -99,7 +106,7 @@ function hay(text: string): Hay {
 }
 
 function direct(h: Hay, q: string): boolean {
-  if (h.forms.some((f) => f.includes(q))) return true;
+  if (phrase(h, q)) return true;
   const joined = q.replace(/ /g, "");
   if (joined.length >= 4 && h.starts.some((s) => s.startsWith(joined))) return true;
   // Every word, in any order; the last may still be half typed when it has 3 letters or more.
@@ -135,21 +142,30 @@ const typed = (query: string): string[] => {
 export const matchesSearch = (haystack: string, query: string): boolean => {
   if (!searchText(query)) return true;
   const h = hay(haystack);
-  return typed(query).some((q) => direct(h, q));
+  return typed(query).some((q) => direct(h, q) || inside(h, q));
 };
 
-/** The items the query finds, by the first step that finds any. */
-export function searchItems<T>(items: readonly T[], text: (item: T) => string, query: string): T[] {
+/** The items the query finds, by the first step that finds any (`bySound: false` skips step 3). */
+export function searchItems<T>(
+  items: readonly T[],
+  text: (item: T) => string,
+  query: string,
+  bySound = true,
+): T[] {
   if (!searchText(query)) return [...items];
   const forms = typed(query);
   const hays = items.map((i) => hay(text(i)));
   const pick = (test: (h: Hay) => boolean) => items.filter((_, i) => test(hays[i]));
+  const whole = pick((h) => forms.some((q) => phrase(h, q)));
+  if (whole.length) return whole;
   const exact = pick((h) => forms.some((q) => direct(h, q)));
   if (exact.length) return exact;
+  const partial = pick((h) => forms.some((q) => inside(h, q)));
+  if (partial.length) return partial;
   const place = squeeze(forms[forms.length - 1].replace(CITY, " "));
   if (!place) return [];
   const noCity = pick((h) => direct(h, place));
-  if (noCity.length) return noCity;
+  if (noCity.length || !bySound) return noCity;
   const s = sound(place);
   return /^[a-z0-9]{3,}$/.test(s) ? pick((h) => sounds(h).has(s)) : [];
 }
