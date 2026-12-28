@@ -246,6 +246,9 @@ Attock:Katchery 4/C,Katchery 4/C,Attock,,,0,0,,no_candidate,,
 Attock:Khan Abad,Khan Abad,Attock,iesco:attock:014619,KHANABAD,1,94.1,fuzzy,suggested,accepted,claude-review 2026-10-10: same consonant skeleton: spelling variant
 Attock:Khan Abad,Khan Abad,Attock,iesco:attock:014627,HUSSAIN ABAD,2,76.2,fuzzy,suggested,rejected,claude-review 2026-10-10: names differ in substance or are ambiguous
 Attock:Khan Abad,Khan Abad,Attock,iesco:attock:103905,HAFIZ ABAD,3,73.7,fuzzy,suggested,rejected,claude-review 2026-10-10: names differ in substance or are ambiguous
+Attock:Khan abad,Khan abad,Attock,iesco:attock:014619,KHANABAD,1,94.1,fuzzy,suggested,,
+Attock:Khan abad,Khan abad,Attock,iesco:attock:014627,HUSSAIN ABAD,2,76.2,fuzzy,suggested,,
+Attock:Khan abad,Khan abad,Attock,iesco:attock:103905,HAFIZ ABAD,3,73.7,fuzzy,suggested,,
 Attock:KhanAbad,KhanAbad,Attock,iesco:attock:014619,KHANABAD,1,100.0,exact,auto_exact,,
 Attock:KhanAbad,KhanAbad,Attock,iesco:attock:075102,AMINABAD,2,75.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Attock:KhanAbad,KhanAbad,Attock,iesco:attock:012007,SHAMSABAD,3,70.6,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
@@ -340,6 +343,7 @@ Attock:Nisar Shaheed,Nisar Shaheed,Attock,iesco:attock:021221,NAWAJIS SHAHEED,2,
 Attock:Nisar Shaheed (D/C),Nisar Shaheed (D/C),Attock,iesco:attock:021220,NISAR SHAHEED,1,100.0,exact,auto_exact,,
 Attock:Nisar Shaheed (D/C),Nisar Shaheed (D/C),Attock,iesco:attock:021221,NAWAJIS SHAHEED,2,78.6,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Attock:Noorpur,Noorpur,Attock,iesco:attock:103906,NOOR PUR,1,93.3,fuzzy,suggested,accepted,llm-review 2026-11-26 google/gemma-4-26b-a4b-it:free: Spelling variant
+Attock:O/G TOOT OIL,O/G TOOT OIL,Attock,,,0,0,,no_candidate,,
 Attock:P. Small Industrial,P. Small Industrial,Attock,,,0,0,,no_candidate,,claude-review 2026-10-10: no candidate; left unmatched
 Attock:P.M Housing Colony,P.M Housing Colony,Attock,,,0,0,,no_candidate,,
 Attock:PARRI,PARRI,Attock,iesco:attock:029405,PARRI,1,100.0,exact,auto_exact,,
@@ -531,6 +535,7 @@ Chakwal:AHMED ABAD,AHMED ABAD,Chakwal,iesco:chakwal:029003,AHMAD ABAD,1,90.0,fuz
 Chakwal:AKWAL,AKWAL,Chakwal,iesco:chakwal:102413,AKWAL,1,100.0,exact,auto_exact,,
 Chakwal:AKWAL,AKWAL,Chakwal,iesco:chakwal:058201,RAWAL,2,80.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Chakwal:AKWAL,AKWAL,Chakwal,iesco:chakwal:024605,DALWAL,3,72.7,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
+Chakwal:AL-QAIM MILL,AL-QAIM MILL,Chakwal,,,0,0,,no_candidate,,
 Chakwal:ANWARABAD,ANWARABAD,Chakwal,,,0,0,,no_candidate,,
 Chakwal:ARAA BAZAR,ARAA BAZAR,Chakwal,iesco:chakwal:002218,ARA BAZAR,1,94.7,fuzzy,suggested,,
 Chakwal:ARAA BAZAR,ARAA BAZAR,Chakwal,iesco:chakwal:102406,MAIN BAZAR,2,70.0,fuzzy,suggested,,
@@ -2027,6 +2032,7 @@ Islamabad:Patriata,Patriata,Islamabad,iesco:islamabad:013712,PATRIATA,1,100.0,ex
 Islamabad:Peer Mehar Ali Shah,Peer Mehar Ali Shah,Islamabad,iesco:islamabad:069227,PIR MEHAR ALI SHAH,1,91.9,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Islamabad:Pehount,Pehount,Islamabad,,,0,0,,no_candidate,,
 Islamabad:People Colony,People Colony,Islamabad,,,0,0,,no_candidate,,
+Islamabad:Peshawar MOR,Peshawar MOR,Islamabad,iesco:islamabad:022340,G-9/4 (PESHAWAR MORE),1,77.4,fuzzy,suggested,,
 Islamabad:Peshawar MOR / G-9/4,Peshawar MOR / G-9/4,Islamabad,,,0,0,,no_candidate,,
 Islamabad:Peshawar MOR /G-9/4,Peshawar MOR /G-9/4,Islamabad,,,0,0,,no_candidate,,
 Islamabad:Peshawar MOR/G-9/4,Peshawar MOR/G-9/4,Islamabad,,,0,0,,no_candidate,,
@@ -2286,6 +2292,7 @@ Jhelum:Dina.1 (Bakrala),Dina.1 (Bakrala),Jhelum,,,0,0,,no_candidate,,
 Jhelum:Dina.3 (Rohtas),Dina.3 (Rohtas),Jhelum,,,0,0,,no_candidate,,
 Jhelum:Dina.4 (City),Dina.4 (City),Jhelum,iesco:jhelum:046804,DINA CITY,1,90.0,fuzzy,suggested,,
 Jhelum:Dora Badhal,Dora Badhal,Jhelum,iesco:jhelum:004925,DHORA BHADAL,1,87.0,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
+Jhelum:Dudial City-2,Dudial City-2,Jhelum,iesco:jhelum:046804,DINA CITY,1,72.7,fuzzy,suggested,,
 Jhelum:F- 10 (Kala Base),F- 10 (Kala Base),Jhelum,iesco:jhelum:007710,KALA BASE,1,78.3,fuzzy,suggested,accepted,claude-review 2026-10-10: parenthetical names the feeder
 Jhelum:F- 7 (Kutchery),F- 7 (Kutchery),Jhelum,,,0,0,,no_candidate,,claude-review 2026-10-10: no candidate; left unmatched
 Jhelum:F-0 ( Chak Daulat),F-0 ( Chak Daulat),Jhelum,iesco:jhelum:007709,CHAK DULAT,1,80.0,fuzzy,suggested,accepted,claude-review 2026-10-10: parenthetical names the feeder
@@ -2354,6 +2361,7 @@ Jhelum:Katchery Sohawa,Katchery Sohawa,Jhelum,iesco:jhelum:125001,KATCHERY SOHAW
 Jhelum:Khai Kulia,Khai Kulia,Jhelum,iesco:jhelum:126301,KHAI KULIA,1,100.0,exact,auto_exact,,
 Jhelum:Khai Kulia,Khai Kulia,Jhelum,iesco:jhelum:004909,KOT DHMAIK ( KULIA),2,76.9,fuzzy,suggested,rejected,claude-review 2026-10-10: subject already has an exact match
 Jhelum:Kharkha,Kharkha,Jhelum,iesco:jhelum:047015,KHARKA,1,92.3,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
+Jhelum:Khattar Express,Khattar Express,Jhelum,,,0,0,,no_candidate,,
 Jhelum:Khohar,Khohar,Jhelum,iesco:jhelum:047004,KOHAR,1,90.9,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Jhelum:Khohar,Khohar,Jhelum,iesco:jhelum:046811,KHOKHARAN,2,80.0,fuzzy,suggested,rejected,auto-review: another candidate matched
 Jhelum:Khokaran,Khokaran,Jhelum,iesco:jhelum:046811,KHOKHARAN,1,94.1,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
@@ -2408,6 +2416,8 @@ Jhelum:Nougran,Nougran,Jhelum,iesco:jhelum:126306,NAUGRAN,1,85.7,fuzzy,suggested
 Jhelum:Nugran,Nugran,Jhelum,iesco:jhelum:126306,NAUGRAN,1,92.3,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Jhelum:Nugran,Nugran,Jhelum,iesco:jhelum:047001,PURAN,2,72.7,fuzzy,suggested,rejected,auto-review: another candidate matched
 Jhelum:O.P.F,O.P.F,Jhelum,,,0,0,,no_candidate,,
+Jhelum:Onah Town-1,Onah Town-1,Jhelum,,,0,0,,no_candidate,,
+Jhelum:Onnah Town-II,Onnah Town-II,Jhelum,,,0,0,,no_candidate,,
 Jhelum:P.S.Mill,P.S.Mill,Jhelum,,,0,0,,no_candidate,,
 Jhelum:P.T.C,P.T.C,Jhelum,,,0,0,,no_candidate,,
 Jhelum:Pakhwal,Pakhwal,Jhelum,iesco:jhelum:007720,PAKHWAL,1,100.0,exact,auto_exact,,
@@ -2436,6 +2446,7 @@ Jhelum:Scheme-1,Scheme-1,Jhelum,iesco:jhelum:004922,SCHEME 1,1,100.0,exact,auto_
 Jhelum:Scheme-I,Scheme-I,Jhelum,iesco:jhelum:004922,SCHEME 1,1,87.5,fuzzy,suggested,accepted,claude-review 2026-10-10: roman I = 1
 Jhelum:Sector-A,Sector-A,Jhelum,,,0,0,,no_candidate,,
 Jhelum:Sector-C,Sector-C,Jhelum,,,0,0,,no_candidate,,
+Jhelum:Seikhan,Seikhan,Jhelum,,,0,0,,no_candidate,,
 Jhelum:Shah Safeer,Shah Safeer,Jhelum,iesco:jhelum:125006,SHAH SAFEER,1,100.0,exact,auto_exact,,
 Jhelum:Shakreela,Shakreela,Jhelum,iesco:jhelum:047003,SHAKRILA,1,82.4,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Jhelum:Shakreela,Shakreela,Jhelum,iesco:jhelum:126305,SAEELA,2,80.0,fuzzy,suggested,rejected,auto-review: another candidate matched
