@@ -114,10 +114,9 @@
     "cellTitleNil": "{company}, FY {year}: nil reported to NEPRA (0 hours of load shedding a day, the company's own figure)",
     "nilCell": "nil reported",
     "fyShort": "FY",
-    "latestNote": "Years are fiscal years, July to June. FY {year} (July {from} to June {to}) is the newest year in NEPRA's reports; FY {next} will appear once NEPRA publishes its report (Roshni checks NEPRA's list every day).",
     "monthlyLink": "Month by month, from Roshni's own records",
-    "zeroNote": "A grey hatched cell, \"nil reported\", is a 0 the company reported to NEPRA. It is kept off the colour scale because it is the company's own figure, not a measurement and not proof that the power stayed on. NEPRA's caveat below says some companies under-report.",
-    "leadZero": "In FY {year}, {zeros} reported no load shedding to NEPRA; the other companies reported between {min} and {max} hours a day.",
+    "zeroNote": "\"Nil reported\" is a 0 the company itself reported. It is not a measurement, and not proof that the power stayed on.",
+    "leadZero": "In FY {year}, {zeros} reported no load shedding.",
     "and": "and",
     "listComma": ", ",
     "popUnit": "hours a day",
@@ -129,17 +128,17 @@
     "popOpen": "Open {city} in detail",
     "popClose": "Close",
     "planBadge": "own schedule: {hours} h a day",
-    "planNote": "Where Roshni has a company's own published schedule, its row also shows how many hours a day that schedule plans per feeder. These are plans, not measurements. IESCO's depends on the interruption level, which it does not publish, so it is a range.",
+    "planNote": "\"Own schedule\" is how many hours a day the company's own published schedule plans per feeder: a plan, not a measurement. IESCO's is a range because it does not say which interruption level is in force.",
     "popZero": "The company reported 0 hours to NEPRA: its own figure, not a measurement, so the grid shows \"nil reported\" off the colour scale.",
     "popPlan": "Its own published schedule plans {hours} hours a day per feeder.",
     "aboutFigures": "About these figures: caveats, gaps and policy dates",
-    "averageNote": "The {hours} hours at the top of this page is the average for FY {year}: the simple mean of what {companies} companies reported to NEPRA, each counted equally. It is not a measurement, and NEPRA says some companies under-report."
+    "averageNote": "{hours} hours is the simple average of what {companies} companies reported to NEPRA for FY {year} (July to June). Reported, not measured."
   },
   "monthly": {
     "kicker": "Month by month",
     "title": "Planned shutdown hours and K-Electric's schedule, month by month",
     "shutTitle": "IESCO planned shutdowns announced",
-    "shutNote": "Maintenance shutdowns announced in IESCO's press releases, by outage month: the window lengths added up, one per feeder window. Announcements, not load shedding and not measurements.",
+    "shutNote": "From IESCO's press releases: each feeder's window hours, added up by month.",
     "hours": "{h} h",
     "windows": "{w} windows · {r} releases",
     "none": "No releases collected",
@@ -151,21 +150,16 @@
     "keTitle": "K-Electric's published schedule",
     "keHours": "{h} h a day",
     "keNone": "No schedule on file",
-    "keNote": "Average scheduled hours a day across the {n} feeders in K-Electric's schedule, from the schedule effective {date}; each month shows the schedule in force at its end. No earlier K-Electric schedule is on file, so earlier months are blank. A schedule, not a measurement.",
-    "keChanged": "new schedule from {date}",
-    "intro": "NEPRA's figures on the home page are yearly and come from the companies. These monthly totals come from the schedules Roshni has collected itself: IESCO's announced shutdowns added up per month, and the hours a day in K-Electric's schedule at each month's end."
+    "keNote": "Average scheduled hours a day across {n} feeders, from the schedule effective {date}. No earlier schedule is on file.",
+    "keChanged": "new schedule from {date}"
   },
   "news": {
     "kicker": "In the news",
     "title": "Load-shedding headlines",
     "empty": "No load-shedding headlines yet from the approved outlets' feeds.",
-    "note": "Headlines from Dawn, Business Recorder, The Express Tribune and the Associated Press of Pakistan, as each outlet published them and linked to the original. They are the outlets' words, not Roshni's reporting.",
-    "external": "opens the outlet's site in a new tab",
     "quiet": "No new load-shedding headline has appeared in these outlets' feeds since {date}.",
-    "cadence": "Roshni checks the feeds for load-shedding headlines several times a day, and the site is rebuilt every morning.",
     "placesLabel": "Places named in the headline",
     "fuzzy": "{c} name match",
-    "placesNote": "Places under a headline are found in its words by name (near-spellings show their match score). They say what the news is about, not where power went out.",
     "inEnglish": "Headlines are shown in the language the outlet published them in.",
     "more": "Show {n} more headlines"
   },
@@ -182,9 +176,8 @@
     "groupScenario": "IESCO, if level {n} is in force",
     "groupPlanned": "IESCO planned shutdowns (press releases)",
     "groupMaintenance": "IESCO announced maintenance (IESCO schedule)",
-    "groupMaintenanceNote": "From IESCO's monthly maintenance schedules: announced plans to switch feeders off, not measured outages. A window that the grid-station (GSO) file repeats from a circle's file is listed once.",
+    "groupMaintenanceNote": "Announced plans to switch feeders off, not measured outages.",
     "noteNotYet": "The {source} schedule applies from {date}, so it is not shown for this date.",
-    "noteLevel": "IESCO feeders are not shown: choose an interruption level. IESCO's files never say which level is in force.",
     "noteUnmatched": "{n} planned shutdowns name a feeder that could not be matched to the feeder list; they are shown as printed.",
     "noteUnlinkedMaintenance": "{n} announced maintenance windows name a feeder that is not linked to the feeder list; they are shown as printed.",
     "date": "Date",
@@ -240,7 +233,6 @@
     "statPlanned": "IESCO planned shutdowns (press releases) scheduled at {time}",
     "statMaintenance": "IESCO announced maintenance windows (IESCO schedule) at {time}",
     "statLevel": "IESCO feeders scheduled dark at {time} if level {n} is in force",
-    "statLevelNone": "Choose an IESCO level to count IESCO feeders.",
     "connecting": "Reading the schedule for",
     "maintNow": "{name} is in an announced maintenance window until {end}",
     "maintNextToday": "{name}'s next announced maintenance is today, {start} to {end}",
@@ -280,7 +272,7 @@
   },
   "shutdowns": {
     "title": "Planned shutdowns",
-    "intro": "Dated maintenance shutdowns announced in IESCO press releases, as printed. Feeder matches carry a confidence; names that could not be matched are shown as printed.",
+    "intro": "Shutdowns IESCO has announced for maintenance. These are plans: not load shedding and not measurements.",
     "count": "{n} planned shutdown windows from {from} to {to}.",
     "circle": "Circle",
     "allCircles": "All circles",
@@ -294,7 +286,7 @@
     "noticesKicker": "Notices",
     "noticesTitle": "Today and the coming days",
     "noticesNone": "No press-release shutdowns are listed for today or later.",
-    "maintToday": "Today IESCO's maintenance schedules announce {windows} windows on {feeders} feeders: plans to switch feeders off, not measured outages.",
+    "maintToday": "Today IESCO's maintenance schedules announce {windows} windows on {feeders} feeders.",
     "maintTodayLink": "See announced maintenance",
     "today": "Today",
     "dayCount": "planned shutdowns listed",
@@ -401,18 +393,18 @@
     "whatTitle": "What this site shows",
     "what": "Roshni shows the load-shedding schedules that IESCO and K-Electric publish, and the planned shutdowns IESCO announces in press releases. These are plans, not measurements: a feeder listed as scheduled may have had power, and a feeder not listed may not have.",
     "levelsTitle": "IESCO interruption levels",
-    "levels": "IESCO publishes a playbook: one schedule for each interruption level (2 to 12 hours a day). Its files never say which level is in force, so this site never assumes one. You choose the level.",
+    "levels": "IESCO publishes one schedule for each interruption level (2 to 12 hours a day) and never says which is in force. So you choose the level.",
     "timeTitle": "Time",
-    "time": "All times are Pakistan Standard Time (Asia/Karachi, UTC+5, no daylight saving). A window such as 22:35–02:05 crosses midnight; the end minute is not included.",
+    "time": "All times are Pakistan time (UTC+5). A window such as 22:35–02:05 crosses midnight.",
     "matchingTitle": "Matching",
-    "matching": "Feeders are matched to census localities and press-release names by name only. A match's percentage is the name similarity after ignoring case, spacing and punctuation; 100% means identical names, which are accepted automatically. Other matches are decided by written rules, then by a language model choosing only among listed candidates, then by Claude; each shows its confidence, who accepted it and why. Unmatched names are shown as printed.",
+    "matching": "Feeders are matched to census localities and press-release names by name only; the percentage is how alike the names are. Identical names are accepted automatically. The rest are decided by written rules, then a language model, then Claude, and each match shows who accepted it and why.",
     "sourcesTitle": "Sources and effective dates",
     "sourceFile": "File",
     "published": "Label on the source page",
     "basis": "How the date was set",
     "attribution": "Attribution",
     "disclaimer": "Disclaimer",
-    "datesNote": "When a file states no date, its effective date is when the server says the file last changed. That can differ from the label on the source page: IESCO labels its schedule files {label}, but the files were last changed on {date}, so the schedule may have applied since then.",
+    "datesNote": "When a file states no date, its effective date is when the server says it last changed. IESCO labels its schedule files {label}, but they last changed on {date}.",
     "pressFile": "IESCO press releases ({n} releases)",
     "pressFrom": "{from} to {to}",
     "pressBasis": "The shutdown dates printed in each release",
@@ -420,20 +412,12 @@
     "glossaryTitle": "Glossary",
     "glossary": [
       [
-        "Scheduled",
-        "A published plan for when a feeder's power is to be switched off. This site shows schedules only; it never measures whether power actually went off."
-      ],
-      [
         "Feeder",
         "A distribution line from a grid station that supplies a neighbourhood. Schedules are published per feeder."
       ],
       [
         "IBC",
         "K-Electric's Integrated Business Centre, the company's own service area in Karachi."
-      ],
-      [
-        "Interruption level",
-        "IESCO's scenario for how many hours a day feeders are switched off (2 to 12). IESCO publishes one schedule per level and does not say which level is in force."
       ]
     ],
     "sourceName": "Source",
@@ -482,41 +466,40 @@
   "architecture": {
     "kicker": "Architecture · how Roshni works",
     "title": "From a utility's PDF to this page, every day",
-    "intro": "Roshni is a small data platform. It collects published schedules and reports, checks and models them in a warehouse, matches names across sources and publishes this static site. Each step below is a command in one Python command-line tool, and GitHub Actions runs them in order every day.",
+    "intro": "Roshni collects published schedules and reports, checks them, matches names across sources and publishes this site. GitHub Actions runs every step daily.",
     "flowTitle": "The pipeline",
-    "flowHint": "The lamps light in the order the data moves.",
     "toolsLabel": "Tools",
     "stageMore": "What happens here",
     "stages": {
       "sources": {
         "title": "Public sources",
-        "body": "Load-shedding schedules from IESCO and K-Electric, IESCO's planned-shutdown press releases, the PBS Census 2023, NEPRA's performance reports and approved news feeds. Only approved sources, and robots.txt is checked for every host."
+        "body": "Schedules, press releases, the census, NEPRA reports and news feeds. Approved sources only; robots.txt is always checked."
       },
       "snapshot": {
         "title": "Polite snapshots",
-        "body": "A daily job fetches each source at most once a second, asks only for files that changed, and stores every new file once, with its SHA-256 hash and fetch time, on a separate branch."
+        "body": "At most one request a second, only for files that changed. Each new file is stored once with its hash and fetch time."
       },
       "parse": {
         "title": "Parse and check",
-        "body": "One parser per source turns PDFs and spreadsheets into typed rows saved as Parquet. Rows that cannot be read go to quarantine with a reason, and expectation suites check every table."
+        "body": "One parser per source turns files into typed rows. Rows that cannot be read are set aside with a reason."
       },
       "warehouse": {
         "title": "Warehouse",
-        "body": "SQL models build staging views, joins and marts in DuckDB, with tests on every model. The same models run unchanged on Databricks."
+        "body": "Tested SQL models build the tables in DuckDB. The same models run on Databricks."
       },
       "resolve": {
         "title": "Match and analyse",
-        "body": "Feeder names are matched across sources by name similarity. Exact matches are accepted; the rest are decided by written rules, then by a language model choosing only among listed candidates, then by Claude, each with a stored confidence. Descriptive statistics and a weekly summary follow: the model writes prose only, and every number in it is checked."
+        "body": "Names are matched by similarity, each with a stored confidence. Written rules decide first, then a language model, then Claude."
       },
       "publish": {
         "title": "Export and publish",
-        "body": "Tables are exported as versioned JSON, validated against a schema and typed into the site, which is built as static pages in English and Urdu and pushed to GitHub Pages."
+        "body": "Tables become validated JSON, then static pages in English and Urdu on GitHub Pages."
       }
     },
     "runsTitle": "What runs it",
-    "runs": "GitHub Actions is production: a daily snapshot job, then the publish job (parse, validate, build, match, report, export, site), and news feeds every three hours. A failure opens an issue. An Airflow DAG in Docker runs the same commands locally as a showcase.",
+    "runs": "GitHub Actions takes a snapshot and publishes every day, and checks the news every three hours. A failure opens an issue. Airflow runs the same commands locally as a showcase.",
     "checksTitle": "What keeps it honest",
-    "checks": "Golden tests on every parser, expectations on parsed tables and tests on every model. The site has its own gates: every number on the Karachi page is traced back to the export, translations are checked, pages are checked for accessibility in light and dark, and the browser's scheduled-dark logic is compared with Python's on the full export.",
+    "checks": "Every parser, table and model is tested. The site's numbers, translations and accessibility are checked before it is published.",
     "todayTitle": "In today's build",
     "todayNote": "Counts from the published files. Last updated:",
     "statSources": "schedule files in use",
@@ -526,133 +509,54 @@
     "statNews": "headlines on file",
     "principlesTitle": "Rules it follows",
     "principles": [
-      "Schedules are not measurements: a scheduled window is never called an actual outage.",
-      "Nothing is invented: unreadable rows are quarantined with a reason, and known anomalies are flagged.",
-      "Times are shown in Pakistan time (UTC+5) and stored in UTC.",
-      "Approximate matches always show their confidence and who accepted them."
+      "A schedule is never called an actual outage.",
+      "Nothing is invented: unreadable rows are set aside with a reason.",
+      "Approximate matches always show their confidence."
     ],
     "repo": "Source of the published site:",
-    "logosNote": "Logos are trademarks of their owners, shown only to name the tools used (icons from Simple Icons, CC0). Tools without a published icon are shown as lettered tiles.",
+    "logosNote": "Logos are trademarks of their owners, shown only to name the tools (icons: Simple Icons, CC0).",
     "exploreTitle": "Look under the hood",
     "docsLink": "dbt docs and lineage graph",
-    "docsBody": "Every model, column test and source, and the graph of how each table is built from the others.",
+    "docsBody": "Every table and how it is built from the others.",
     "codeLink": "The code on GitHub",
-    "codeBody": "The pipeline, the warehouse models, the tests and this site, with the decisions behind them.",
+    "codeBody": "The pipeline, the tests and this site.",
     "ai": {
       "kicker": "The AI layer",
       "title": "Where language models work, and what checks them",
-      "intro": "Language models do three narrow jobs here: turning a visitor's question into a query, testing themselves every week, and recognising renamed spreadsheet columns. In each one the model only proposes. Code checks the proposal before anything reaches a page, and every number you see comes from a query, never from a model.",
-      "legendLabel": "Key",
-      "legendModel": "Language model step",
-      "legendCode": "Code step: checks, runs, records",
+      "intro": "Language models do three narrow jobs here. In each one the model only proposes; code checks it before anything reaches a page. Every number comes from a query, never from a model.",
       "kindModel": "Model",
       "kindCode": "Code",
-      "stopsLabel": "Stops:",
-      "moreLabel": "Show each step: what it does, what it stops, its files",
       "scoreAsk": "Last weekly eval: Ask Roshni {passed} of {total}",
       "scoreHeal": "parser healing {passed} of {total}",
       "scoreAliases": "{n} column names learned so far",
-      "note": "The models run on free plans: Groq first, OpenRouter when Groq is busy. When both are busy the step fails safely: no question is answered without the checks, and no column name is learned without the proof.",
+      "note": "The models run on free plans. When they are all busy, the step fails safely: nothing skips the checks.",
       "lanes": {
         "ask": {
           "title": "A visitor asks a question",
           "when": "Every question on the Ask page",
-          "body": "Seven steps across your browser, a Cloudflare Worker and the model providers. If the query fails, returns nothing or is refused by the guard, the model gets one corrected try, told why.",
-          "stations": {
-            "gate": {
-              "title": "Limits",
-              "body": "The Worker counts questions per visitor and for the whole site, and the tokens spent each day, in a Durable Object.",
-              "stops": "More than 10 questions a day or 3 a minute from one visitor."
-            },
-            "screen": {
-              "title": "Injection screen",
-              "body": "Meta's Llama Prompt Guard 2 (86M parameters), served by Groq, returns the probability that the question is a jailbreak or injection. 0.5 or more is blocked.",
-              "stops": "Questions that try to override the instructions."
-            },
-            "plan": {
-              "title": "Write the query",
-              "body": "Qwen3.8 27B on Groq (temperature 0, JSON mode) writes one SQL query using only the semantic layer's tables and columns, or refuses with a reason.",
-              "stops": "Questions the data cannot answer, such as measured outages or income."
-            },
-            "guard": {
-              "title": "SQL guard",
-              "body": "In your browser, DuckDB parses the query and the guard walks its parse tree. The same rules run in Python, and tests keep the two in agreement.",
-              "stops": "Anything but a read-only SELECT on allowed tables and columns: no files, no table functions, no SELECT *."
-            },
-            "run": {
-              "title": "Run in your browser",
-              "body": "DuckDB-WASM runs the query over the site's own published data files. There is no database server.",
-              "stops": "Queries that run longer than 10 seconds."
-            },
-            "narrate": {
-              "title": "Write the answer",
-              "body": "The model writes one or two sentences with a blank for every number. Code fills the blanks from the result rows.",
-              "stops": "Nothing on its own: the next step checks it."
-            },
-            "check": {
-              "title": "Check the sentences",
-              "body": "The prose is rejected if it types a number of its own, uses causal words such as “because”, or calls a schedule a measured outage.",
-              "stops": "Made-up numbers and claims. A rejected answer is replaced by a plain template."
-            }
-          }
+          "body": "The drawing above shows the path of one question. If a query fails, the model gets one corrected try."
         },
         "evals": {
           "title": "The AI is tested every week",
           "when": "Mondays, inside the daily publish run",
-          "body": "The same code the site uses is run on questions with known answers and on real workbooks with deliberately changed headers. Each score goes into a history, and a drop raises a notice.",
+          "body": "The models answer questions with known answers and repair deliberately broken files. A drop in the score raises a notice.",
           "stations": {
-            "golden": {
-              "title": "Golden questions",
-              "body": "35 questions with reference queries: some to answer, some to refuse, and injection attempts to block.",
-              "stops": "Nothing: this is the answer key."
-            },
-            "answer": {
-              "title": "Answer them",
-              "body": "The main model answers every golden question through the full Ask pipeline.",
-              "stops": "Its result rows are compared with the reference query's rows, not its wording."
-            },
-            "chaos": {
-              "title": "Break the parser",
-              "body": "Copies of real maintenance workbooks get renamed, abbreviated or Urdu headers, and the model must heal them.",
-              "stops": "A heal counts only if the parse equals the original, row for row."
-            },
-            "score": {
-              "title": "Record the score",
-              "body": "One point per model per run is kept in the repository, about two years of history.",
-              "stops": "Duplicates: a second run on the same day replaces the first."
-            },
-            "alert": {
-              "title": "Raise the alarm",
-              "body": "If Ask Roshni falls below 90% or healing below 85%, the run posts to the pipeline's notices issue.",
-              "stops": "A quiet decline nobody notices."
-            }
+            "golden": "Golden questions",
+            "answer": "Answer them",
+            "chaos": "Break the parser",
+            "score": "Record the score",
+            "alert": "Raise the alarm"
           }
         },
         "heal": {
           "title": "A spreadsheet changes its headers",
           "when": "Every publish run, before parsing",
-          "body": "IESCO's maintenance workbooks are typed by people, and their column names drift. Instead of failing, the parser asks a model which known column a new header means, then proves the answer on every stored workbook.",
+          "body": "When IESCO renames a column, a model says which known column it is. The answer is kept only if every stored file still parses the same.",
           "stations": {
-            "drift": {
-              "title": "Spot the drift",
-              "body": "A workbook drifts when its header row is not found, or when a quarter of its rows land in quarantine.",
-              "stops": "Workbooks that already parse: they are left alone."
-            },
-            "name": {
-              "title": "Name the columns",
-              "body": "The model sees the top rows with column numbers and maps columns to the parser's known fields.",
-              "stops": "Fields or columns that do not exist. The model never writes a row."
-            },
-            "gate": {
-              "title": "Prove it",
-              "body": "The drifted workbook must now parse, and every other stored workbook must parse exactly as before.",
-              "stops": "Any regression: the new names are refused."
-            },
-            "learn": {
-              "title": "Learn it",
-              "body": "Accepted names are written to a settings file with the evidence and committed, so the next run needs no model.",
-              "stops": "Asking the model again about the same header."
-            }
+            "drift": "Spot the drift",
+            "name": "Name the columns",
+            "gate": "Prove it",
+            "learn": "Learn it"
           }
         }
       },
@@ -663,7 +567,7 @@
   "city": {
     "indexKicker": "Pakistan · eleven distribution companies",
     "indexTitle": "Cities",
-    "indexIntro": "One page per distribution company, named by the main city it serves: what the company reported to NEPRA each year and, for Islamabad and Karachi, what its own published schedule plans.",
+    "indexIntro": "One page per distribution company, named by the main city it serves.",
     "cardLatest": "{hours} hours a day reported for FY {year}",
     "back": "All cities",
     "kicker": "{company} · city view",
@@ -673,11 +577,10 @@
     "statRank": "rank of {of} companies, FY {year} (1 = most)",
     "statPeak": "highest year: FY {year}",
     "statYears": "years on record",
-    "reportedNote": "These are the figures each company reported to NEPRA, not measurements. NEPRA says some companies under-report.",
+    "reportedNote": "Reported to NEPRA by the companies, not measured. NEPRA says some under-report.",
     "contrast": "For FY {year}, IESCO reported {reported} hours of load shedding a day to NEPRA. Its own published schedule for the Islamabad circle plans {min} to {max} hours a day per feeder, depending on the interruption level in force.",
-    "contrastNote": "IESCO publishes one schedule for each interruption level and does not say which level is in force, so this is a range of plans, not a measurement.",
     "linesTitle": "Year by year",
-    "linesNote": "Hours a day each company reported to NEPRA, by fiscal year (July to June). {city} is the blue line, the dark grey line is the median of all companies and the light lines are the other companies.",
+    "linesNote": "{city} is the blue line; the dark grey line is the median of all companies.",
     "linesLabel": "Line chart: hours a day reported to NEPRA by {city}, with the median of all companies, by fiscal year. The numbers are in the table below.",
     "unit": "h a day",
     "median": "Median of all companies",
@@ -689,13 +592,13 @@
     "tableMedian": "Median, hours a day",
     "tableRank": "Rank",
     "ringsTitle": "Share of the day",
-    "ringsNote": "One ring per fiscal year, oldest inside. Each arc is the part of a 24-hour day that {company} reported as load shedding, starting at midnight at the top.",
+    "ringsNote": "One ring per year, oldest inside: the part of a day {company} reported as load shedding.",
     "ringsCenter": "hours of 24",
     "scheduleKicker": "Published schedule · not a measurement",
     "iescoTitle": "IESCO's schedule, hour by hour",
-    "iescoNote": "From IESCO's published schedule (in use since {date}). Choose a circle and an interruption level: each spoke of the clock is one hour, as long as the share of the circle's feeders scheduled dark in it, and the table shows the same for each grid.",
+    "iescoNote": "In use since {date}. Each spoke is one hour: the longer it is, the more feeders are scheduled dark.",
     "keTitle": "K-Electric's schedule, hour by hour",
-    "keNote": "From K-Electric's published schedule (effective {date}). Each spoke of the clock is one hour, as long as the share of listed feeders scheduled dark in it; the table shows the same for each IBC. Among listed feeders only: exempt feeders are not published.",
+    "keNote": "Effective {date}. Each spoke is one hour: the longer it is, the more listed feeders are scheduled dark. Exempt feeders are not published.",
     "equityLink": "How K-Electric's schedule hours are spread across Karachi's areas (IBCs), with census indicators",
     "circleLabel": "Circle",
     "levelLabel": "Interruption level",
@@ -708,7 +611,7 @@
     "ibcCol": "IBC",
     "matrixScale": "share of feeders scheduled dark in that hour",
     "shutTitle": "Planned shutdowns announced for the Islamabad circle",
-    "shutNote": "Maintenance shutdowns announced in IESCO's press releases, window hours added up by month. Announcements, not load shedding and not measurements.",
+    "shutNote": "Announced in IESCO's press releases; not load shedding.",
     "noSchedule": "Roshni has no published load-shedding schedule for {company}, so only the figures it reported to NEPRA are shown."
   },
   "maker": {
@@ -751,12 +654,12 @@
     "title": "Announced maintenance shutdowns",
     "titleFor": "Announced maintenance: {circle}",
     "lead": "{windows} shutdown windows announced, {hours} feeder-hours in all, from {from} to {to}.",
-    "note": "From IESCO's monthly maintenance schedules: each row is a feeder switched off for maintenance or construction on a date and time. These are announced plans, not load shedding and not measurements. Hours add up each feeder's window.",
+    "note": "Announced plans, not load shedding and not measurements.",
     "tableLabel": "IESCO announced maintenance, window hours by circle and month",
     "item": "Circle",
     "cellTitle": "{windows} windows on {feeders} feeders",
     "hours": "{h} h",
-    "source": "Source: IESCO maintenance schedules (iesco.com.pk/maintenance-schedule), checked daily. Files cover the dates they print, which can run past the month in their title.",
+    "source": "Source: IESCO maintenance schedules (iesco.com.pk/maintenance-schedule), checked daily.",
     "items": {
       "islamabad": "Islamabad",
       "rawalpindi_city": "Rawalpindi City",
@@ -772,7 +675,7 @@
     "feederNote": "Windows when IESCO's monthly maintenance schedule plans to switch this feeder off. A plan, not a measurement.",
     "purpose": "Purpose",
     "area": "Area affected",
-    "repeats": "The grid-station (GSO) file repeats {n} windows that circle files also list; totals across all rows count each once."
+    "repeats": "{n} windows listed in two files are counted once."
   },
   "myFeeder": {
     "upcomingTitle": "Coming up for this feeder",
@@ -796,7 +699,7 @@
   "health": {
     "kicker": "Operations · pipeline health",
     "title": "How the pipeline is running",
-    "intro": "Every morning a GitHub Actions job fetches the sources, parses and tests them, rebuilds the warehouse and publishes this site. These are the records of those runs: about the pipeline itself, not about load shedding.",
+    "intro": "Records of the daily job that fetches the sources, tests them and publishes this site.",
     "lastRun": "last publish run",
     "succeeded": "succeeded",
     "failed": "failed",
@@ -809,13 +712,12 @@
     "target": "freshness target: the site is never older than this",
     "hours": "{h} h",
     "runsTitle": "Publish runs",
-    "runsNote": "One bar per run, oldest on the left; the height is how long the run took. Failed runs are marked in red and with a cross. A failed run leaves the previous site in place.",
+    "runsNote": "One bar per run, oldest on the left; the height is how long it took. A cross marks a failed run, which leaves the previous site in place.",
     "runsLabel": "Duration of each publish run, oldest first",
     "fetchTitle": "Fetching the sources",
-    "fetchNote": "Requests made each day (documents and news feeds, checked politely with ETag and If-Modified-Since). The darker part is new or changed files stored; a cross marks a day with failed fetches.",
+    "fetchNote": "Requests made each day. The darker part is new or changed files; a cross marks a day with failed requests.",
     "fetchLabel": "Fetches per day, with new files and failures",
     "sizesTitle": "Warehouse size",
-    "sizesNote": "Rows in the main warehouse tables at each publish. History starts on {date}.",
     "sizesNames": {
       "feeders": "Feeders",
       "schedule_windows": "Scheduled windows",
@@ -840,7 +742,7 @@
     "showNumbers": "Show the numbers",
     "openRun": "run log",
     "noRuns": "No run history is available in this build.",
-    "linkBody": "Publish runs, fetch activity, warehouse size, parsing quality, parser healing and Ask Roshni's weekly test and usage, from the pipeline's own records.",
+    "linkBody": "The pipeline's own run records.",
     "footerLink": "Pipeline health",
     "healTitle": "Self-healing parsers",
     "healNote": "IESCO's monthly maintenance files change their column headings without notice. Every publish checks the newest file of each listing row. When a heading the parser has never seen breaks it, an AI model says which column is which, using only fields the parser already knows. The mapping is kept only if that file now parses and every other stored file parses exactly as before. The model never writes a value.",
@@ -908,10 +810,11 @@
       "refused_wrongly": "It should have answered"
     },
     "askRollingCi": "(95% interval {lo}–{hi}%)",
-    "askRolling": "Last 7 days: {p} of {t} answers right over {runs} daily runs ({from} to {to}). Each run scores one seventh of the {all} golden questions and paraphrases, so the week covers every one; the interval shows how much a score from this many questions can move by chance.",
+    "askRolling": "Last 7 days: {p} of {t} right over {runs} daily runs ({from} to {to}). Each run scores one seventh of the {all} questions; the interval shows how much a score can move by chance.",
     "askByQuestion": "Grouped by question: {s}% (95% interval {lo}–{hi}%) over the {q} golden questions, from each of {i} items' latest result. Paraphrases of one question tend to pass or fail together, so this wider interval is the honest one.",
     "askNarratedUr": "Urdu answer",
-    "chartHint": "Point at or tap a bar to read its numbers."
+    "chartHint": "Point at or tap a bar to read its numbers.",
+    "howMeasured": "How this is measured"
   },
   "ask": {
     "kicker": "Ask the data",
@@ -1173,7 +1076,7 @@
     "colBack": "Power back",
     "colLow": "Low voltage",
     "dailyTitle": "Reports per day",
-    "dailyNote": "Counted by the Worker and brought into the data warehouse by the daily publish run. Pakistan days, all feeders together.",
+    "dailyNote": "Pakistan days, all feeders together.",
     "dailyNone": "No reports yet.",
     "colDate": "Date",
     "colRefused": "Refused",
@@ -1194,6 +1097,7 @@
       "too_soon": "Same person and feeder too soon",
       "site_busy": "Too many at once",
       "unavailable": "Feeder list unavailable"
-    }
+    },
+    "howCounted": "How reports are counted and kept"
   }
 }

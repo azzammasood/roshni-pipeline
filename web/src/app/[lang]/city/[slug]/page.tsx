@@ -119,7 +119,6 @@ export default async function City({ params }: PageProps<"/[lang]/city/[slug]">)
           <p className="headline text-xl sm:text-2xl">
             {fill(t.contrast, { year: latest, reported: n(latestRow.reported_hours_per_day), min: n(Math.min(...levelHours)), max: n(Math.max(...levelHours)) }, locale)}
           </p>
-          <p className="text-sm text-muted mt-1">{t.contrastNote}</p>
         </aside>
       )}
 

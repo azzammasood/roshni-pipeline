@@ -8,7 +8,7 @@ test("one national sentence, with its year and source under the grid", async ({ 
   await expect(page.locator(".home-lead")).toHaveText(
     "Pakistan loses 3.2 hours of power a day.",
   );
-  await expect(page.getByText("is the average for FY 2024-25")).toBeVisible();
+  await expect(page.getByText("companies reported to NEPRA for FY 2024-25")).toBeVisible();
 });
 
 test("no single city's schedule on the home page; its own tab lists Islamabad before Karachi", async ({ page }) => {

@@ -20,10 +20,10 @@ export function HomeLead({
   const average = nationalAverage(series);
   if (!average) return null; // no NEPRA rows in this build: say nothing, never guess
   return (
-    <p className="headline home-lead">
+    <h1 className="headline home-lead">
       {rich(t.sentence, {
         hours: <span className="home-lead-mark">{fill(t.hours, { n: num(average.hours, locale) }, locale)}</span>,
       })}
-    </p>
+    </h1>
   );
 }

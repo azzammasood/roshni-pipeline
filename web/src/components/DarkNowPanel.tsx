@@ -28,6 +28,8 @@ type Strings = Pick<
   halves: { am: string; pm: string };
 };
 const PREVIEW_ROWS = 25;
+/** "No level chosen" is said once, in the page's introduction. */
+type ShownNote = Exclude<DarkNote, { kind: "iesco_level_not_chosen" }>;
 
 /** "YYYY-MM-DDTHH:MM" Karachi wall time, the value format of <input type="datetime-local">. */
 const toInput = (d: Date) =>
@@ -206,6 +208,9 @@ export function DarkNowPanel({
     };
   }, [result, profiles]);
   const time = result ? clock(result.minuteOfDay) : "";
+  const notes = (result?.notes ?? []).filter(
+    (n): n is ShownNote => n.kind !== "iesco_level_not_chosen",
+  );
 
   return (
     <section aria-labelledby="listings" className="space-y-5">
@@ -275,15 +280,11 @@ export function DarkNowPanel({
           }
           text={fill(t.lead.statMaintenance, { time }, locale)}
         />
-        {level !== null ? (
+        {level !== null && (
           <Stat
             value={stats ? num(stats.scenario, locale) : "–"}
             text={fill(t.lead.statLevel, { n: level, time }, locale)}
           />
-        ) : (
-          <p className="col-span-2 sm:col-span-1 py-3 text-sm text-muted rule-thin">
-            {t.lead.statLevelNone}
-          </p>
         )}
         <Stat
           value={stats ? num(stats.ke, locale) : "–"}
@@ -318,9 +319,9 @@ export function DarkNowPanel({
               locale,
             )}
           </p>
-          {result.notes.length > 0 && (
+          {notes.length > 0 && (
             <ul className="space-y-1 text-sm text-muted">
-              {result.notes.map((n, i) => (
+              {notes.map((n, i) => (
                 <li key={i}>{noteText(n, t, locale)}</li>
               ))}
             </ul>
@@ -396,7 +397,7 @@ function Stat({ value, text }: { value: string; text: string }) {
   );
 }
 
-function noteText(n: DarkNote, t: Strings, locale: string): string {
+function noteText(n: ShownNote, t: Strings, locale: string): string {
   switch (n.kind) {
     case "not_yet_effective":
       return fill(
@@ -407,8 +408,6 @@ function noteText(n: DarkNote, t: Strings, locale: string): string {
         },
         locale,
       );
-    case "iesco_level_not_chosen":
-      return t.home.noteLevel;
     case "unmatched_shutdowns":
       return fill(t.home.noteUnmatched, { n: n.count }, locale);
     case "unlinked_maintenance":
