@@ -1,5 +1,6 @@
 "use client";
-import { matchesSearch, searchText } from "@/lib/search";
+import { searchItems } from "@/lib/search";
+import { searchAliases } from "@/lib/searchAliases";
 import { DateText } from "@/components/DateText";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -55,19 +56,19 @@ export function ShutdownTable({ locale, t }: { locale: string; t: Strings }) {
     [all],
   );
 
-  const q = searchText(query);
   // Only read the clock when the filter is on (after user input, so never during prerender).
   const today = upcoming ? karachiDate(new Date()) : "";
-  const rows = all.filter(
+  const kept = all.filter(
     (s) =>
       (!circle || s.circle_as_printed === circle) &&
       (!match || s.feeder_match_state === match) &&
-      (!upcoming || s.outage_date >= today) &&
-      (!q ||
-        matchesSearch(
-          `${s.feeder_name_as_printed} ${names.get(s.feeder_id ?? "") ?? ""} ${s.release_no ?? ""}`,
-          q,
-        )),
+      (!upcoming || s.outage_date >= today),
+  );
+  const rows = searchItems(
+    kept,
+    (s) =>
+      `${s.feeder_name_as_printed} ${names.get(s.feeder_id ?? "") ?? ""} ${s.release_no ?? ""} ${searchAliases(s.feeder_id ?? "")}`,
+    query,
   );
   const value = (r: PlannedShutdown): string =>
     sort.key === "date"

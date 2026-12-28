@@ -3,7 +3,7 @@
 // window now or next, and its day as a power line. Without a pin, the page is a feeder finder.
 // IESCO is a scenario playbook: the lead never says which level is in force; the visitor picks one.
 // Until they do, an IESCO feeder's lead is its announced maintenance (IESCO's dated schedule).
-import { matchesSearch, searchText } from "@/lib/search";
+import { searchItems, searchText } from "@/lib/search";
 import { searchAliases } from "@/lib/searchAliases";
 import { DateText } from "@/components/DateText";
 import Link from "next/link";
@@ -393,8 +393,9 @@ export function FeederFinder({
     () =>
       term.length < 2
         ? []
-        : all.filter((f) =>
-            matchesSearch(
+        : searchItems(
+            all,
+            (f) =>
               [
                 f.name,
                 f.feeder_code ?? "",
@@ -404,10 +405,9 @@ export function FeederFinder({
                 circleName(f.circle) ?? "",
                 searchAliases(f.feeder_id, f.search_aliases),
               ].join(" "),
-              term,
-            ),
+            q,
           ),
-    [all, term],
+    [all, q, term],
   );
   // Choosing a feeder "connects" it for a moment (a spark runs into the bulb) before the lead
   // story replaces the finder; instant with reduced motion.
