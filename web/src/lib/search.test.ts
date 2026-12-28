@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matchesSearch, searchText } from "./search";
+import { matchesSearch, searchItems, searchText } from "./search";
 
 describe("matchesSearch", () => {
   it("ignores periods both ways", () => {
@@ -21,7 +21,8 @@ describe("search aliases", () => {
     const text = `SECHS 090001 ${searchAliases("iesco:rawalpindi:090001")}`;
     for (const q of ["F.E.C.H.S", "fechs", "korang", "Korang Town", "S.E.C.H.S"])
       expect(matchesSearch(text, q)).toBe(true);
-    expect(searchAliases("ke:none")).toBe("");
+    expect(searchAliases("iesco:none")).toBe("");
+    expect(searchAliases("ke:none")).toBe("Karachi");
   });
 
   it("adds the words visitors sent that the publish kept", async () => {
@@ -29,6 +30,35 @@ describe("search aliases", () => {
     const text = `Gulshan ${searchAliases("ke:a", ["Old Town", "Bahria"])}`;
     expect(matchesSearch(text, "old town")).toBe(true);
     expect(matchesSearch(text, "bahria")).toBe(true);
-    expect(searchAliases("iesco:rawalpindi:090001", ["Kurri"])).toContain("Korang Kurri");
+    expect(searchAliases("iesco:rawalpindi:090001", ["Kurri"])).toMatch(/ Kurri$/);
   });
+});
+
+describe("searchItems", () => {
+  const names = [
+    "BHARAKHAU 1 UNIVERSTY Islamabad",
+    "G-10/4 G-9 Islamabad",
+    "G-11/4 F-11 Islamabad",
+    "SOWAN GARDEN 1 NPF Rawalpindi",
+    "SECHS NPF Rawalpindi Korang Town",
+    "MEHRAN TOWN IBC - Korangi - II Karachi",
+    "BASRA SOAP IBC - Layari - II Karachi",
+  ];
+  const find = (q: string) => searchItems(names, (n) => n, q).map((n) => names.indexOf(n));
+  it.each([
+    ["g10/4", [1]],
+    ["G 10 4", [1]],
+    ["sector g-10", [1]],
+    ["soan garden", [3]],
+    ["garden soan", [3]],
+    ["Bhara Kahu", [0]],
+    ["barakahu", [0]],
+    ["korang town", [4]],
+    ["korang town islamabad", [4]],
+    ["کورنگ ٹاؤن", [4]],
+    ["lyari", [6]],
+    ["لیاری", [6]],
+    ["nowhere", []],
+  ])("%s", (q, want) => expect(find(q)).toEqual(want));
+  it("lists everything for an empty query", () => expect(find(" . ")).toHaveLength(names.length));
 });

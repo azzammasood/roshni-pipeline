@@ -1,5 +1,5 @@
 "use client";
-import { matchesSearch, searchText } from "@/lib/search";
+import { searchItems } from "@/lib/search";
 import { searchAliases } from "@/lib/searchAliases";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -78,13 +78,7 @@ function writeUrl(at: string | null, level: IescoLevel | null, q: string) {
   );
 }
 
-export function DarkNowPanel({
-  locale,
-  t,
-}: {
-  locale: string;
-  t: Strings;
-}) {
+export function DarkNowPanel({ locale, t }: { locale: string; t: Strings }) {
   const state = useExport([
     "feeders",
     "dark_profiles",
@@ -154,25 +148,27 @@ export function DarkNowPanel({
   const sent = useMemo(
     () =>
       state.status === "ready"
-        ? new Map(state.data.feeders.data.map((f) => [f.feeder_id, f.search_aliases ?? []]))
+        ? new Map(
+            state.data.feeders.data.map((f) => [
+              f.feeder_id,
+              f.search_aliases ?? [],
+            ]),
+          )
         : new Map<string, string[]>(),
     [state],
   );
-  const q = searchText(query);
-  const rows = (result?.rows ?? []).filter(
+  const rows = searchItems(
+    result?.rows ?? [],
     (r) =>
-      !q ||
-      matchesSearch(
-        [
-          r.feederName,
-          r.feederId ?? "",
-          r.area ?? "",
-          areaText(r, t),
-          grids.get(r.feederId ?? "") ?? "",
-          searchAliases(r.feederId ?? "", sent.get(r.feederId ?? "")),
-        ].join(" "),
-        q,
-      ),
+      [
+        r.feederName,
+        r.feederId ?? "",
+        r.area ?? "",
+        areaText(r, t),
+        grids.get(r.feederId ?? "") ?? "",
+        searchAliases(r.feederId ?? "", sent.get(r.feederId ?? "")),
+      ].join(" "),
+    query,
   );
   const daily = rows.filter((r) => r.kind === "daily_cycle");
   const scenario = rows.filter((r) => r.kind.startsWith("scenario_level_"));
@@ -238,9 +234,7 @@ export function DarkNowPanel({
             value={level ?? ""}
             onChange={(e) =>
               setLevel(
-                e.target.value
-                  ? (Number(e.target.value) as IescoLevel)
-                  : null,
+                e.target.value ? (Number(e.target.value) as IescoLevel) : null,
               )
             }
           >
@@ -297,13 +291,12 @@ export function DarkNowPanel({
       </aside>
 
       {state.status === "error" && <p role="alert">{t.common.loadError}</p>}
-      {(state.status === "loading" || !result) &&
-        state.status !== "error" && (
-          <div className="space-y-3">
-            <p className="text-muted">{t.common.loading}</p>
-            <Skeleton lines={5} />
-          </div>
-        )}
+      {(state.status === "loading" || !result) && state.status !== "error" && (
+        <div className="space-y-3">
+          <p className="text-muted">{t.common.loading}</p>
+          <Skeleton lines={5} />
+        </div>
+      )}
 
       {result && (
         <>

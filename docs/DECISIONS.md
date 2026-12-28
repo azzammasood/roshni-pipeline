@@ -2,6 +2,12 @@
 
 Newest first. Format: date — decision — why.
 
+## 2026-12-28 (search for people who do not know the printed name)
+
+- **Looser matching on every feeder search** (owner: usable by an average person; `web/src/lib/search.ts`): spacing, word order and sector style ("G10", "g-10/4"), listed spelling variants, common Urdu words, a city name added at the end; only when nothing matches, the same consonant sounds ("Bhara Kahu" finds BHARAKHAU). Search only: results always show the official name, and no match is stored.
+- **Aliases from the web** (owner; `web/src/lib/searchAliases.ts`), search words only, never an area or data in the export. Sources: market names of sector centres, [Dawn](https://www.dawn.com/news/698235), [Zameen](https://www.zameen.com/blog/famous-markets-islamabad.html), [Wikivoyage](https://en.wikivoyage.org/wiki/Islamabad); CBR Town and PWD, [CDA status list](https://cda.gov.pk/Assets/pdf/status_of_housing_socities.pdf), [ProPakistani](https://propakistani.pk/2022/07/27/cda-cancels-licenses-of-14-housing-societies/); Multi Gardens B-17, [ProPakistani](https://propakistani.pk/2023/06/20/mpchs-multi-gardens-b-17-islamabad-a-cda-approved-housing-scheme/); Federal Employees Cooperative Housing Society's office in Korang Town, [CDA](https://cda.gov.pk/housing-schemes/jinnah-garden-phase-i); Falcon Complex (AFOHS), Zameen listings (weakest). The rest are the full names of organisations printed as initials (AIOU, NIH, OGDC).
+- **Left out because nothing confirmed them:** SEHS, FHS, CCC-2, A.P.H.S, PGHS, AWHS, MVHS, BBSH, CDL, PEACHS.
+
 ## 2026-12-28 ("Korang Town" finds 090001)
 
 - **"Korang Town" is a search alias of 090001** (owner): search matches the whole phrase, so the alias "Korang" (2026-12-20) did not answer "korang town". Neighbourhood names are allowed as search words since 2026-12-21. Search only: still not shown as the feeder's area.
