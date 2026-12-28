@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CrowdEvents } from "@/components/CrowdEvents";
 import { DateText } from "@/components/DateText";
+import { HowMeasured } from "@/components/HowMeasured";
 import { ExportText } from "@/components/ExportText";
 import { ScrollRegion } from "@/components/ScrollRegion";
 import { fill, fromExport } from "@/i18n/dictionaries";
@@ -49,7 +50,8 @@ export default async function Reports({ params }: PageProps<"/[lang]/reports">) 
         <h2 id="rules" className="headline text-3xl">
           {t.rulesTitle}
         </h2>
-        <ul className="list-disc ps-5 space-y-2 max-w-prose">
+        <HowMeasured label={t.howCounted}>
+        <ul className="list-disc ps-5 space-y-2">
           <li>{fill(t.ruleUnscheduled, { n: n(r.unscheduled_threshold), m: n(r.unscheduled_window_min) }, locale)}</li>
           <li>{fill(t.ruleLimit, { m: n(r.per_person_feeder_min), s: n(r.site_per_minute) }, locale)}</li>
           <li>
@@ -68,6 +70,7 @@ export default async function Reports({ params }: PageProps<"/[lang]/reports">) 
           </li>
           <li>{fill(t.ruleKeep, { d: n(r.keep_reports_days) }, locale)}</li>
         </ul>
+        </HowMeasured>
       </section>
 
       <section aria-labelledby="daily" className="rule pt-4 space-y-3">

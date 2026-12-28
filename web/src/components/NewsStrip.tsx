@@ -52,7 +52,6 @@ export function NewsStrip({
               <span lang="en" dir="ltr" className="block text-start">
                 {h.title}
               </span>
-              <span className="sr-only"> ({t.external})</span>
             </a>
             {(h.places ?? []).length > 0 && (
               <ul className="mt-1 flex flex-wrap gap-1.5 text-xs" aria-label={t.placesLabel}>
@@ -103,13 +102,7 @@ export function NewsStrip({
           )}
         </>
       )}
-      <p className="text-sm max-w-prose">
-        {quiet && <strong className="font-semibold">{fill(t.quiet, { date: karachiDate(new Date(newest)) }, locale)} </strong>}
-        {t.cadence}
-      </p>
-      <p className="text-sm text-muted max-w-prose">
-        {t.note} {t.placesNote}
-      </p>
+      {quiet && <p className="text-sm max-w-prose">{fill(t.quiet, { date: karachiDate(new Date(newest)) }, locale)}</p>}
     </section>
   );
 }

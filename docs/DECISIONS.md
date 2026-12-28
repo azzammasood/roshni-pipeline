@@ -2,6 +2,11 @@
 
 Newest first. Format: date — decision — why.
 
+## 2026-12-28 (less text)
+- **Extra text cut from every page the owner listed** ("Cut it all"): home, Scheduled now, Planned shutdowns, city pages, About, Architecture, Pipeline health, Reports. My feeder, Ask Roshni and Author unchanged. Rule: each page says once, in one short line, that its figures are reported or scheduled, not measured.
+- Methods on /health/ and the counting rules on /reports/ fold behind one link (`components/HowMeasured.tsx`). The Architecture page's per-step cards are gone; the AI diagram shows the question's path, the other two lanes keep one line of steps.
+- The home sentence is now the page's `h1`; the table's title is a smaller `h2`.
+
 ## 2026-12-27 (home page: national only)
 
 - **"Who is scheduled to be dark now?" moved from the home page to its own tab** (`/now/`; owner: no

@@ -14,6 +14,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { AskUsage } from "@/components/AskUsage";
 import { SearchWordsHealth } from "@/components/SearchWordsHealth";
 import { ASK_URL } from "@/lib/ask/api";
+import { HowMeasured } from "@/components/HowMeasured";
 import { CrowdHealth } from "@/components/CrowdHealth";
 import type { AskEval, EvalPoint, Healing as HealingDoc } from "@/types/v1";
 
@@ -86,7 +87,7 @@ export default async function Health({ params }: PageProps<"/[lang]/health">) {
         <h2 id="runs" className="headline text-3xl">
           {t.runsTitle}
         </h2>
-        <p className="text-sm max-w-prose">{t.runsNote}</p>
+        <HowMeasured label={t.howMeasured}><p>{t.runsNote}</p></HowMeasured>
         {runs.length === 0 ? (
           <p className="text-muted">{t.noRuns}</p>
         ) : (
@@ -142,7 +143,7 @@ export default async function Health({ params }: PageProps<"/[lang]/health">) {
           <h2 id="fetch" className="headline text-3xl">
             {t.fetchTitle}
           </h2>
-          <p className="text-sm max-w-prose">{t.fetchNote}</p>
+          <HowMeasured label={t.howMeasured}><p>{t.fetchNote}</p></HowMeasured>
           <HealthBars
             label={t.fetchLabel}
             hint={t.chartHint}
@@ -188,7 +189,6 @@ export default async function Health({ params }: PageProps<"/[lang]/health">) {
           <h2 id="sizes" className="headline text-3xl">
             {t.sizesTitle}
           </h2>
-          <p className="text-sm max-w-prose">{fill(t.sizesNote, { date: first.date }, locale)}</p>
           <ScrollRegion label={t.sizesTitle}>
             <table className="data">
               <thead>
@@ -224,7 +224,7 @@ export default async function Health({ params }: PageProps<"/[lang]/health">) {
         <h2 id="quality" className="headline text-3xl">
           {t.qualityTitle}
         </h2>
-        <p className="text-sm max-w-prose">{t.qualityNote}</p>
+        <HowMeasured label={t.howMeasured}><p>{t.qualityNote}</p></HowMeasured>
         <ScrollRegion label={t.qualityTitle}>
           <table className="data">
             <thead>
@@ -304,7 +304,7 @@ function Healing({
       <h2 id="healing" className="headline text-3xl">
         {t.healTitle}
       </h2>
-      <p className="text-sm max-w-prose">{t.healNote}</p>
+      <HowMeasured label={t.howMeasured}><p>{t.healNote}</p></HowMeasured>
       {c ? (
         <dl className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4">
           {tiles.map(([value, label]) => (
@@ -360,9 +360,10 @@ function Healing({
       {ev && (
         <>
           <h3 className="headline text-2xl">{t.evalTitle}</h3>
-          <p className="text-sm max-w-prose">
-            {fill(t.evalNote, { date: ev.run_on, w: n(ev.workbooks) }, locale)}
-          </p>
+          <HowMeasured label={t.howMeasured}>
+            <p>{fill(t.evalNote, { date: ev.run_on, w: n(ev.workbooks) }, locale)}</p>
+            <p>{t.historyNote}</p>
+          </HowMeasured>
           <ScrollRegion label={t.evalTitle}>
             <table className="data">
               <thead>
@@ -419,7 +420,6 @@ function EvalHistory({
   return (
     <>
       <h4 className="headline text-xl">{t.historyTitle}</h4>
-      <p className="text-sm max-w-prose">{t.historyNote}</p>
       <ScrollRegion label={t.historyTitle}>
         <table className="data">
           <thead>
@@ -468,13 +468,9 @@ function AskSection({
       <h2 id="ask" className="headline text-3xl">
         {t.askTitle}
       </h2>
-      <p className="text-sm max-w-prose">{t.askNote}</p>
       {ev && (
         <>
           <h3 className="headline text-2xl">{t.askEvalTitle}</h3>
-          <p className="text-sm max-w-prose">
-            {fill(t.askEvalNote, { date: ev.run_on, items: n(ev.models[0]?.items ?? 0) }, locale)}
-          </p>
           {(ev.rolling ?? []).map((r) => (
             <div key={r.model} className="ai-rolling">
               <p className="headline text-4xl tabular-nums">
@@ -483,9 +479,23 @@ function AskSection({
                   {fill(t.askRollingCi, { lo: n(r.ci_low_pct), hi: n(r.ci_high_pct) }, locale)}
                 </span>
               </p>
-              {r.by_question && (
-                <p className="text-sm max-w-prose">
-                  {fill(
+              <p className="font-mono text-xs" dir="ltr">
+                {r.model}
+              </p>
+            </div>
+          ))}
+          <HowMeasured label={t.howMeasured}>
+            <p>{t.askNote}</p>
+            <p>{fill(t.askEvalNote, { date: ev.run_on, items: n(ev.models[0]?.items ?? 0) }, locale)}</p>
+            {(ev.rolling ?? []).map((r) => (
+              <p key={r.model}>
+                {fill(
+                  t.askRolling,
+                  { p: n(r.passed), t: n(r.total), runs: n(r.runs), from: r.from_date, to: r.to_date, all: n(ev.items_total ?? 0) },
+                  locale,
+                )}{" "}
+                {r.by_question &&
+                  fill(
                     t.askByQuestion,
                     {
                       s: n(r.by_question.score_pct),
@@ -496,20 +506,10 @@ function AskSection({
                     },
                     locale,
                   )}
-                </p>
-              )}
-              <p className="text-sm max-w-prose">
-                {fill(
-                  t.askRolling,
-                  { p: n(r.passed), t: n(r.total), runs: n(r.runs), from: r.from_date, to: r.to_date, all: n(ev.items_total ?? 0) },
-                  locale,
-                )}{" "}
-                <span className="font-mono text-xs" dir="ltr">
-                  {r.model}
-                </span>
               </p>
-            </div>
-          ))}
+            ))}
+            <p>{t.historyNote}</p>
+          </HowMeasured>
           <ScrollRegion label={t.askEvalTitle}>
             <table className="data">
               <thead>

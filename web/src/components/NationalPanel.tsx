@@ -15,12 +15,6 @@ import { joinList } from "@/lib/cities";
 import { nationalAverage } from "@/lib/nationalAverage";
 
 
-/** "2024-25" -> "2025-26". */
-export function nextFiscalYear(fy: string): string {
-  const start = Number(fy.slice(0, 4)) + 1;
-  return `${start}-${String((start + 1) % 100).padStart(2, "0")}`;
-}
-
 export function NationalPanel({
   data,
   locale,
@@ -57,21 +51,12 @@ export function NationalPanel({
   return (
     <section aria-labelledby="national" className="space-y-4">
       <p className="kicker">{t.kicker}</p>
-      <h1 id="national" className="headline text-3xl sm:text-5xl max-w-4xl">
+      <h2 id="national" className="headline text-2xl sm:text-3xl max-w-4xl">
         {t.title}
-      </h1>
-      <p className="headline text-xl sm:text-2xl max-w-3xl">
+      </h2>
+      <p className="max-w-prose">
         {zeros.length > 0 && nonZero.length > 0
-          ? fill(
-              t.leadZero,
-              {
-                year: latest,
-                zeros: joinList(zeros, t.and, t.listComma),
-                min: n(Math.min(...nonZero)),
-                max: n(Math.max(...nonZero)),
-              },
-              locale,
-            )
+          ? fill(t.leadZero, { year: latest, zeros: joinList(zeros, t.and, t.listComma) }, locale)
           : fill(t.lead, { year: latest, min: n(Math.min(...hours)), max: n(Math.max(...hours)) }, locale)}{" "}
         {fill(t.top, { company: top.company, region: region[top.company] ?? "", hours: n(top.reported_hours_per_day) }, locale)}
       </p>
@@ -99,24 +84,14 @@ export function NationalPanel({
             {hasZero && <span className="national-swatch is-nil">{t.nilCell}</span>}
             <span className="text-muted hidden sm:inline">· {t.hoverHint}</span>
           </p>
-          {/* Fiscal years run July to June. The newest column is the newest year in NEPRA's
-              reports on file; the next year appears when NEPRA publishes it (checked daily). */}
+          {/* The source of the sentence at the top of the page (HomeLead). */}
           <p className="max-w-prose">
-            {fill(
-              t.latestNote,
-              { year: latest, from: latest.slice(0, 4), to: `20${latest.slice(5)}`, next: nextFiscalYear(latest) },
-              locale,
-            )}{" "}
+            {average &&
+              fill(t.averageNote, { hours: n(average.hours), year: average.year, companies: average.companies }, locale)}{" "}
             <a href={`/${locale}/shutdowns/#monthly`} className="link">
               {fill(t.monthlyLink, { year: (data.as_of ?? "").slice(0, 4) }, locale)}
             </a>
           </p>
-          {/* The source of the sentence at the top of the page (HomeLead). */}
-          {average && (
-            <p className="max-w-prose">
-              {fill(t.averageNote, { hours: n(average.hours), year: average.year, companies: average.companies }, locale)}
-            </p>
-          )}
         </figcaption>
       </figure>
 

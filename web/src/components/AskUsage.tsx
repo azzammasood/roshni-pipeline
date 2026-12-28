@@ -1,6 +1,7 @@
 "use client";
 // Live Ask Roshni usage on /health/: counts the Worker keeps per Pakistan day (lib/ask/stats.ts).
 // Loaded in the browser, so it is current even though the page itself is built once a day.
+import { HowMeasured } from "@/components/HowMeasured";
 import { DateText } from "@/components/DateText";
 import { useEffect, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -43,7 +44,8 @@ export function AskUsage({ locale, t }: { locale: string; t: Dictionary["health"
 
   return (
     <div className="space-y-4">
-      <p className="text-sm max-w-prose">
+      <HowMeasured label={t.howMeasured}>
+        <p>
         {fill(t.usageNote, { d: n(stats.window_days) }, locale)}{" "}
         {fill(
           t.usageCaps,
@@ -54,7 +56,8 @@ export function AskUsage({ locale, t }: { locale: string; t: Dictionary["health"
           },
           locale,
         )}
-      </p>
+        </p>
+      </HowMeasured>
       <dl className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4">
         {tiles.map(([value, label]) => (
           <div key={label} className="border-t border-line pt-2 flex flex-col-reverse">

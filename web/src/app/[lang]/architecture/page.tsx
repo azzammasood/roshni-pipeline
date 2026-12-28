@@ -73,12 +73,9 @@ export default async function Architecture({ params }: PageProps<"/[lang]/archit
       </header>
 
       <section aria-labelledby="flow" className="space-y-6">
-        <div className="rule pt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-          <h2 id="flow" className="headline text-3xl">
-            {t.flowTitle}
-          </h2>
-          <p className="text-sm text-muted">{t.flowHint}</p>
-        </div>
+        <h2 id="flow" className="rule pt-4 headline text-3xl">
+          {t.flowTitle}
+        </h2>
         <ol className="arch-flow" style={{ "--n": STAGES.length } as React.CSSProperties}>
           {STAGES.map((s, i) => (
             <li

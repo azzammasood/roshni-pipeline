@@ -54,7 +54,8 @@ export function MaintenancePanel({
       <p className="headline text-xl max-w-3xl">
         {fill(t.lead, { windows: n(total.windows), hours: n(Math.round(total.hours)), from: total.from ?? "–", to: total.to ?? "–" }, locale)}
       </p>
-      <p className="text-sm text-muted max-w-prose">{t.note}</p>
+      {/* The Planned shutdowns page says this once, at its top. */}
+      {focus && <p className="text-sm text-muted max-w-prose">{t.note}</p>}
       <ScrollRegion label={t.tableLabel}>
         <table className="maint-grid">
           <caption className="sr-only">{t.tableLabel}</caption>
