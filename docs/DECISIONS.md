@@ -2,6 +2,10 @@
 
 Newest first. Format: date — decision — why.
 
+## 2026-12-28 ("Korang Town" finds 090001)
+
+- **"Korang Town" is a search alias of 090001** (owner): search matches the whole phrase, so the alias "Korang" (2026-12-20) did not answer "korang town". Neighbourhood names are allowed as search words since 2026-12-21. Search only: still not shown as the feeder's area.
+
 ## 2026-12-28 (less text)
 - **Extra text cut from every page the owner listed** ("Cut it all"): home, Scheduled now, Planned shutdowns, city pages, About, Architecture, Pipeline health, Reports. My feeder, Ask Roshni and Author unchanged. Rule: each page says once, in one short line, that its figures are reported or scheduled, not measured.
 - Methods on /health/ and the counting rules on /reports/ fold behind one link (`components/HowMeasured.tsx`). The Architecture page's per-step cards are gone; the AI diagram shows the question's path, the other two lanes keep one line of steps.

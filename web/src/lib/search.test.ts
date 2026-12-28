@@ -19,7 +19,7 @@ describe("search aliases", () => {
   it("lets 090001 be found by its bill name and sub-division", async () => {
     const { searchAliases } = await import("./searchAliases");
     const text = `SECHS 090001 ${searchAliases("iesco:rawalpindi:090001")}`;
-    for (const q of ["F.E.C.H.S", "fechs", "korang", "S.E.C.H.S"])
+    for (const q of ["F.E.C.H.S", "fechs", "korang", "Korang Town", "S.E.C.H.S"])
       expect(matchesSearch(text, q)).toBe(true);
     expect(searchAliases("ke:none")).toBe("");
   });
