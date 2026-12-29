@@ -626,6 +626,7 @@ Chakwal:Daultala,Daultala,Chakwal,iesco:chakwal:024605,DALWAL,2,71.4,fuzzy,sugge
 Chakwal:Dera Muslim,Dera Muslim,Chakwal,iesco:chakwal:007411,DHERA MUSLIM,1,95.7,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Chakwal:Dharabi,Dharabi,Chakwal,iesco:chakwal:102402,DHARABI,1,100.0,exact,auto_exact,,
 Chakwal:Dharogi Rajgan,Dharogi Rajgan,Chakwal,iesco:chakwal:079113,DHRUGI RAJGAN,1,88.9,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
+Chakwal:Dharukna,Dharukna,Chakwal,iesco:chakwal:059708,DHARUKNA,1,100.0,exact,auto_exact,,
 Chakwal:Dharyala Jalip,Dharyala Jalip,Chakwal,iesco:chakwal:058205,DHRYALA JALIP,1,96.3,fuzzy,suggested,accepted,claude-review 2026-10-10: same consonant skeleton: spelling variant
 Chakwal:Dhermond,Dhermond,Chakwal,iesco:chakwal:072206,DHER MOND,1,94.1,fuzzy,suggested,accepted,llm-review 2026-11-27 anthropic/claude-haiku-5.5: Same name with spacing variant
 Chakwal:Dhoda,Dhoda,Chakwal,iesco:chakwal:079105,DHODA,1,100.0,exact,auto_exact,,
@@ -1571,6 +1572,9 @@ Islamabad:Furnace,Furnace,Islamabad,,,0,0,,no_candidate,,
 Islamabad:G- 10 markaz,G- 10 markaz,Islamabad,iesco:islamabad:122315,G-10 MARKAZ,1,100.0,exact,auto_exact,,
 Islamabad:G- 10 markaz,G- 10 markaz,Islamabad,iesco:islamabad:072720,G10 MARKAZ,2,95.2,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Islamabad:G- 10 markaz,G- 10 markaz,Islamabad,iesco:islamabad:069222,G11 MARKAZ,3,85.7,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
+Islamabad:G- 10/2,G- 10/2,Islamabad,iesco:islamabad:122309,G-10 /2,1,100.0,exact,auto_exact,,
+Islamabad:G- 10/2,G- 10/2,Islamabad,iesco:islamabad:069210,F-10/2,2,83.3,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
+Islamabad:G- 10/2,G- 10/2,Islamabad,iesco:islamabad:122308,G-10/1,3,83.3,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Islamabad:G- 8/1,G- 8/1,Islamabad,iesco:islamabad:022330,G-8/1,1,100.0,exact,auto_exact,,
 Islamabad:G- 8/1,G- 8/1,Islamabad,iesco:islamabad:122317,F-8/1,2,80.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Islamabad:G- 8/1,G- 8/1,Islamabad,iesco:islamabad:122301,G-8/2,3,80.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
@@ -1638,6 +1642,7 @@ Islamabad:G-13/4 Extension,G-13/4 Extension,Islamabad,iesco:islamabad:106709,G14
 Islamabad:G-14/4,G-14/4,Islamabad,iesco:islamabad:122314,G-10/4,1,83.3,fuzzy,suggested,rejected,auto-review: numbers differ
 Islamabad:G-14/4,G-14/4,Islamabad,iesco:islamabad:069214,G-11/4,2,83.3,fuzzy,suggested,rejected,auto-review: numbers differ
 Islamabad:G-14/4,G-14/4,Islamabad,iesco:islamabad:106704,G-13/4,3,83.3,fuzzy,suggested,rejected,auto-review: numbers differ
+Islamabad:G-14/4 RES,G-14/4 RES,Islamabad,iesco:islamabad:106712,G-14/4 RESIDENCIAL,1,71.4,fuzzy,suggested,,
 Islamabad:G-5,G-5,Islamabad,,,0,0,,no_candidate,,
 Islamabad:G-6,G-6,Islamabad,iesco:islamabad:017423,G6,1,80.0,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Islamabad:G-6,G-6,Islamabad,iesco:islamabad:017403,G-6/3,2,75.0,fuzzy,suggested,rejected,auto-review: numbers differ
