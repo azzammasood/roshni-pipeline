@@ -389,6 +389,7 @@ Attock:Rashid Minhas,Rashid Minhas,Attock,iesco:attock:014620,RASHID MINHAS,1,10
 Attock:S.D.W,S.D.W,Attock,,,0,0,,no_candidate,,
 Attock:S.D.W Colony,S.D.W Colony,Attock,,,0,0,,no_candidate,,
 Attock:SALARGAH,SALARGAH,Attock,iesco:attock:021223,SALAR GAH,1,94.1,fuzzy,suggested,,
+Attock:SARA-E- KHARBOZA,SARA-E- KHARBOZA,Attock,iesco:attock:121802,SARAI KHRABOZA,1,82.8,fuzzy,suggested,,
 Attock:SARA-E-KHARBOZA,SARA-E-KHARBOZA,Attock,iesco:attock:121802,SARAI KHRABOZA,1,82.8,fuzzy,suggested,,
 Attock:SSD WAH(Army Brigade),SSD WAH(Army Brigade),Attock,,,0,0,,no_candidate,,
 Attock:Saifia Town,Saifia Town,Attock,iesco:attock:133601,SAFIA TOWN,1,90.9,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
@@ -1541,6 +1542,7 @@ Islamabad:F-8,F-8,Islamabad,iesco:islamabad:075519,F-8/2,3,75.0,fuzzy,suggested,
 Islamabad:F-8 Markaz,F-8 Markaz,Islamabad,iesco:islamabad:122316,F8 MARKAZ,1,94.7,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Islamabad:F-8 Markaz,F-8 Markaz,Islamabad,iesco:islamabad:022306,F7 MARKAZ,2,84.2,fuzzy,suggested,rejected,auto-review: numbers differ
 Islamabad:F-8 Markaz,F-8 Markaz,Islamabad,iesco:islamabad:022338,G8 MARKAZ,3,84.2,fuzzy,suggested,rejected,auto-review: names differ only in single letters
+Islamabad:F-8 Mkz,F-8 Mkz,Islamabad,iesco:islamabad:122316,F8 MARKAZ,1,75.0,fuzzy,suggested,,
 Islamabad:F-8/1,F-8/1,Islamabad,iesco:islamabad:122317,F-8/1,1,100.0,exact,auto_exact,,
 Islamabad:F-8/1,F-8/1,Islamabad,iesco:islamabad:075504,F-7/1,2,80.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Islamabad:F-8/1,F-8/1,Islamabad,iesco:islamabad:075519,F-8/2,3,80.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
@@ -2327,6 +2329,8 @@ Jhelum:F.9 (Chak Daulat),F.9 (Chak Daulat),Jhelum,iesco:jhelum:007709,CHAK DULAT
 Jhelum:FEEDER-B,FEEDER-B,Jhelum,,,0,0,,no_candidate,,
 Jhelum:FEEDER-F,FEEDER-F,Jhelum,,,0,0,,no_candidate,,
 Jhelum:Fateh Pur,Fateh Pur,Jhelum,iesco:jhelum:047009,FATH PUR,1,94.1,fuzzy,suggested,accepted,claude-review 2026-10-10: same consonant skeleton: spelling variant
+Jhelum:Feeder-B,Feeder-B,Jhelum,,,0,0,,no_candidate,,
+Jhelum:Feeder-F,Feeder-F,Jhelum,,,0,0,,no_candidate,,
 Jhelum:GSO Cricle:,GSO Cricle:,Jhelum,,,0,0,,no_candidate,,claude-review 2026-10-10: no candidate; left unmatched
 Jhelum:Gaddari,Gaddari,Jhelum,iesco:jhelum:012603,GADDARI,1,100.0,exact,auto_exact,,
 Jhelum:Ghouri Dhamaik,Ghouri Dhamaik,Jhelum,iesco:jhelum:125002,GHORI DHAMIAK,1,88.9,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
@@ -2395,6 +2399,7 @@ Jhelum:Mal Awan,Mal Awan,Jhelum,iesco:jhelum:098108,MAL AWAN,1,100.0,exact,auto_
 Jhelum:Mandi Bhalwal,Mandi Bhalwal,Jhelum,iesco:jhelum:047010,MANDI BHALWAL,1,100.0,exact,auto_exact,,
 Jhelum:Mandra,Mandra,Jhelum,,,0,0,,no_candidate,,claude-review 2026-10-10: no candidate; left unmatched
 Jhelum:Mangla Cantt,Mangla Cantt,Jhelum,,,0,0,,no_candidate,,
+Jhelum:Mangla Metal,Mangla Metal,Jhelum,,,0,0,,no_candidate,,
 Jhelum:Matwa,Matwa,Jhelum,iesco:jhelum:004906,MATWA,1,100.0,exact,auto_exact,,
 Jhelum:Metro City,Metro City,Jhelum,iesco:jhelum:047012,NEW METRO CITY,1,83.3,fuzzy,suggested,accepted,claude-review 2026-10-10: only Metro City feeder in the circle
 Jhelum:Military College,Military College,Jhelum,,,0,0,,no_candidate,,claude-review 2026-10-10: no candidate; left unmatched
@@ -2917,6 +2922,7 @@ Rawalpindi Cantt:N.P.F-II,N.P.F-II,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:NEW KALYAM,NEW KALYAM,Rawalpindi Cantt,iesco:rawalpindi:017721,NEW KALIAM,1,90.0,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Rawalpindi Cantt:NIAZIAN,NIAZIAN,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:NISHAN- E-HAIDER,NISHAN- E-HAIDER,Rawalpindi Cantt,iesco:rawalpindi:007408,NISHAN HAIDER,1,92.9,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
+Rawalpindi Cantt:NISHAN-E- HAIDER,NISHAN-E- HAIDER,Rawalpindi Cantt,iesco:rawalpindi:007408,NISHAN HAIDER,1,92.9,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Rawalpindi Cantt:NISHAN-E-HAIDER,NISHAN-E-HAIDER,Rawalpindi Cantt,iesco:rawalpindi:007408,NISHAN HAIDER,1,92.9,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Rawalpindi Cantt:Nahr,Nahr,Rawalpindi Cantt,iesco:rawalpindi:009006,NARH,1,75.0,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Rawalpindi Cantt:Nara Matore,Nara Matore,Rawalpindi Cantt,iesco:rawalpindi:009002,NARA MATOR,1,95.2,fuzzy,suggested,,
@@ -3092,6 +3098,7 @@ Rawalpindi Cantt:Shaigan,Shaigan,Rawalpindi Cantt,,,0,0,,no_candidate,,claude-re
 Rawalpindi Cantt:Shehgan,Shehgan,Rawalpindi Cantt,iesco:rawalpindi:096802,CHEHAN,1,76.9,fuzzy,suggested,rejected,claude-review 2026-10-10: names differ in substance or are ambiguous
 Rawalpindi Cantt:Sihala College,Sihala College,Rawalpindi Cantt,iesco:rawalpindi:017708,SIHALA COLLEGE,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:Sir Syed Road,Sir Syed Road,Rawalpindi Cantt,iesco:rawalpindi:017913,SIR SYED ROAD,1,100.0,exact,auto_exact,,
+Rawalpindi Cantt:Sir Syed road,Sir Syed road,Rawalpindi Cantt,iesco:rawalpindi:017913,SIR SYED ROAD,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:Sowan Garden-1,Sowan Garden-1,Rawalpindi Cantt,iesco:rawalpindi:110902,SOWAN GARDEN 1,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:Sowan Garden-1,Sowan Garden-1,Rawalpindi Cantt,iesco:rawalpindi:110903,SOWAN GARDEN 2,2,92.9,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Rawalpindi Cantt:Sowan Garden-1,Sowan Garden-1,Rawalpindi Cantt,iesco:rawalpindi:090007,SOWAN GARDEN 1 (NPF),3,87.5,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
@@ -3139,6 +3146,7 @@ Rawalpindi Cantt:Tulsa Road,Tulsa Road,Rawalpindi Cantt,iesco:rawalpindi:106708,
 Rawalpindi Cantt:Tulsa Road,Tulsa Road,Rawalpindi Cantt,iesco:rawalpindi:017916,TIPU ROAD,3,73.7,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Rawalpindi Cantt:UC Lakhan,UC Lakhan,Rawalpindi Cantt,iesco:rawalpindi:001015,UC LKHAN,1,94.1,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Rawalpindi Cantt:V.I.P,V.I.P,Rawalpindi Cantt,iesco:rawalpindi:017911,VIP,1,75.0,fuzzy,suggested,,
+Rawalpindi Cantt:VIP,VIP,Rawalpindi Cantt,iesco:rawalpindi:017911,VIP,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:VVIP,VVIP,Rawalpindi Cantt,iesco:rawalpindi:017911,VIP,1,85.7,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Rawalpindi Cantt:W.T.C,W.T.C,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:Walayat Compelx,Walayat Compelx,Rawalpindi Cantt,iesco:rawalpindi:087412,WALAYAT COMPLX,1,96.6,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
@@ -3343,6 +3351,9 @@ Rawalpindi City:Fazaiya Colony,Fazaiya Colony,Rawalpindi City,iesco:rawalpindi:0
 Rawalpindi City:Fizaia,Fizaia,Rawalpindi City,iesco:rawalpindi:104902,FIZAIA 1,1,85.7,fuzzy,suggested,,
 Rawalpindi City:Fizaia,Fizaia,Rawalpindi City,iesco:rawalpindi:104904,FIZAIA 2,2,85.7,fuzzy,suggested,,
 Rawalpindi City:Fizaia,Fizaia,Rawalpindi City,iesco:rawalpindi:061112,FAZIA,3,72.7,fuzzy,suggested,,
+Rawalpindi City:Fizaia- II,Fizaia- II,Rawalpindi City,iesco:rawalpindi:104902,FIZAIA 1,1,82.4,fuzzy,suggested,rejected,auto-review: numbers differ
+Rawalpindi City:Fizaia- II,Fizaia- II,Rawalpindi City,iesco:rawalpindi:104904,FIZAIA 2,2,82.4,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
+Rawalpindi City:Fizaia- II,Fizaia- II,Rawalpindi City,iesco:rawalpindi:087423,ZARAJ-II,3,70.6,fuzzy,suggested,rejected,auto-review: another candidate matched
 Rawalpindi City:Fizaia-II,Fizaia-II,Rawalpindi City,iesco:rawalpindi:104902,FIZAIA 1,1,82.4,fuzzy,suggested,rejected,auto-review: numbers differ
 Rawalpindi City:Fizaia-II,Fizaia-II,Rawalpindi City,iesco:rawalpindi:104904,FIZAIA 2,2,82.4,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Rawalpindi City:Fizaia-II,Fizaia-II,Rawalpindi City,iesco:rawalpindi:087423,ZARAJ-II,3,70.6,fuzzy,suggested,rejected,auto-review: another candidate matched
