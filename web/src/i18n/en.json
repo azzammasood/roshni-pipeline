@@ -154,14 +154,13 @@
     "keChanged": "new schedule from {date}"
   },
   "news": {
-    "kicker": "In the news",
-    "title": "Load-shedding headlines",
+    "latest": "Latest headlines",
+    "earlier": "Earlier headlines",
     "empty": "No load-shedding headlines yet from the approved outlets' feeds.",
     "quiet": "No new load-shedding headline has appeared in these outlets' feeds since {date}.",
     "placesLabel": "Places named in the headline",
     "fuzzy": "{c} name match",
-    "inEnglish": "Headlines are shown in the language the outlet published them in.",
-    "more": "Show {n} more headlines"
+    "inEnglish": "Headlines are shown in the language the outlet published them in."
   },
   "home": {
     "title": "Who is scheduled to be dark now?",

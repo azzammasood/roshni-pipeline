@@ -75,9 +75,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <ClockProvider halves={{ am: dict.site.clock.am, pm: dict.site.clock.pm }}>
           <header>
             <div className="masthead">
-              <div className="mx-auto max-w-5xl px-4 pt-4 flex flex-wrap items-end gap-x-4 gap-y-2">
+              <div className="masthead-bar page-frame mx-auto max-w-5xl px-4 pt-4 flex flex-wrap items-end gap-x-4 gap-y-2">
                 <Logo href={`/${locale}/`} name={dict.site.name} />
-                <span className="ms-auto flex items-center gap-3 text-sm pb-1">
+                <span className="masthead-controls ms-auto flex items-center gap-3 text-sm pb-1">
                   <ThemeToggle label={dict.site.theme.label} names={dict.site.theme} />
                   <ClockToggle label={dict.site.clock.label} h24={dict.site.clock.h24} h12={dict.site.clock.h12} />
                   {other && (
@@ -89,7 +89,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
                     />
                   )}
                 </span>
-                <div className="w-full border-y border-line py-1 flex flex-wrap gap-x-4 gap-y-0.5 font-mono text-[11px] text-muted">
+                <div className="dateline w-full border-y border-line py-1 flex flex-wrap gap-x-4 gap-y-0.5 font-mono text-[11px] text-muted">
                   <NowStamp locale={locale} />
                   <Freshness iso={meta.last_updated} locale={locale} t={dict.site.freshness} />
                   <span dir="ltr">PKT · UTC+5</span>
@@ -98,17 +98,17 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
               <Skyline className="block w-full h-12 sm:h-16" />
             </div>
             <nav aria-label={dict.nav.label} className="rule-thin border-b-2 border-ink">
-              <div className="mx-auto max-w-5xl px-4 text-sm">
+              <div className="page-frame mx-auto max-w-5xl px-4 text-sm">
                 <NavLinks locale={locale} items={nav} />
               </div>
             </nav>
           </header>
-          <main id="main" tabIndex={-1} className="flex-1 mx-auto w-full max-w-5xl px-4 py-6 focus:outline-none">
+          <main id="main" tabIndex={-1} className="flex-1 page-frame mx-auto w-full max-w-5xl px-4 py-6 focus:outline-none">
             {children}
           </main>
           <footer className="masthead text-sm">
             <Skyline className="block w-full h-10 opacity-70" />
-            <div className="mx-auto max-w-5xl px-4 py-5 grid gap-4 sm:grid-cols-[auto_1fr]">
+            <div className="page-frame mx-auto max-w-5xl px-4 py-5 grid gap-4 sm:grid-cols-[auto_1fr]">
               <p className="headline text-2xl">{dict.site.name}</p>
               <div className="space-y-1 text-muted">
                 <p>
