@@ -26,7 +26,7 @@ export default function GlobalNotFound() {
       </head>
       <body className="min-h-dvh">
         <header className="masthead">
-          <div className="mx-auto max-w-5xl px-4 pt-4">
+          <div className="mx-auto max-w-5xl px-4 pt-4 xl:text-center">
             <Link prefetch={false} href="/en/" className="headline text-4xl sm:text-5xl">
               {en.site.name}
             </Link>
