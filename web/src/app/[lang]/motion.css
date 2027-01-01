@@ -2073,3 +2073,133 @@ html[lang="ur"] .home-lead-mark {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+/* Front page (owner, 2027-01-01): the home page set like a newspaper. From 80rem the main story
+   stands between two headline columns, the masthead is centred and the page is wider; narrower
+   screens read the main story first, then the headlines. Only the home page has .front-page. */
+.front-page {
+  display: grid;
+  gap: 2.5rem 1.5rem;
+}
+.front-page > * {
+  min-width: 0;
+}
+.front-main > section {
+  margin-block-start: 1.5rem;
+}
+.news-rail-title {
+  font-size: 1.25rem;
+  text-align: center;
+  padding-block: 0.35rem;
+  border-block: 1px solid var(--ink);
+  border-block-start-width: 3px;
+}
+.news-item {
+  padding-block: 0.8rem;
+  border-block-end: 1px solid var(--line);
+}
+.news-item:last-child {
+  border-block-end: 0;
+}
+.news-item > .kicker {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  margin-block-end: 0.25rem;
+}
+.news-item > .headline > span {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.18;
+}
+.news-item:first-child > .headline > span {
+  font-size: 1.6rem;
+  line-height: 1.08;
+}
+.news-item .chip {
+  font-size: 0.68rem;
+}
+@media (min-width: 40rem) {
+  .front-page {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .front-main {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 80rem) {
+  body:has(.front-page) .page-frame {
+    max-width: 90rem;
+  }
+  .front-page {
+    grid-template: "latest main earlier" / 12.5rem minmax(0, 1fr) 12.5rem;
+    gap: 0;
+  }
+  .front-main {
+    grid-area: main;
+    padding-inline: 1.25rem;
+    border-inline: 1px solid var(--line);
+  }
+  .news-rail.is-latest {
+    grid-area: latest;
+    padding-inline-end: 1.25rem;
+  }
+  .news-rail.is-earlier {
+    grid-area: earlier;
+    padding-inline-start: 1.25rem;
+  }
+  .front-page .home-lead {
+    font-size: 3.9rem;
+    line-height: 1.08;
+    text-align: center;
+    padding-block-end: 1.25rem;
+    border-block-end: 3px double var(--ink);
+  }
+  .front-main > section > :is(.kicker, h2, p),
+  .front-main figcaption > p {
+    justify-content: center;
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  /* Masthead: the name in the middle, the dateline spread between double rules. */
+  body:has(.front-page) .masthead-bar {
+    position: relative;
+    justify-content: center;
+  }
+  body:has(.front-page) .masthead-controls {
+    position: absolute;
+    inset-inline-end: 1rem;
+    inset-block-start: 1.6rem;
+  }
+  body:has(.front-page) .dateline {
+    justify-content: space-between;
+    border-block: 3px double var(--line);
+  }
+  body:has(.front-page) .nav-row {
+    justify-content: center;
+  }
+
+  /* Every fiscal year fits the middle column: equal year columns, slightly smaller type. */
+  .front-main .national-grid {
+    width: 100%;
+    table-layout: fixed;
+  }
+  .front-main .national-grid thead th {
+    font-size: clamp(0.56rem, 0.72vw, 0.66rem);
+    padding-inline: 0;
+  }
+  .front-main .national-grid thead th:first-child {
+    width: 10.5rem;
+  }
+  .front-main .national-grid tbody th {
+    padding-inline: 0 0.3rem;
+  }
+  .front-main .national-grid td {
+    min-width: 0;
+    font-size: clamp(0.68rem, 0.85vw, 0.78rem);
+  }
+  .front-main .nil-label {
+    font-size: 0.54rem;
+    padding-inline: 0;
+  }
+}

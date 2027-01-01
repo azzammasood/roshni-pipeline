@@ -22,8 +22,30 @@ test("no single city's schedule on the home page; its own tab lists Islamabad be
   await expect(lists.last()).toContainText("K-Electric");
 });
 
+// The newspaper layout (owner, 2027-01-01): headlines in both margins, every fiscal year in view.
+for (const [locale, width] of [["en", 1280], ["en", 1440], ["ur", 1280], ["ur", 1440]] as const)
+  test(`front page in three columns: ${locale} ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`/roshni-site/${locale}/`);
+    const box = async (s: string) => (await page.locator(s).boundingBox())!;
+    const [main, latest, earlier] = [await box(".front-main"), await box(".is-latest.news-rail"), await box(".is-earlier.news-rail")];
+    const [left, right] = locale === "ur" ? [earlier, latest] : [latest, earlier];
+    expect(left.x + left.width).toBeLessThanOrEqual(main.x + 1);
+    expect(right.x).toBeGreaterThanOrEqual(main.x + main.width - 1);
+    const hidden = await page.locator(".national-grid").evaluate((t) => t.parentElement!.scrollWidth - t.parentElement!.clientWidth);
+    expect(hidden).toBeLessThanOrEqual(1);
+  });
+
+test("on a phone the main story comes before the headlines", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 900 });
+  await page.goto("/roshni-site/en/");
+  const main = (await page.locator(".front-main").boundingBox())!;
+  const latest = (await page.locator(".is-latest.news-rail").boundingBox())!;
+  expect(latest.y).toBeGreaterThanOrEqual(main.y + main.height);
+});
+
 for (const theme of ["light", "dark"] as const)
-  for (const [locale, width] of [["en", 375], ["ur", 375], ["en", 1200], ["ur", 1200]] as const)
+  for (const [locale, width] of [["en", 375], ["ur", 375], ["en", 1200], ["ur", 1200], ["en", 1280], ["ur", 1280]] as const)
     test(`axe and no sideways scroll: ${locale} ${width}, ${theme}`, async ({ page }) => {
       await page.addInitScript((t) => {
         localStorage.setItem("roshni:theme", t);
@@ -33,7 +55,7 @@ for (const theme of ["light", "dark"] as const)
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(`/roshni-site/${locale}/`);
       await expect(page.locator(".home-lead-mark")).toBeVisible();
-      const r = await new AxeBuilder({ page }).include(".home-lead").withTags(["wcag2a", "wcag2aa"]).analyze();
+      const r = await new AxeBuilder({ page }).include(".home-lead").include(".news-rail").withTags(["wcag2a", "wcag2aa"]).analyze();
       expect(r.violations.map((v) => `${v.id}: ${v.nodes[0].target.join(" ")}`)).toEqual([]);
       const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       expect(over).toBeLessThanOrEqual(0);
