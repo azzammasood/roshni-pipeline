@@ -2075,8 +2075,8 @@ html[lang="ur"] .home-lead-mark {
 }
 
 /* Front page (owner, 2027-01-01): the home page set like a newspaper. From 80rem the main story
-   stands between two headline columns, the masthead is centred and the page is wider; narrower
-   screens read the main story first, then the headlines. Only the home page has .front-page. */
+   stands between two headline columns and the page is wider; narrower screens read the main story
+   first, then the headlines. Only the home page has .front-page; the masthead is every page's. */
 .front-page {
   display: grid;
   gap: 2.5rem 1.5rem;
@@ -2161,21 +2161,25 @@ html[lang="ur"] .home-lead-mark {
     margin-inline: auto;
   }
 
-  /* Masthead: the name in the middle, the dateline spread between double rules. */
-  body:has(.front-page) .masthead-bar {
+  /* Masthead, the same on every page (owner, 2027-01-01) so it never shifts between tabs: the name
+     in the middle, the dateline spread between double rules, the tabs centred. */
+  header .page-frame {
+    max-width: 90rem;
+  }
+  .masthead-bar {
     position: relative;
     justify-content: center;
   }
-  body:has(.front-page) .masthead-controls {
+  .masthead-controls {
     position: absolute;
     inset-inline-end: 1rem;
     inset-block-start: 1.6rem;
   }
-  body:has(.front-page) .dateline {
+  .dateline {
     justify-content: space-between;
     border-block: 3px double var(--line);
   }
-  body:has(.front-page) .nav-row {
+  .nav-row {
     justify-content: center;
   }
 

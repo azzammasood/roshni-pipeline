@@ -36,6 +36,23 @@ for (const [locale, width] of [["en", 1280], ["en", 1440], ["ur", 1280], ["ur", 
     expect(hidden).toBeLessThanOrEqual(1);
   });
 
+// The masthead is the same on every page (owner, 2027-01-01): nothing shifts between tabs.
+for (const width of [375, 1024, 1280, 1440])
+  test(`same masthead on every page: ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const boxes = async (path: string) => {
+      await page.goto(`/roshni-site/en/${path}`);
+      const out = [];
+      for (const s of ["header .logo", ".masthead-controls", ".dateline"]) {
+        const b = (await page.locator(s).boundingBox())!;
+        out.push([b.x, b.y, b.width].map(Math.round));
+      }
+      return out;
+    };
+    const home = await boxes("");
+    for (const path of ["my-feeder/", "now/", "about/", "maker/"]) expect(await boxes(path), path).toEqual(home);
+  });
+
 test("on a phone the main story comes before the headlines", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 900 });
   await page.goto("/roshni-site/en/");

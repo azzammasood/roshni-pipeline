@@ -4,7 +4,7 @@ Newest first. Format: date — decision — why.
 
 ## 2027-01-01 (newspaper front page)
 
-- **The home page is set like a newspaper** (owner, from a mockup): from 1280 px the main story stands between two headline columns, "Latest" on the start side and "Earlier" on the end side, six each, so the "Show more" link is gone. The masthead is centred and the page widens to 1440 px on the home page only. Narrower screens read the main story first. Layout: `motion.css` "Front page"; split: `web/src/lib/newsRails.ts`.
+- **The home page is set like a newspaper** (owner, from a mockup): from 1280 px the main story stands between two headline columns, "Latest" on the start side and "Earlier" on the end side, six each, so the "Show more" link is gone. The page widens to 1440 px on the home page only; the centred masthead and time bar are the same on every page (owner, same day). Narrower screens read the main story first. Layout: `motion.css` "Front page"; split: `web/src/lib/newsRails.ts`.
 
 ## 2026-12-28 (search for people who do not know the printed name)
 
