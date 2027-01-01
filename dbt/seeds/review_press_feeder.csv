@@ -138,6 +138,7 @@ Attock:Fateh Jang (Double Circuit),Fateh Jang (Double Circuit),Attock,iesco:atto
 Attock:Fatehjang City -II,Fatehjang City -II,Attock,iesco:attock:027216,FATEH JANG CITY 2,1,88.2,fuzzy,suggested,,
 Attock:Fatehjang City-II,Fatehjang City-II,Attock,iesco:attock:027216,FATEH JANG CITY 2,1,88.2,fuzzy,suggested,accepted,llm-review 2026-11-26 google/gemma-4-26b-a4b-it:free: Roman numeral to digit match
 Attock:Fawara Chowk,Fawara Chowk,Attock,iesco:attock:075103,FAWARA CHOWK,1,100.0,exact,auto_exact,,
+Attock:Feeeders,Feeeders,Attock,,,0,0,,no_candidate,,
 Attock:From 09:00 AM to 02:00 PM,From 09:00 AM to 02:00 PM,Attock,,,0,0,,no_candidate,,
 Attock:G.B.H.P – 1,G.B.H.P – 1,Attock,,,0,0,,no_candidate,,
 Attock:G.B.H.P-II,G.B.H.P-II,Attock,,,0,0,,no_candidate,,
@@ -2018,6 +2019,8 @@ Islamabad:PHA,PHA,Islamabad,iesco:islamabad:086408,PHA,1,100.0,exact,auto_exact,
 Islamabad:PHA Flat,PHA Flat,Islamabad,iesco:islamabad:017432,CDA FLATS,1,70.6,fuzzy,suggested,,
 Islamabad:PHA-1,PHA-1,Islamabad,iesco:islamabad:086408,PHA,1,75.0,fuzzy,suggested,accepted,claude-review 2026-10-10: unnumbered PHA is the first; PHA II exists separately
 Islamabad:PHA-1,PHA-1,Islamabad,iesco:islamabad:069225,PHA II,2,72.7,fuzzy,suggested,rejected,claude-review 2026-10-10: names differ in substance or are ambiguous
+Islamabad:PHA-2,PHA-2,Islamabad,iesco:islamabad:086408,PHA,1,75.0,fuzzy,suggested,rejected,auto-review: another candidate matched
+Islamabad:PHA-2,PHA-2,Islamabad,iesco:islamabad:069225,PHA II,2,72.7,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Islamabad:PHA-II,PHA-II,Islamabad,iesco:islamabad:069225,PHA II,1,100.0,exact,auto_exact,,
 Islamabad:PINSTECH-2,PINSTECH-2,Islamabad,,,0,0,,no_candidate,,
 Islamabad:PINSTECH-4,PINSTECH-4,Islamabad,,,0,0,,no_candidate,,
@@ -2692,6 +2695,7 @@ Rawalpindi Cantt:Dk Noor,Dk Noor,Rawalpindi Cantt,iesco:rawalpindi:109104,DHOK N
 Rawalpindi Cantt:Dk. Farman Ali,Dk. Farman Ali,Rawalpindi Cantt,iesco:rawalpindi:017922,DHOK FARMAN ALI,1,92.9,fuzzy,suggested,accepted,claude-review 2026-10-10: same consonant skeleton: spelling variant
 Rawalpindi Cantt:Dk. Noor,Dk. Noor,Rawalpindi Cantt,iesco:rawalpindi:109104,DHOK NOOR,1,87.5,fuzzy,suggested,accepted,claude-review 2026-10-10: same consonant skeleton: spelling variant
 Rawalpindi Cantt:Doberan,Doberan,Rawalpindi Cantt,iesco:rawalpindi:098106,DOBBERAN,1,93.3,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
+Rawalpindi Cantt:Ex- Lawyer Colony D,Ex- Lawyer Colony D,Rawalpindi Cantt,iesco:rawalpindi:087416,EX LAWYER COLONY,1,94.1,fuzzy,suggested,rejected,auto-review: names differ only in single letters
 Rawalpindi Cantt:Ex-Lawyer Colony D,Ex-Lawyer Colony D,Rawalpindi Cantt,iesco:rawalpindi:087416,EX LAWYER COLONY,1,94.1,fuzzy,suggested,rejected,auto-review: names differ only in single letters
 Rawalpindi Cantt:F.E.C.H.S,F.E.C.H.S,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:F.J.W.U,F.J.W.U,Rawalpindi Cantt,,,0,0,,no_candidate,,
@@ -3558,6 +3562,7 @@ Rawalpindi City:Sector-IV,Sector-IV,Rawalpindi City,iesco:rawalpindi:126001,SECT
 Rawalpindi City:Seham,Seham,Rawalpindi City,iesco:rawalpindi:008618,SEHAM,1,100.0,exact,auto_exact,,
 Rawalpindi City:Service Road,Service Road,Rawalpindi City,iesco:rawalpindi:061101,SERVICE ROAD,1,100.0,exact,auto_exact,,
 Rawalpindi City:Service Road,Service Road,Rawalpindi City,iesco:rawalpindi:008612,PSR ROAD,2,70.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
+Rawalpindi City:Shaheed M Din,Shaheed M Din,Rawalpindi City,iesco:rawalpindi:095818,SHAHEED MUHAMMAD DIN,1,78.8,fuzzy,suggested,,
 Rawalpindi City:Shaheed Muhammad Din,Shaheed Muhammad Din,Rawalpindi City,iesco:rawalpindi:095818,SHAHEED MUHAMMAD DIN,1,100.0,exact,auto_exact,,
 Rawalpindi City:Shakrial,Shakrial,Rawalpindi City,iesco:rawalpindi:095803,SHAKRIYAL,1,94.1,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Rawalpindi City:Shakrial,Shakrial,Rawalpindi City,iesco:rawalpindi:008604,CHAKRA,2,71.4,fuzzy,suggested,rejected,auto-review: another candidate matched
@@ -3572,6 +3577,9 @@ Rawalpindi City:Shamasabad,Shamasabad,Rawalpindi City,iesco:rawalpindi:001025,KA
 Rawalpindi City:Shammas Colony,Shammas Colony,Rawalpindi City,iesco:rawalpindi:008626,SHAMAS COLONY,1,96.3,fuzzy,suggested,accepted,claude-review 2026-10-10: same consonant skeleton: spelling variant
 Rawalpindi City:Shammas Colony,Shammas Colony,Rawalpindi City,iesco:rawalpindi:061122,KHURAM COLONY,2,74.1,fuzzy,suggested,rejected,claude-review 2026-10-10: names differ in substance or are ambiguous
 Rawalpindi City:Shammas Colony,Shammas Colony,Rawalpindi City,iesco:rawalpindi:107612,ZESHAN COLONY,3,74.1,fuzzy,suggested,rejected,claude-review 2026-10-10: names differ in substance or are ambiguous
+Rawalpindi City:Shamsabad,Shamsabad,Rawalpindi City,iesco:rawalpindi:095820,SHAMSABAD (S.TOWN),1,90.0,fuzzy,suggested,rejected,auto-review: names differ only in single letters
+Rawalpindi City:Shamsabad,Shamsabad,Rawalpindi City,iesco:rawalpindi:043336,ALAMABAD,2,70.6,fuzzy,suggested,,
+Rawalpindi City:Shamsabad,Shamsabad,Rawalpindi City,iesco:rawalpindi:109102,GULSHANABAD,3,70.0,fuzzy,suggested,,
 Rawalpindi City:Subhan Ud Din,Subhan Ud Din,Rawalpindi City,iesco:rawalpindi:043333,SUBHAN UD DIN SHAHEED,1,76.5,fuzzy,suggested,,
 Rawalpindi City:T&T,T&T,Rawalpindi City,iesco:rawalpindi:095810,T&T,1,100.0,exact,auto_exact,,
 Rawalpindi City:Tariq Shaheed,Tariq Shaheed,Rawalpindi City,iesco:rawalpindi:095826,TARIQ SHAHEED,1,100.0,exact,auto_exact,,
