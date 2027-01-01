@@ -52,6 +52,11 @@
   --font-mono: var(--font-plex), ui-monospace, Consolas, monospace;
 }
 
+/* Short pages have no scrollbar: keep its space, so the masthead never shifts between tabs. */
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   background: var(--bg);
   color: var(--ink);
