@@ -247,6 +247,7 @@ Attock:Katchery 4/C,Katchery 4/C,Attock,,,0,0,,no_candidate,,
 Attock:Khan Abad,Khan Abad,Attock,iesco:attock:014619,KHANABAD,1,94.1,fuzzy,suggested,accepted,claude-review 2026-10-10: same consonant skeleton: spelling variant
 Attock:Khan Abad,Khan Abad,Attock,iesco:attock:014627,HUSSAIN ABAD,2,76.2,fuzzy,suggested,rejected,claude-review 2026-10-10: names differ in substance or are ambiguous
 Attock:Khan Abad,Khan Abad,Attock,iesco:attock:103905,HAFIZ ABAD,3,73.7,fuzzy,suggested,rejected,claude-review 2026-10-10: names differ in substance or are ambiguous
+Attock:Khan Pur,Khan Pur,Attock,iesco:attock:052106,AMAN PUR,1,75.0,fuzzy,suggested,,
 Attock:Khan abad,Khan abad,Attock,iesco:attock:014619,KHANABAD,1,94.1,fuzzy,suggested,,
 Attock:Khan abad,Khan abad,Attock,iesco:attock:014627,HUSSAIN ABAD,2,76.2,fuzzy,suggested,,
 Attock:Khan abad,Khan abad,Attock,iesco:attock:103905,HAFIZ ABAD,3,73.7,fuzzy,suggested,,
@@ -347,6 +348,7 @@ Attock:Noorpur,Noorpur,Attock,iesco:attock:103906,NOOR PUR,1,93.3,fuzzy,suggeste
 Attock:O/G TOOT OIL,O/G TOOT OIL,Attock,,,0,0,,no_candidate,,
 Attock:P. Small Industrial,P. Small Industrial,Attock,,,0,0,,no_candidate,,claude-review 2026-10-10: no candidate; left unmatched
 Attock:P.M Housing Colony,P.M Housing Colony,Attock,,,0,0,,no_candidate,,
+Attock:P.O.F,P.O.F,Attock,,,0,0,,no_candidate,,
 Attock:PARRI,PARRI,Attock,iesco:attock:029405,PARRI,1,100.0,exact,auto_exact,,
 Attock:PARRI,PARRI,Attock,iesco:attock:075112,MARRI,2,80.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Attock:PASWAL,PASWAL,Attock,iesco:attock:081002,PASWAL,1,100.0,exact,auto_exact,,
@@ -1736,10 +1738,12 @@ Islamabad:H-11/4,H-11/4,Islamabad,iesco:islamabad:069218,F-11/4,2,83.3,fuzzy,sug
 Islamabad:H-11/4,H-11/4,Islamabad,iesco:islamabad:069214,G-11/4,3,83.3,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Islamabad:H-8,H-8,Islamabad,iesco:islamabad:022325,H8,1,80.0,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Islamabad:H-8,H-8,Islamabad,iesco:islamabad:061111,H-8/2,2,75.0,fuzzy,suggested,rejected,auto-review: numbers differ
+Islamabad:H-8 Colony,H-8 Colony,Islamabad,iesco:islamabad:022339,H8 GRID COLONY,1,94.7,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Islamabad:H-8/2,H-8/2,Islamabad,iesco:islamabad:061111,H-8/2,1,100.0,exact,auto_exact,,
 Islamabad:H-8/2,H-8/2,Islamabad,iesco:islamabad:075519,F-8/2,2,80.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Islamabad:H-8/2,H-8/2,Islamabad,iesco:islamabad:122301,G-8/2,3,80.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Islamabad:HC-1,HC-1,Islamabad,,,0,0,,no_candidate,,
+Islamabad:HC-2,HC-2,Islamabad,,,0,0,,no_candidate,,
 Islamabad:HC-I,HC-I,Islamabad,,,0,0,,no_candidate,,claude-review 2026-10-10: no candidate; left unmatched
 Islamabad:HC-II,HC-II,Islamabad,iesco:islamabad:069225,PHA II,1,72.7,fuzzy,suggested,rejected,claude-review 2026-10-10: names differ in substance or are ambiguous
 Islamabad:HIGHWAY,HIGHWAY,Islamabad,iesco:islamabad:022315,HIGHWAY,1,100.0,exact,auto_exact,,
@@ -2804,6 +2808,7 @@ Rawalpindi Cantt:Jhandala,Jhandala,Rawalpindi Cantt,iesco:rawalpindi:109106,ADYA
 Rawalpindi Cantt:Jhangir Road,Jhangir Road,Rawalpindi Cantt,iesco:rawalpindi:002505,JHANGIR ROAD,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:Jhangir Road,Jhangir Road,Rawalpindi Cantt,iesco:rawalpindi:107616,HAIDER ROAD,2,78.3,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Rawalpindi Cantt:Jhangir Road,Jhangir Road,Rawalpindi Cantt,iesco:rawalpindi:110901,JAPAN ROAD,3,72.7,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
+Rawalpindi Cantt:Jhata Hathial,Jhata Hathial,Rawalpindi Cantt,iesco:rawalpindi:064503,JHTHA HATHYAL,1,84.6,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Rawalpindi Cantt:Jhata Hatyal,Jhata Hatyal,Rawalpindi Cantt,iesco:rawalpindi:064503,JHTHA HATHYAL,1,88.0,fuzzy,suggested,accepted,claude-review 2026-10-10: same consonant skeleton: spelling variant
 Rawalpindi Cantt:Jhatta Hathial,Jhatta Hathial,Rawalpindi Cantt,iesco:rawalpindi:064503,JHTHA HATHYAL,1,81.5,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Rawalpindi Cantt:Jhawara,Jhawara,Rawalpindi Cantt,iesco:rawalpindi:001016,JHAWARA,1,100.0,exact,auto_exact,,
@@ -2812,6 +2817,7 @@ Rawalpindi Cantt:Jinnah Garden-1,Jinnah Garden-1,Rawalpindi Cantt,iesco:rawalpin
 Rawalpindi Cantt:Jinnah Garden-1,Jinnah Garden-1,Rawalpindi Cantt,iesco:rawalpindi:110907,JINNAH GARDEN 2,2,93.3,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Rawalpindi Cantt:Jinnah Garden-2,Jinnah Garden-2,Rawalpindi Cantt,iesco:rawalpindi:110907,JINNAH GARDEN 2,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:Jinnah Garden-2,Jinnah Garden-2,Rawalpindi Cantt,iesco:rawalpindi:110906,JINNAH GARDEN 1,2,93.3,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
+Rawalpindi Cantt:Jrar Camp,Jrar Camp,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:KALIAM,KALIAM,Rawalpindi Cantt,iesco:rawalpindi:017710,KALIAM,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:KALIAM,KALIAM,Rawalpindi Cantt,iesco:rawalpindi:017721,NEW KALIAM,2,75.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Rawalpindi Cantt:KALLAR CITY,KALLAR CITY,Rawalpindi Cantt,iesco:rawalpindi:098104,KALAR CITY,1,95.2,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
@@ -2849,6 +2855,7 @@ Rawalpindi Cantt:Kashmir Road,Kashmir Road,Rawalpindi Cantt,iesco:rawalpindi:107
 Rawalpindi Cantt:Kashmir Road,Kashmir Road,Rawalpindi Cantt,iesco:rawalpindi:008612,PSR ROAD,3,70.0,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Rawalpindi Cantt:Khadim Hussain,Khadim Hussain,Rawalpindi Cantt,iesco:rawalpindi:017906,KHADIM HUSSAIN ROAD,1,84.8,fuzzy,suggested,,
 Rawalpindi Cantt:Khadim Hussain Road,Khadim Hussain Road,Rawalpindi Cantt,iesco:rawalpindi:017906,KHADIM HUSSAIN ROAD,1,100.0,exact,auto_exact,,
+Rawalpindi Cantt:Khadim Hussain road,Khadim Hussain road,Rawalpindi Cantt,iesco:rawalpindi:017906,KHADIM HUSSAIN ROAD,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:Khana Road,Khana Road,Rawalpindi Cantt,iesco:rawalpindi:002517,KHANNA ROAD,1,95.2,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Rawalpindi Cantt:Khana Road,Khana Road,Rawalpindi Cantt,iesco:rawalpindi:107604,KIANI ROAD,2,80.0,fuzzy,suggested,rejected,auto-review: another candidate matched
 Rawalpindi Cantt:Khana Road,Khana Road,Rawalpindi Cantt,iesco:rawalpindi:002505,JHANGIR ROAD,3,72.7,fuzzy,suggested,rejected,auto-review: another candidate matched
@@ -2873,6 +2880,8 @@ Rawalpindi Cantt:LAB-NO: II,LAB-NO: II,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:LEHTRAR,LEHTRAR,Rawalpindi Cantt,iesco:rawalpindi:009005,LEHTRAR,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:LEHTRAR,LEHTRAR,Rawalpindi Cantt,iesco:rawalpindi:103701,LEHTRAR-2,2,87.5,fuzzy,suggested,rejected,auto-review: subject already has an exact or accepted match
 Rawalpindi Cantt:LTC,LTC,Rawalpindi Cantt,,,0,0,,no_candidate,,claude-review 2026-10-10: no candidate; left unmatched
+Rawalpindi Cantt:Lab No II,Lab No II,Rawalpindi Cantt,,,0,0,,no_candidate,,
+Rawalpindi Cantt:Lab No. 1,Lab No. 1,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:Lab-No. I,Lab-No. I,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:Lab-No. II,Lab-No. II,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:Lala Zar,Lala Zar,Rawalpindi Cantt,iesco:rawalpindi:001005,LALA ZAR,1,100.0,exact,auto_exact,,
@@ -3033,6 +3042,7 @@ Rawalpindi Cantt:Rehmatabad-1,Rehmatabad-1,Rawalpindi Cantt,iesco:rawalpindi:002
 Rawalpindi Cantt:Rehmatabad-1,Rehmatabad-1,Rawalpindi Cantt,iesco:rawalpindi:002530,REHMATABAD 2,2,91.7,fuzzy,suggested,rejected,claude-review 2026-10-10: subject already has an exact match
 Rawalpindi Cantt:Rehmatabad-II,Rehmatabad-II,Rawalpindi Cantt,iesco:rawalpindi:002519,REHMATABAD 1,1,88.0,fuzzy,suggested,rejected,auto-review: numbers differ
 Rawalpindi Cantt:Rehmatabad-II,Rehmatabad-II,Rawalpindi Cantt,iesco:rawalpindi:002530,REHMATABAD 2,2,88.0,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
+Rawalpindi Cantt:Reliance Weaving M,Reliance Weaving M,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:Reliance Weaving Mill,Reliance Weaving Mill,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:River Garden-1,River Garden-1,Rawalpindi Cantt,iesco:rawalpindi:090011,RIVER GARDEN,1,92.3,fuzzy,suggested,,
 Rawalpindi Cantt:River Garden-1,River Garden-1,Rawalpindi Cantt,iesco:rawalpindi:110909,RIVER GARDEN-II,2,89.7,fuzzy,suggested,rejected,auto-review: numbers differ
@@ -3154,6 +3164,7 @@ Rawalpindi Cantt:VIP,VIP,Rawalpindi Cantt,iesco:rawalpindi:017911,VIP,1,100.0,ex
 Rawalpindi Cantt:VVIP,VVIP,Rawalpindi Cantt,iesco:rawalpindi:017911,VIP,1,85.7,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Rawalpindi Cantt:W.T.C,W.T.C,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:Walayat Compelx,Walayat Compelx,Rawalpindi Cantt,iesco:rawalpindi:087412,WALAYAT COMPLX,1,96.6,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
+Rawalpindi Cantt:Walayat Complex,Walayat Complex,Rawalpindi Cantt,iesco:rawalpindi:087412,WALAYAT COMPLX,1,96.6,fuzzy,suggested,accepted,auto-review: same consonant skeleton and endings: spelling variant
 Rawalpindi Cantt:ZARAJ HOUSING SCHE,ZARAJ HOUSING SCHE,Rawalpindi Cantt,,,0,0,,no_candidate,,
 Rawalpindi Cantt:ZARAJ-II,ZARAJ-II,Rawalpindi Cantt,iesco:rawalpindi:087423,ZARAJ-II,1,100.0,exact,auto_exact,,
 Rawalpindi Cantt:Zaraj-II,Zaraj-II,Rawalpindi Cantt,iesco:rawalpindi:087423,ZARAJ-II,1,100.0,exact,auto_exact,,
